@@ -6,7 +6,7 @@
       "kind": "exe",
       "target": "C:/Program Files/WorkBuddy/WorkBuddy.exe",
       "prompt": "帮我梳理当前任务的下一步，并给出可执行的检查清单。",
-      "avatar": null
+      "avatar": "assets/workbuddy.png"
     },
     {
       "id": "workbuddy-ai",
@@ -22,7 +22,7 @@
       "kind": "exe",
       "target": "C:/Users/Administrator/AppData/Local/Programs/DeepSeek Harness/DeepSeek Harness.exe",
       "prompt": "检查一下当前 DSH 会话的状态和插件加载情况。",
-      "avatar": null
+      "avatar": "assets/dsh.png"
     },
     {
       "id": "doubao",
@@ -30,7 +30,7 @@
       "kind": "exe",
       "target": "E:/doubao/app/Doubao.exe",
       "prompt": "请基于我上一条需求，先给结论再给理由。",
-      "avatar": null
+      "avatar": "assets/doubao.png"
     },
     {
       "id": "chatgpt",
@@ -45,7 +45,7 @@
     "size": 140,
     "opacity": 1.0,
     "edge_snap": true,
-    "avatar": null
+    "avatar": "assets/pet.png"
   },
   "ui": {
     "panel_hide_ms": 900,

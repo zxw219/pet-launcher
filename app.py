@@ -161,7 +161,8 @@ class LauncherApp:
         if prompt:
             QApplication.clipboard().setText(prompt)
         result, _hwnd = launcher.launch(build_target(icon))
-        if icon.get("_avatar"):
+        # 配置了固定形象（pet.avatar）就不跟随智能体切换
+        if icon.get("_avatar") and not self.pet_cfg.get("avatar"):
             self.pet.set_avatar(icon["_avatar"])
         self.panel.hide()
         self._notify(result)
