@@ -172,7 +172,7 @@ class LauncherApp:
     # ── 托盘 ──
 
     def _tray_icon(self):
-        """托盘图标：自绘一个小脸，避免和 WorkBuddy 自己的托盘图标混淆。"""
+        """托盘图标：中性九宫格（应用切换器的通用符号），不借用任何智能体的形象。"""
         size = 64
         pixmap = QPixmap(size, size)
         pixmap.fill(Qt.transparent)
@@ -180,16 +180,16 @@ class LauncherApp:
         painter.setRenderHint(QPainter.Antialiasing)
 
         painter.setPen(Qt.NoPen)
-        painter.setBrush(QBrush(QColor(32, 190, 148)))
-        painter.drawRoundedRect(2, 2, size - 4, size - 4, 16, 16)
+        painter.setBrush(QBrush(QColor(64, 74, 96)))
+        painter.drawRoundedRect(2, 2, size - 4, size - 4, 15, 15)
 
-        painter.setBrush(QBrush(QColor(255, 255, 255)))
-        painter.drawEllipse(18, 24, 8, 10)
-        painter.drawEllipse(38, 24, 8, 10)
-
-        painter.setBrush(Qt.NoBrush)
-        painter.setPen(QPen(QColor(255, 255, 255), 4, Qt.SolidLine, Qt.RoundCap))
-        painter.drawArc(20, 34, 24, 16, 200 * 16, 140 * 16)
+        painter.setBrush(QBrush(QColor(255, 255, 255, 235)))
+        block, gap, origin = 18, 8, 10
+        for row in range(2):
+            for col in range(2):
+                painter.drawRoundedRect(origin + col * (block + gap),
+                                        origin + row * (block + gap),
+                                        block, block, 4, 4)
         painter.end()
 
         return QIcon(pixmap)
