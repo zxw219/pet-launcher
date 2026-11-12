@@ -1,0 +1,50 @@
+{
+  "icons": [
+    {
+      "id": "workbuddy",
+      "name": "WorkBuddy",
+      "kind": "exe",
+      "target": "C:/Program Files/WorkBuddy/WorkBuddy.exe",
+      "prompt": "帮我梳理当前任务的下一步，并给出可执行的检查清单。",
+      "avatar": null
+    },
+    {
+      "id": "workbuddy-ai",
+      "name": "WorkBuddy AI",
+      "kind": "uwp",
+      "target": "WorkBuddy.WorkBuddyAI",
+      "prompt": "",
+      "avatar": "assets/workbuddy-ai.png"
+    },
+    {
+      "id": "dsh",
+      "name": "DSH",
+      "kind": "exe",
+      "target": "C:/Users/Administrator/AppData/Local/Programs/DeepSeek Harness/DeepSeek Harness.exe",
+      "prompt": "检查一下当前 DSH 会话的状态和插件加载情况。",
+      "avatar": null
+    },
+    {
+      "id": "doubao",
+      "name": "豆包",
+      "kind": "exe",
+      "target": "E:/doubao/app/Doubao.exe",
+      "prompt": "请基于我上一条需求，先给结论再给理由。",
+      "avatar": null
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "kind": "uwp",
+      "target": "OpenAI.Codex_2p2nqsd0c76g0!App",
+      "prompt": "",
+      "avatar": "assets/chatgpt.png"
+    }
+  ],
+  "pet": {
+    "size": 140,
+    "opacity": 1.0,
+    "edge_snap": true,
+    "avatar": null
+  }
+}

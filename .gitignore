@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+data/
+assets/cache/
+_*.png
+run.log
+*.bak

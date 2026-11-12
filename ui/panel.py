@@ -1,0 +1,176 @@
+"""右键面板：一排智能体图标 + 末尾的搜索按钮。
+
+面板只负责显示与收集点击，启动逻辑和搜索窗都由调用方处理。
+"""
+
+from PySide6.QtCore import QPointF, QSize, Qt, Signal
+from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
+from PySide6.QtWidgets import QApplication, QHBoxLayout, QToolButton, QVBoxLayout, QWidget
+
+ICON_SIZE = 44
+PANEL_PADDING = 10
+SPACING = 6
+CORNER = 14
+
+
+class IconButton(QToolButton):
+    """一个智能体图标：圆角、hover 变色；没有图标时退化成首字母。"""
+
+    def __init__(self, icon_path, tooltip, parent=None):
+        super().__init__(parent)
+        self.setFixedSize(ICON_SIZE, ICON_SIZE)
+        self.setToolTip(tooltip)
+        self.setCursor(Qt.PointingHandCursor)
+        self.setIconSize(QSize(32, 32))
+        if icon_path:
+            self.setIcon(QIcon(QPixmap(icon_path)))
+        else:
+            self.setText((tooltip or "?")[:1].upper())
+        self.setStyleSheet(
+            """
+            QToolButton {
+                border: 1px solid rgba(255,255,255,0.10);
+                border-radius: 10px;
+                background: rgba(255,255,255,0.06);
+                color: #e8e8ef;
+                font-size: 15px;
+                font-weight: 600;
+            }
+            QToolButton:hover {
+                background: rgba(255,255,255,0.18);
+                border-color: rgba(255,255,255,0.28);
+            }
+            QToolButton:pressed { background: rgba(255,255,255,0.28); }
+            """
+        )
+
+
+class SearchGlyph(QToolButton):
+    """虚线方框 + 手绘放大镜，避免 emoji 字体不可控。"""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFixedSize(ICON_SIZE, ICON_SIZE)
+        self.setCursor(Qt.PointingHandCursor)
+        self.setToolTip("搜索并运行软件")
+        self.setStyleSheet(
+            """
+            QToolButton {
+                border: 1px dashed rgba(255,255,255,0.22);
+                border-radius: 10px;
+                background: transparent;
+            }
+            QToolButton:hover { background: rgba(255,255,255,0.14); }
+            """
+        )
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setPen(QPen(QColor(226, 226, 235), 1.8))
+        painter.setBrush(Qt.NoBrush)
+        cx, cy, radius = self.width() / 2 - 2.0, self.height() / 2 - 2.0, 7.0
+        painter.drawEllipse(QPointF(cx - 1, cy - 1), radius, radius)
+        start = QPointF(cx - 1 + radius * 0.72, cy - 1 + radius * 0.72)
+        painter.drawLine(start, QPointF(cx + 7, cy + 7))
+
+
+class Panel(QWidget):
+    agent_clicked = Signal(str)
+    search_requested = Signal()
+    dismissed = Signal()
+
+    def __init__(self, icons, parent=None):
+        super().__init__(parent)
+
+        self.setWindowFlags(Qt.FramelessWindowHint | Qt.Tool | Qt.WindowStaysOnTopHint)
+        self.setAttribute(Qt.WA_TranslucentBackground, True)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(PANEL_PADDING, PANEL_PADDING,
+                                  PANEL_PADDING, PANEL_PADDING)
+        layout.setSpacing(0)
+        layout.setAlignment(Qt.AlignTop)
+
+        row = QHBoxLayout()
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(SPACING)
+        for icon in icons:
+            button = IconButton(icon.get("_avatar"), icon.get("name", ""))
+            button.clicked.connect(lambda _=False, i=icon["id"]: self.agent_clicked.emit(i))
+            row.addWidget(button)
+
+        self._search_toggle = SearchGlyph()
+        self._search_toggle.clicked.connect(self.search_requested.emit)
+        row.addWidget(self._search_toggle)
+        layout.addLayout(row)
+
+        self.setFixedSize((len(icons) + 1) * ICON_SIZE + len(icons) * SPACING
+                          + PANEL_PADDING * 2,
+                          ICON_SIZE + PANEL_PADDING * 2)
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        path = QPainterPath()
+        path.addRoundedRect(self.rect(), CORNER, CORNER)
+        painter.fillPath(path, QColor(28, 28, 34, 238))
+        painter.setPen(QPen(QColor(255, 255, 255, 30), 1))
+        painter.drawPath(path)
+
+    def show_at(self, pet_rect):
+        anchor = pet_rect.center()
+        screen = QApplication.screenAt(anchor) or QApplication.primaryScreen()
+        area = screen.availableGeometry()
+        width, height = self.width(), self.height()
+        x = pet_rect.right() + 12
+        if x + width > area.right():
+            x = pet_rect.left() - width - 12
+        if x < area.left():
+            x = area.left()
+        y = pet_rect.top()
+        if y + height > area.bottom():
+            y = area.bottom() - height
+        self.move(x, y)
+        self.show()
+        self.raise_()
+        self.activateWindow()
+        self._force_foreground()
+
+    def _force_foreground(self):
+        """Qt 的 activateWindow 对 topmost Tool 窗口常被系统拒绝，借前台线程输入队列硬拉一次。"""
+        try:
+            import ctypes
+            from ctypes import wintypes
+            user32 = ctypes.WinDLL("user32", use_last_error=True)
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            hwnd = int(self.winId())
+            current = kernel32.GetCurrentThreadId()
+            fg = user32.GetForegroundWindow()
+            threads = {user32.GetWindowThreadProcessId(fg, None) if fg else 0,
+                       user32.GetWindowThreadProcessId(hwnd, None)}
+            attached = []
+            for thread in threads:
+                if thread and thread != current and user32.AttachThreadInput(current, thread, True):
+                    attached.append(thread)
+            try:
+                user32.SetForegroundWindow(hwnd)
+                user32.BringWindowToTop(hwnd)
+            finally:
+                for thread in attached:
+                    user32.AttachThreadInput(current, thread, False)
+        except Exception:
+            pass
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key_Escape:
+            self.hide()
+            self.dismissed.emit()
+        else:
+            super().keyPressEvent(event)
+
+    def focusOutEvent(self, event):
+        super().focusOutEvent(event)
+        self.hide()
+        self.dismissed.emit()

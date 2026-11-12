@@ -1,0 +1,165 @@
+"""居中搜索窗：Spotlight / Flow Launcher 那种形态。
+
+独立窗口，不依赖桌宠位置；打开后输入即过滤，回车运行，Esc 关闭。
+"""
+
+from PySide6.QtCore import QEvent, Qt, Signal
+from PySide6.QtGui import QColor, QKeyEvent, QPainter, QPainterPath, QPen
+from PySide6.QtWidgets import (
+    QApplication, QLineEdit, QListWidget, QListWidgetItem, QVBoxLayout, QWidget,
+)
+
+WIDTH = 620
+CORNER = 16
+INPUT_HEIGHT = 54
+ROW_HEIGHT = 40
+PADDING = 10
+
+
+class SearchWindow(QWidget):
+    target_chosen = Signal(object)
+
+    def __init__(self, index, parent=None):
+        super().__init__(parent)
+        self._index = index
+
+        self.setWindowFlags(Qt.FramelessWindowHint | Qt.Tool | Qt.WindowStaysOnTopHint)
+        self.setAttribute(Qt.WA_TranslucentBackground, True)
+        self.setFixedSize(WIDTH, INPUT_HEIGHT + PADDING * 2)
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(PADDING, PADDING, PADDING, PADDING)
+        layout.setSpacing(6)
+        layout.setAlignment(Qt.AlignTop)
+
+        self._input = QLineEdit()
+        self._input.setPlaceholderText("输入软件名，回车运行…  Esc 关闭")
+        self._input.setFixedHeight(INPUT_HEIGHT)
+        self._input.setStyleSheet(
+            """
+            QLineEdit {
+                border: none;
+                background: transparent;
+                color: #f4f4f8;
+                font-size: 19px;
+                padding: 0 8px;
+                selection-background-color: rgba(90,140,255,0.55);
+            }
+            """
+        )
+        self._input.textChanged.connect(self._refresh)
+        self._input.returnPressed.connect(self._commit_first)
+        self._input.installEventFilter(self)
+        layout.addWidget(self._input)
+
+        self._results = QListWidget()
+        self._results.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self._results.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self._results.setStyleSheet(
+            """
+            QListWidget {
+                border: none;
+                background: transparent;
+                color: #e8e8ef;
+                font-size: 14px;
+                outline: none;
+            }
+            QListWidget::item { padding: 8px 10px; border-radius: 8px; }
+            QListWidget::item:selected { background: rgba(90,140,255,0.45); }
+            """
+        )
+        self._results.itemClicked.connect(self._commit_item)
+        self._results.hide()
+        layout.addWidget(self._results)
+
+    # ── 外观 ──
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        path = QPainterPath()
+        path.addRoundedRect(self.rect(), CORNER, CORNER)
+        painter.fillPath(path, QColor(26, 26, 32, 245))
+        painter.setPen(QPen(QColor(255, 255, 255, 34), 1))
+        painter.drawPath(path)
+
+    # ── 搜索 ──
+
+    def _refresh(self, text):
+        from core.search import search
+        self._results.clear()
+        if text.strip():
+            for entry in search(text, self._index, limit=8):
+                item = QListWidgetItem(entry.name)
+                item.setData(Qt.UserRole, entry)
+                self._results.addItem(item)
+            if self._results.count():
+                self._results.setCurrentRow(0)
+        count = self._results.count()
+        if count:
+            self._results.setFixedHeight(count * ROW_HEIGHT + 6)
+            self._results.show()
+        else:
+            self._results.hide()
+        self._reflow()
+
+    def _reflow(self):
+        """高度按内容算，避免 adjustSize 在固定宽度下把窗口压扁。"""
+        count = self._results.count()
+        height = INPUT_HEIGHT + PADDING * 2
+        if count:
+            height += count * ROW_HEIGHT + 12
+        self.setFixedSize(WIDTH, height)
+
+    def _commit_first(self):
+        if self._results.count():
+            self._commit_item(self._results.item(0))
+        elif self._input.text().strip():
+            from core.search import search
+            hits = search(self._input.text(), self._index, limit=1)
+            if hits:
+                self.target_chosen.emit(hits[0])
+
+    def _commit_item(self, item):
+        entry = item.data(Qt.UserRole)
+        if entry:
+            self.target_chosen.emit(entry)
+
+    # ── 键盘 ──
+
+    def eventFilter(self, obj, event):
+        if obj is self._input and event.type() == QEvent.KeyPress:
+            key = event.key()
+            if key in (Qt.Key_Down, Qt.Key_Up) and self._results.count():
+                row = self._results.currentRow()
+                step = 1 if key == Qt.Key_Down else -1
+                self._results.setCurrentRow(max(0, min(self._results.count() - 1, row + step)))
+                return True
+        return super().eventFilter(obj, event)
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key_Escape:
+            self.hide()
+        else:
+            super().keyPressEvent(event)
+
+    def focusOutEvent(self, event):
+        super().focusOutEvent(event)
+        self.hide()
+
+    # ── 显示 ──
+
+    def show_centered(self):
+        self._input.clear()
+        self._results.clear()
+        self._results.hide()
+        self._reflow()
+        screen = QApplication.screenAt(self.cursor().pos()) or QApplication.primaryScreen()
+        area = screen.availableGeometry()
+        x = area.left() + (area.width() - self.width()) // 2
+        y = area.top() + int(area.height() * 0.26)
+        self.move(x, y)
+        self.show()
+        self.raise_()
+        self.activateWindow()
+        self._input.setFocus(Qt.OtherFocusReason)
