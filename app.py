@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from PySide6.QtCore import QPoint, Qt
+from PySide6.QtCore import QPoint, QRect, Qt
 from PySide6.QtGui import QAction, QBrush, QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
@@ -102,6 +102,7 @@ class LauncherApp:
                              size=self.pet_cfg.get("size", 140),
                              config_path=str(POS_PATH))
         self.pet.panel_requested.connect(self._show_panel)
+        self.pet.moved.connect(self._follow_pet)
         self.pet.show()
 
         self.panel = Panel(self.icons)
@@ -138,8 +139,13 @@ class LauncherApp:
 
     # ── 交互 ──
 
-    def _show_panel(self, global_pos: QPoint):
-        self.panel.show_at(global_pos)
+    def _show_panel(self, pet_rect: QRect):
+        self.panel.show_at(pet_rect)
+
+    def _follow_pet(self):
+        """桌宠被拖动或缩放时，已经打开的面板跟着走。"""
+        if self.panel.isVisible():
+            self.panel.move_to(self.pet.frameGeometry())
 
     def _open_search(self):
         self.panel.hide()

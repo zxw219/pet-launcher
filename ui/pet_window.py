@@ -17,6 +17,7 @@ class PetWindow(QWidget):
 
     panel_requested = Signal(QRect)      # 桌宠的全局矩形，面板据此定位
     resized = Signal(int)
+    moved = Signal()                     # 位置变化，面板需要跟着挪
 
     def __init__(self, avatar_path, size=140, config_path=None):
         super().__init__()
@@ -45,38 +46,46 @@ class PetWindow(QWidget):
         if pixmap.isNull():
             return
         self._pixmap = pixmap
-        self.update()
-        self._apply_mask()
+        self._rebuild_surface()
 
     # ── 尺寸 ──
 
     def _apply_size(self, size):
         self._size = max(MIN_SIZE, min(MAX_SIZE, int(size)))
         self.setFixedSize(self._size, self._size)
-        self._apply_mask()
+        self._rebuild_surface()
 
-    def _apply_mask(self):
-        """按 alpha 生成遮罩：透明像素不接收点击，避免挡住下层窗口。"""
+    def _rebuild_surface(self):
+        """把形象居中绘制到 size×size 的画布上，遮罩与画面同源，避免错位或被裁掉。"""
         if self._pixmap.isNull():
             return
-        scaled = self._pixmap.scaled(self._size, self._size,
+        canvas = QPixmap(self._size, self._size)
+        canvas.fill(Qt.transparent)
+        painter = QPainter(canvas)
+        painter.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform)
+        target = self._pixmap.scaled(self._size, self._size,
                                      Qt.KeepAspectRatio, Qt.SmoothTransformation)
-        mask = scaled.mask()
-        if not mask.isNull():
+        painter.drawPixmap((self._size - target.width()) // 2,
+                           (self._size - target.height()) // 2,
+                           target)
+        painter.end()
+
+        self._surface = canvas
+        mask = canvas.mask()
+        if mask.isNull():
+            self.clearMask()
+        else:
             self.setMask(QRegion(mask))
+        self.update()
 
     # ── 绘制 ──
 
     def paintEvent(self, event):
-        if self._pixmap.isNull():
+        surface = getattr(self, "_surface", None)
+        if surface is None:
             return
         painter = QPainter(self)
-        painter.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform)
-        target = self._pixmap.scaled(self._size, self._size,
-                                     Qt.KeepAspectRatio, Qt.SmoothTransformation)
-        x = (self.width() - target.width()) // 2
-        y = (self.height() - target.height()) // 2
-        painter.drawPixmap(x, y, target)
+        painter.drawPixmap(0, 0, surface)
 
     # ── 鼠标 ──
 
@@ -96,6 +105,7 @@ class PetWindow(QWidget):
         if (point - self._press_pos).manhattanLength() > 4:
             self._moved = True
         self.move(point - self._drag_origin)
+        self.moved.emit()
 
     def mouseReleaseEvent(self, event):
         if event.button() != Qt.LeftButton:
@@ -105,12 +115,14 @@ class PetWindow(QWidget):
         if self._moved:
             self._snap_to_edge()
             self._save_position()
+            self.moved.emit()
 
     def wheelEvent(self, event):
         step = 8 if event.angleDelta().y() > 0 else -8
         self._apply_size(self._size + step)
         self.resized.emit(self._size)
         self._save_position()
+        self.moved.emit()
 
     # ── 贴边 ──
 

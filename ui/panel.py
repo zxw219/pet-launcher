@@ -3,8 +3,9 @@
 面板只负责显示与收集点击，启动逻辑和搜索窗都由调用方处理。
 """
 
-from PySide6.QtCore import QPointF, QSize, Qt, Signal
-from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPen, QPixmap
+from PySide6.QtCore import QPointF, QRect, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import (QColor, QCursor, QIcon, QPainter, QPainterPath, QPen,
+                           QPixmap)
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QToolButton, QVBoxLayout, QWidget
 
 ICON_SIZE = 44
@@ -110,6 +111,13 @@ class Panel(QWidget):
                           + PANEL_PADDING * 2,
                           ICON_SIZE + PANEL_PADDING * 2)
 
+        # 鼠标离开（且不在桌宠上）后自动收起
+        self._pet_rect = QRect()
+        self._miss = 0
+        self._auto_timer = QTimer(self)
+        self._auto_timer.setInterval(300)
+        self._auto_timer.timeout.connect(self._check_pointer)
+
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing)
@@ -119,7 +127,7 @@ class Panel(QWidget):
         painter.setPen(QPen(QColor(255, 255, 255, 30), 1))
         painter.drawPath(path)
 
-    def show_at(self, pet_rect):
+    def _place(self, pet_rect):
         anchor = pet_rect.center()
         screen = QApplication.screenAt(anchor) or QApplication.primaryScreen()
         area = screen.availableGeometry()
@@ -133,10 +141,33 @@ class Panel(QWidget):
         if y + height > area.bottom():
             y = area.bottom() - height
         self.move(x, y)
+
+    def show_at(self, pet_rect):
+        self._pet_rect = pet_rect
+        self._place(pet_rect)
         self.show()
         self.raise_()
         self.activateWindow()
         self._force_foreground()
+        self._miss = 0
+        self._auto_timer.start()
+
+    def move_to(self, pet_rect):
+        """桌宠被拖动/缩放时跟着挪，不重新抢焦点也不重置关闭计时。"""
+        self._pet_rect = pet_rect
+        if self.isVisible():
+            self._place(pet_rect)
+
+    def _check_pointer(self):
+        pos = QCursor.pos()
+        if self.frameGeometry().contains(pos) or self._pet_rect.contains(pos):
+            self._miss = 0
+            return
+        self._miss += 1
+        if self._miss >= 3:          # 约 900ms 没回到面板或桌宠上就收起
+            self._auto_timer.stop()
+            self.hide()
+            self.dismissed.emit()
 
     def _force_foreground(self):
         """Qt 的 activateWindow 对 topmost Tool 窗口常被系统拒绝，借前台线程输入队列硬拉一次。"""
@@ -173,4 +204,5 @@ class Panel(QWidget):
     def focusOutEvent(self, event):
         super().focusOutEvent(event)
         self.hide()
+        self._auto_timer.stop()
         self.dismissed.emit()
