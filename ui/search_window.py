@@ -3,8 +3,8 @@
 独立窗口，不依赖桌宠位置；打开后输入即过滤，回车运行，Esc 关闭。
 """
 
-from PySide6.QtCore import QEvent, Qt, Signal
-from PySide6.QtGui import QColor, QKeyEvent, QPainter, QPainterPath, QPen
+from PySide6.QtCore import QEvent, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QCursor, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import (
     QApplication, QLineEdit, QListWidget, QListWidgetItem, QVBoxLayout, QWidget,
 )
@@ -72,6 +72,13 @@ class SearchWindow(QWidget):
         self._results.hide()
         layout.addWidget(self._results)
 
+        # 与图标面板一致的收起方式：鼠标真正离开后自动关闭
+        self._entered = False
+        self._miss = 0
+        self._auto_timer = QTimer(self)
+        self._auto_timer.setInterval(300)
+        self._auto_timer.timeout.connect(self._check_pointer)
+
     # ── 外观 ──
 
     def paintEvent(self, event):
@@ -128,6 +135,9 @@ class SearchWindow(QWidget):
     # ── 键盘 ──
 
     def eventFilter(self, obj, event):
+        if event.type() == QEvent.KeyPress and event.key() == Qt.Key_Escape:
+            self.dismiss()
+            return True
         if obj is self._input and event.type() == QEvent.KeyPress:
             key = event.key()
             if key in (Qt.Key_Down, Qt.Key_Up) and self._results.count():
@@ -137,15 +147,35 @@ class SearchWindow(QWidget):
                 return True
         return super().eventFilter(obj, event)
 
+    def dismiss(self):
+        self._auto_timer.stop()
+        self.hide()
+
     def keyPressEvent(self, event):
         if event.key() == Qt.Key_Escape:
-            self.hide()
+            self.dismiss()
         else:
             super().keyPressEvent(event)
 
     def focusOutEvent(self, event):
         super().focusOutEvent(event)
-        self.hide()
+        self.dismiss()
+
+    def enterEvent(self, event):
+        super().enterEvent(event)
+        self._entered = True
+        self._miss = 0
+
+    def _check_pointer(self):
+        """鼠标进过窗口后再离开才计时，避免纯键盘使用时被误关。"""
+        if not self._entered:
+            return
+        if self.frameGeometry().contains(QCursor.pos()):
+            self._miss = 0
+            return
+        self._miss += 1
+        if self._miss >= 3:
+            self.dismiss()
 
     # ── 显示 ──
 
@@ -163,3 +193,6 @@ class SearchWindow(QWidget):
         self.raise_()
         self.activateWindow()
         self._input.setFocus(Qt.OtherFocusReason)
+        self._entered = False
+        self._miss = 0
+        self._auto_timer.start()
