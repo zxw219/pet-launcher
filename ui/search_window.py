@@ -74,6 +74,7 @@ class SearchWindow(QWidget):
 
         # 与图标面板一致的收起方式：鼠标真正离开后自动关闭
         self._entered = False
+        self._outside_clicked = False
         self._miss = 0
         self._auto_timer = QTimer(self)
         self._auto_timer.setInterval(100)
@@ -148,6 +149,38 @@ class SearchWindow(QWidget):
                 return True
         return super().eventFilter(obj, event)
 
+    def _force_foreground(self):
+        """Qt 的 activateWindow 对 topmost Tool 窗口常被系统拒绝，借前台线程硬拉一次。"""
+        try:
+            import ctypes
+            user32 = ctypes.WinDLL("user32", use_last_error=True)
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            hwnd = int(self.winId())
+            current = kernel32.GetCurrentThreadId()
+            fg = user32.GetForegroundWindow()
+            threads = {user32.GetWindowThreadProcessId(fg, None) if fg else 0,
+                       user32.GetWindowThreadProcessId(hwnd, None)}
+            attached = []
+            for thread in threads:
+                if thread and thread != current and user32.AttachThreadInput(current, thread, True):
+                    attached.append(thread)
+            try:
+                user32.SetForegroundWindow(hwnd)
+                user32.BringWindowToTop(hwnd)
+            finally:
+                for thread in attached:
+                    user32.AttachThreadInput(current, thread, False)
+        except Exception:
+            pass
+
+    def _is_foreground(self):
+        """用 Win32 前台窗口判断，Qt 的 isActiveWindow 在 Tool 窗口上可能不准。"""
+        try:
+            import ctypes
+            return ctypes.windll.user32.GetForegroundWindow() == int(self.winId())
+        except Exception:
+            return True
+
     def dismiss(self):
         self._auto_timer.stop()
         self.hide()
@@ -168,11 +201,15 @@ class SearchWindow(QWidget):
         self._miss = 0
 
     def _check_pointer(self):
-        """鼠标进过窗口后再离开才计时，避免纯键盘使用时被误关。"""
-        if not self._entered:
-            return
+        """三种情况开始计时：鼠标离开窗口、点了别的窗口、或窗口已失去焦点。
+
+        只有「从没进过窗口 + 窗口仍是前台」才不计时——那是正在用键盘打字。
+        """
         if self.frameGeometry().contains(QCursor.pos()):
             self._miss = 0
+            self._entered = True
+            return
+        if not self._entered and self._is_foreground():
             return
         self._miss += 1
         if self._miss >= self._miss_limit:
@@ -194,6 +231,8 @@ class SearchWindow(QWidget):
         self.raise_()
         self.activateWindow()
         self._input.setFocus(Qt.OtherFocusReason)
+        self._force_foreground()
         self._entered = False
+        self._outside_clicked = False
         self._miss = 0
         self._auto_timer.start()
