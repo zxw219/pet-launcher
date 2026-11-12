@@ -82,7 +82,7 @@ class Panel(QWidget):
     search_requested = Signal()
     dismissed = Signal()
 
-    def __init__(self, icons, parent=None):
+    def __init__(self, icons, hide_ms=900, parent=None):
         super().__init__(parent)
 
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.Tool | Qt.WindowStaysOnTopHint)
@@ -115,7 +115,8 @@ class Panel(QWidget):
         self._pet_rect = QRect()
         self._miss = 0
         self._auto_timer = QTimer(self)
-        self._auto_timer.setInterval(300)
+        self._auto_timer.setInterval(100)
+        self._miss_limit = max(2, int(hide_ms / 100))
         self._auto_timer.timeout.connect(self._check_pointer)
 
     def paintEvent(self, event):
@@ -164,7 +165,7 @@ class Panel(QWidget):
             self._miss = 0
             return
         self._miss += 1
-        if self._miss >= 3:          # 约 900ms 没回到面板或桌宠上就收起
+        if self._miss >= self._miss_limit:
             self._auto_timer.stop()
             self.hide()
             self.dismissed.emit()

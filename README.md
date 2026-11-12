@@ -46,7 +46,8 @@ pythonw app.py
       "avatar": null
     }
   ],
-  "pet": { "size": 140, "edge_snap": true, "avatar": null }
+  "pet": { "size": 140, "edge_snap": true, "avatar": null },
+  "ui": { "panel_hide_ms": 900, "search_hide_ms": 1200 }
 }
 ```
 
@@ -57,6 +58,8 @@ pythonw app.py
 | `prompt` | 点击后写入剪贴板的内容，留空则不覆盖剪贴板 |
 | `avatar` | 图标 PNG 路径；`null` 表示自动从 exe 提取 256px 图标 |
 | `pet.avatar` | 桌宠固定形象，`null` 表示跟随当前选中的智能体 |
+| `ui.panel_hide_ms` | 右键面板在鼠标移开后多久收起，默认 900 |
+| `ui.search_hide_ms` | 搜索框在鼠标移开后多久收起，默认 1200 |
 
 加一个智能体 = 加一段 JSON。改完重启生效。
 

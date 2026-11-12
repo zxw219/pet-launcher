@@ -46,5 +46,9 @@
     "opacity": 1.0,
     "edge_snap": true,
     "avatar": null
+  },
+  "ui": {
+    "panel_hide_ms": 900,
+    "search_hide_ms": 1200
   }
 }

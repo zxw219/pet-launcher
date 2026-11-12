@@ -19,7 +19,7 @@ PADDING = 10
 class SearchWindow(QWidget):
     target_chosen = Signal(object)
 
-    def __init__(self, index, parent=None):
+    def __init__(self, index, hide_ms=1200, parent=None):
         super().__init__(parent)
         self._index = index
 
@@ -76,7 +76,8 @@ class SearchWindow(QWidget):
         self._entered = False
         self._miss = 0
         self._auto_timer = QTimer(self)
-        self._auto_timer.setInterval(300)
+        self._auto_timer.setInterval(100)
+        self._miss_limit = max(2, int(hide_ms / 100))
         self._auto_timer.timeout.connect(self._check_pointer)
 
     # ── 外观 ──
@@ -174,7 +175,7 @@ class SearchWindow(QWidget):
             self._miss = 0
             return
         self._miss += 1
-        if self._miss >= 3:
+        if self._miss >= self._miss_limit:
             self.dismiss()
 
     # ── 显示 ──

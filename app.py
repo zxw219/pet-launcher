@@ -89,6 +89,7 @@ class LauncherApp:
         self.config = load_config()
         self.icons = self.config.get("icons", [])
         self.pet_cfg = self.config.get("pet", {})
+        self.ui_cfg = self.config.get("ui", {})
 
         for icon in self.icons:
             icon["_avatar"] = self._resolve_avatar(icon)
@@ -105,11 +106,12 @@ class LauncherApp:
         self.pet.moved.connect(self._follow_pet)
         self.pet.show()
 
-        self.panel = Panel(self.icons)
+        self.panel = Panel(self.icons, hide_ms=self.ui_cfg.get("panel_hide_ms", 900))
         self.panel.agent_clicked.connect(self._on_agent)
         self.panel.search_requested.connect(self._open_search)
 
-        self.search = SearchWindow(self.index)
+        self.search = SearchWindow(self.index,
+                                   hide_ms=self.ui_cfg.get("search_hide_ms", 1200))
         self.search.target_chosen.connect(self._on_target)
 
         self.tray = self._build_tray()
