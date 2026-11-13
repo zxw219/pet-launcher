@@ -181,17 +181,19 @@ class LauncherApp:
     # ── 托盘 ──
 
     def _tray_icon(self):
-        """托盘图标：中性九宫格（应用切换器的通用符号），不借用任何智能体的形象。"""
+        """托盘图标：合体形象（assets/pet.png）；图缺失时退化为九宫格。"""
+        pixmap = QPixmap(str(ROOT / "assets" / "pet.png"))
+        if not pixmap.isNull():
+            return QIcon(pixmap.scaled(32, 32, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+
         size = 64
         pixmap = QPixmap(size, size)
         pixmap.fill(Qt.transparent)
         painter = QPainter(pixmap)
         painter.setRenderHint(QPainter.Antialiasing)
-
         painter.setPen(Qt.NoPen)
         painter.setBrush(QBrush(QColor(64, 74, 96)))
         painter.drawRoundedRect(2, 2, size - 4, size - 4, 15, 15)
-
         painter.setBrush(QBrush(QColor(255, 255, 255, 235)))
         block, gap, origin = 18, 8, 10
         for row in range(2):
@@ -200,7 +202,6 @@ class LauncherApp:
                                         origin + row * (block + gap),
                                         block, block, 4, 4)
         painter.end()
-
         return QIcon(pixmap)
 
     def _build_tray(self):

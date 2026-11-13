@@ -45,7 +45,7 @@
     "size": 140,
     "opacity": 1.0,
     "edge_snap": true,
-    "avatar": "assets/pet.png"
+    "avatar": null
   },
   "ui": {
     "panel_hide_ms": 900,
