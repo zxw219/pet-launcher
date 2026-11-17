@@ -106,7 +106,9 @@ class LauncherApp:
         self.pet.moved.connect(self._follow_pet)
         self.pet.show()
 
-        self.panel = Panel(self.icons, hide_ms=self.ui_cfg.get("panel_hide_ms", 900))
+        self.panel = Panel(self.icons,
+                           hide_ms=self.ui_cfg.get("panel_hide_ms", 900),
+                           rows=self.config.get("panel", {}).get("rows"))
         self.panel.agent_clicked.connect(self._on_agent)
         self.panel.search_requested.connect(self._open_search)
 

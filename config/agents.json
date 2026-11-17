@@ -5,7 +5,7 @@
       "name": "WorkBuddy",
       "kind": "exe",
       "target": "C:/Program Files/WorkBuddy/WorkBuddy.exe",
-      "prompt": "帮我梳理当前任务的下一步，并给出可执行的检查清单。",
+      "prompt": "",
       "avatar": "assets/workbuddy.png"
     },
     {
@@ -21,7 +21,7 @@
       "name": "DSH",
       "kind": "exe",
       "target": "C:/Users/Administrator/AppData/Local/Programs/DeepSeek Harness/DeepSeek Harness.exe",
-      "prompt": "检查一下当前 DSH 会话的状态和插件加载情况。",
+      "prompt": "",
       "avatar": "assets/dsh.png"
     },
     {
@@ -29,7 +29,7 @@
       "name": "豆包",
       "kind": "exe",
       "target": "E:/doubao/app/Doubao.exe",
-      "prompt": "请基于我上一条需求，先给结论再给理由。",
+      "prompt": "",
       "avatar": "assets/doubao.png"
     },
     {
@@ -39,8 +39,22 @@
       "target": "OpenAI.Codex_2p2nqsd0c76g0!App",
       "prompt": "",
       "avatar": "assets/chatgpt.png"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "kind": "exe",
+      "target": "C:/Users/Administrator/AppData/Local/Google/Gemini/Gemini.exe",
+      "prompt": "",
+      "avatar": null
     }
   ],
+  "panel": {
+    "rows": [
+      ["workbuddy", "doubao", "workbuddy-ai"],
+      ["dsh", "chatgpt", "gemini"]
+    ]
+  },
   "pet": {
     "size": 140,
     "opacity": 1.0,

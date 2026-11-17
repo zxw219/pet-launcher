@@ -1,5 +1,6 @@
-"""右键面板：一排智能体图标 + 末尾的搜索按钮。
+"""右键面板：多排智能体图标 + 末尾的搜索按钮。
 
+排布由配置里的 panel.rows 决定（每组 id 占一排），没列到的图标追加到最后一行。
 面板只负责显示与收集点击，启动逻辑和搜索窗都由调用方处理。
 """
 
@@ -82,7 +83,7 @@ class Panel(QWidget):
     search_requested = Signal()
     dismissed = Signal()
 
-    def __init__(self, icons, hide_ms=900, parent=None):
+    def __init__(self, icons, hide_ms=900, rows=None, parent=None):
         super().__init__(parent)
 
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.Tool | Qt.WindowStaysOnTopHint)
@@ -91,25 +92,34 @@ class Panel(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(PANEL_PADDING, PANEL_PADDING,
                                   PANEL_PADDING, PANEL_PADDING)
-        layout.setSpacing(0)
+        layout.setSpacing(SPACING)
         layout.setAlignment(Qt.AlignTop)
 
-        row = QHBoxLayout()
-        row.setContentsMargins(0, 0, 0, 0)
-        row.setSpacing(SPACING)
-        for icon in icons:
-            button = IconButton(icon.get("_avatar"), icon.get("name", ""))
-            button.clicked.connect(lambda _=False, i=icon["id"]: self.agent_clicked.emit(i))
-            row.addWidget(button)
+        groups = self._group_icons(icons, rows)
+        counts = []
+        for index, group in enumerate(groups):
+            row = QHBoxLayout()
+            row.setContentsMargins(0, 0, 0, 0)
+            row.setSpacing(SPACING)
+            for icon in group:
+                button = IconButton(icon.get("_avatar"), icon.get("name", ""))
+                button.clicked.connect(lambda _=False, i=icon["id"]: self.agent_clicked.emit(i))
+                row.addWidget(button)
+            count = len(group)
+            # 搜索按钮固定接在最后一排末尾
+            if index == len(groups) - 1:
+                self._search_toggle = SearchGlyph()
+                self._search_toggle.clicked.connect(self.search_requested.emit)
+                row.addWidget(self._search_toggle)
+                count += 1
+            row.addStretch(1)
+            layout.addLayout(row)
+            counts.append(count)
 
-        self._search_toggle = SearchGlyph()
-        self._search_toggle.clicked.connect(self.search_requested.emit)
-        row.addWidget(self._search_toggle)
-        layout.addLayout(row)
-
-        self.setFixedSize((len(icons) + 1) * ICON_SIZE + len(icons) * SPACING
-                          + PANEL_PADDING * 2,
-                          ICON_SIZE + PANEL_PADDING * 2)
+        widest = max(counts)
+        self.setFixedSize(widest * ICON_SIZE + (widest - 1) * SPACING + PANEL_PADDING * 2,
+                          len(groups) * ICON_SIZE + (len(groups) - 1) * SPACING
+                          + PANEL_PADDING * 2)
 
         # 鼠标离开（且不在桌宠上）后自动收起
         self._pet_rect = QRect()
@@ -118,6 +128,32 @@ class Panel(QWidget):
         self._auto_timer.setInterval(100)
         self._miss_limit = max(2, int(hide_ms / 100))
         self._auto_timer.timeout.connect(self._check_pointer)
+
+    @staticmethod
+    def _group_icons(icons, rows):
+        """按 rows 里的 id 分组；未列出的图标按原顺序追加到最后一行。"""
+        icons = list(icons)
+        if not rows:
+            return [icons] if icons else [[]]
+        by_id = {icon["id"]: icon for icon in icons}
+        used = set()
+        groups = []
+        for row_ids in rows:
+            group = []
+            for icon_id in row_ids:
+                icon = by_id.get(icon_id)
+                if icon is not None and icon_id not in used:
+                    group.append(icon)
+                    used.add(icon_id)
+            if group:
+                groups.append(group)
+        rest = [icon for icon in icons if icon["id"] not in used]
+        if rest:
+            if groups:
+                groups[-1] = groups[-1] + rest
+            else:
+                groups.append(rest)
+        return groups
 
     def paintEvent(self, event):
         painter = QPainter(self)
