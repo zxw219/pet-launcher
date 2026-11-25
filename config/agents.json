@@ -46,13 +46,21 @@
       "kind": "exe",
       "target": "C:/Users/Administrator/AppData/Local/Google/Gemini/Gemini.exe",
       "prompt": "",
-      "avatar": null
+      "avatar": "assets/gemini.png"
+    },
+    {
+      "id": "antigravity",
+      "name": "反重力",
+      "kind": "exe",
+      "target": "C:/Users/Administrator/AppData/Local/Programs/antigravity/Antigravity.exe",
+      "prompt": "",
+      "avatar": "assets/antigravity.png"
     }
   ],
   "panel": {
     "rows": [
-      ["workbuddy", "doubao", "workbuddy-ai"],
-      ["dsh", "chatgpt", "gemini"]
+      ["workbuddy", "doubao", "workbuddy-ai", "gemini"],
+      ["dsh", "chatgpt", "antigravity"]
     ]
   },
   "pet": {
