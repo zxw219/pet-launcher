@@ -9,8 +9,6 @@ from PySide6.QtGui import (QColor, QCursor, QIcon, QPainter, QPainterPath, QPen,
                            QPixmap)
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QToolButton, QVBoxLayout, QWidget
 
-from core import launcher
-
 ICON_SIZE = 44
 PANEL_PADDING = 10
 SPACING = 6
@@ -210,11 +208,8 @@ class Panel(QWidget):
         x = pet_rect.right() + 12
         if x + width > area.right():
             x = pet_rect.left() - width - 12
-        if x < area.left():
-            x = area.left()
-        y = pet_rect.top()
-        if y + height > area.bottom():
-            y = area.bottom() - height
+        x = max(area.left(), min(x, area.x() + area.width() - width))
+        y = max(area.top(), min(pet_rect.top(), area.y() + area.height() - height))
         self.move(x, y)
 
     def show_at(self, pet_rect):
@@ -223,7 +218,6 @@ class Panel(QWidget):
         self.show()
         self.raise_()
         self.activateWindow()
-        self._force_foreground()
         self._miss = 0
         self._auto_timer.start()
 
@@ -244,9 +238,9 @@ class Panel(QWidget):
             self.hide()
             self.dismissed.emit()
 
-    def _force_foreground(self):
-        if QApplication.platformName() == "windows":
-            launcher.focus_window(int(self.winId()), restore=False)
+    def hideEvent(self, event):
+        self._auto_timer.stop()
+        super().hideEvent(event)
 
     def keyPressEvent(self, event):
         if event.key() == Qt.Key_Escape:
@@ -257,6 +251,6 @@ class Panel(QWidget):
 
     def focusOutEvent(self, event):
         super().focusOutEvent(event)
-        self.hide()
-        self._auto_timer.stop()
-        self.dismissed.emit()
+        if self.isVisible():
+            self.hide()
+            self.dismissed.emit()

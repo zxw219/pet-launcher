@@ -5,8 +5,9 @@
 """
 
 import os
-import string
 import winreg
+
+from core.matching import normalized, pinyin_terms
 
 START_MENU_DIRS = [
     os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"),
@@ -26,12 +27,14 @@ SKIP_PREFIX = ("uninstall", "卸载", "readme", "帮助", "help", "文档", "web
 class Entry:
     """索引里的一条可启动目标。priority 决定同名匹配时的偏好。"""
 
-    __slots__ = ("name", "target", "priority")
+    __slots__ = ("name", "target", "priority", "aliases", "phonetics")
 
-    def __init__(self, name, target, priority=0):
+    def __init__(self, name, target, priority=0, aliases=()):
         self.name = name
         self.target = target
         self.priority = priority
+        self.aliases = tuple(dict.fromkeys(normalized(alias) for alias in aliases))
+        self.phonetics = ()
 
     def __repr__(self):
         return f"Entry({self.name})"
@@ -110,6 +113,7 @@ def build_index(extra=(), include_path=False):
             if not key or key in seen:
                 continue
             seen.add(key)
+            entry.phonetics = tuple(term for name in (entry.name, *entry.aliases) for term in pinyin_terms(name))
             result.append(entry)
     return result
 
@@ -150,9 +154,19 @@ def _score(query, name):
 
 def search(query, index, limit=8):
     """按得分返回前 limit 条。"""
+    query = normalized(query)
+    if not query:
+        return []
     scored = []
     for entry in index:
-        score = _score(query, entry.name)
+        if query in entry.aliases:
+            score = 1200
+        else:
+            score = max((_score(query, name) for name in (entry.name, *entry.aliases)), default=0)
+            if query in entry.phonetics:
+                score = max(score, 880)
+            elif len(query) >= 2 and any(query in term for term in entry.phonetics):
+                score = max(score, 450)
         if score:
             scored.append((score + entry.priority, entry.name, entry))
     scored.sort(key=lambda item: (-item[0], len(item[1]), item[1].lower()))

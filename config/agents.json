@@ -3,37 +3,45 @@
     {
       "id": "workbuddy",
       "name": "WorkBuddy",
+      "aliases": ["wb", "work buddy"],
       "kind": "lnk",
       "target": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/WorkBuddy.lnk",
       "prompt": "",
       "avatar": "assets/workbuddy.png",
+      "pet_animation": "assets/desktop-pets/01-WorkBuddy-CN.webp",
       "draft_mode": "portable"
     },
     {
       "id": "dsh",
       "name": "DSH",
+      "aliases": ["deepseek harness", "deepseek"],
       "kind": "exe",
       "target": "C:/Users/admin/AppData/Local/Programs/DeepSeek Harness/DeepSeek Harness.exe",
       "prompt": "",
       "avatar": "assets/dsh.png",
+      "pet_animation": "assets/desktop-pets/05-DeepSeek-Harness.webp",
       "draft_mode": "dsh_slash"
     },
     {
       "id": "chatgpt",
       "name": "ChatGPT",
+      "aliases": ["codex", "openai", "gpt"],
       "kind": "uwp",
       "target": "OpenAI.Codex_2p2nqsd0c76g0!App",
       "prompt": "",
       "avatar": "assets/chatgpt.png",
+      "pet_animation": "assets/desktop-pets/06-Codex.webp",
       "draft_mode": "portable"
     },
     {
       "id": "antigravity",
       "name": "反重力",
+      "aliases": ["fzl", "agy", "antigravity"],
       "kind": "exe",
       "target": "C:/Users/admin/AppData/Local/Programs/antigravity/Antigravity.exe",
       "prompt": "",
       "avatar": "assets/antigravity.png",
+      "pet_animation": "assets/desktop-pets/07-Antigravity.webp",
       "draft_mode": "portable"
     }
   ],
@@ -44,6 +52,7 @@
     ]
   },
   "pet": {
+    "animated": false,
     "size": 140,
     "opacity": 1.0,
     "edge_snap": true,

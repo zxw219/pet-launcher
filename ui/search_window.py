@@ -10,6 +10,8 @@ from PySide6.QtWidgets import (
 )
 
 from core import launcher
+from ui.input_method import InputMethodGuard
+from ui.window_coordinator import sufficiently_visible
 
 WIDTH = 620
 CORNER = 16
@@ -52,6 +54,8 @@ class SearchWindow(QWidget):
         self._input.textChanged.connect(self._refresh)
         self._input.returnPressed.connect(self._commit_selected)
         self._input.installEventFilter(self)
+        self._ime = InputMethodGuard(self)
+        self._ime.watch(self._input)
         layout.addWidget(self._input)
 
         self._results = QListWidget()
@@ -76,7 +80,6 @@ class SearchWindow(QWidget):
 
         # 与图标面板一致的收起方式：鼠标真正离开后自动关闭
         self._entered = False
-        self._outside_clicked = False
         self._miss = 0
         self._auto_timer = QTimer(self)
         self._auto_timer.setInterval(100)
@@ -114,15 +117,26 @@ class SearchWindow(QWidget):
             self._results.hide()
         self._reflow()
 
+    def set_index(self, index):
+        self._index = index
+        if self.isVisible():
+            self._refresh(self._input.text())
+
     def _reflow(self):
         """高度按内容算，避免 adjustSize 在固定宽度下把窗口压扁。"""
         count = self._results.count()
         height = INPUT_HEIGHT + PADDING * 2
         if count:
             height += count * ROW_HEIGHT + 12
-        self.setFixedSize(WIDTH, height)
+        new_width = min(WIDTH, self._area.width()) if hasattr(self, "_area") else WIDTH
+        new_height = min(height, self._area.height()) if hasattr(self, "_area") else height
+        self.setFixedSize(new_width, new_height)
+        if self.isVisible():
+            self.recover_position()
 
     def _commit_selected(self):
+        if self._ime.active():
+            return
         item = self._results.currentItem()
         if item is not None:
             self._commit_item(item)
@@ -136,6 +150,8 @@ class SearchWindow(QWidget):
     # ── 键盘 ──
 
     def eventFilter(self, obj, event):
+        if obj is self._input and self._ime.active(obj):
+            return super().eventFilter(obj, event)
         if event.type() == QEvent.KeyPress and event.key() == Qt.Key_Escape:
             self.dismiss()
             return True
@@ -148,28 +164,31 @@ class SearchWindow(QWidget):
                 return True
         return super().eventFilter(obj, event)
 
-    def _force_foreground(self):
-        if QApplication.platformName() == "windows":
-            launcher.focus_window(int(self.winId()), restore=False)
-
     def _is_foreground(self):
         if QApplication.platformName() == "windows":
             return launcher.is_foreground_window(int(self.winId()))
         return self.isActiveWindow()
 
     def dismiss(self):
-        self._auto_timer.stop()
         self.hide()
+
+    def hideEvent(self, event):
+        self._auto_timer.stop()
+        self._ime.reset()
+        super().hideEvent(event)
 
     def keyPressEvent(self, event):
         if event.key() == Qt.Key_Escape:
-            self.dismiss()
+            if not self._ime.active():
+                self.dismiss()
+            event.accept()
         else:
             super().keyPressEvent(event)
 
     def focusOutEvent(self, event):
         super().focusOutEvent(event)
-        self.dismiss()
+        if not self._ime.active():
+            self.dismiss()
 
     def enterEvent(self, event):
         super().enterEvent(event)
@@ -181,6 +200,9 @@ class SearchWindow(QWidget):
 
         只有「从没进过窗口 + 窗口仍是前台」才不计时——那是正在用键盘打字。
         """
+        if self._ime.active():
+            self._miss = 0
+            return
         if self.frameGeometry().contains(QCursor.pos()):
             self._miss = 0
             self._entered = True
@@ -194,21 +216,31 @@ class SearchWindow(QWidget):
     # ── 显示 ──
 
     def show_centered(self):
+        screen = QApplication.screenAt(QCursor.pos()) or QApplication.primaryScreen()
+        self._area = screen.availableGeometry()
+        self._ime.reset()
         self._input.clear()
         self._results.clear()
         self._results.hide()
         self._reflow()
-        screen = QApplication.screenAt(self.cursor().pos()) or QApplication.primaryScreen()
-        area = screen.availableGeometry()
-        x = area.left() + (area.width() - self.width()) // 2
-        y = area.top() + int(area.height() * 0.26)
-        self.move(x, y)
+        self._place(self._area)
         self.show()
         self.raise_()
         self.activateWindow()
         self._input.setFocus(Qt.OtherFocusReason)
-        self._force_foreground()
         self._entered = False
-        self._outside_clicked = False
         self._miss = 0
         self._auto_timer.start()
+
+    def _place(self, area):
+        x = area.left() + (area.width() - self.width()) // 2
+        y = min(area.top() + int(area.height() * 0.26), area.bottom() + 1 - self.height())
+        self.move(x, max(area.top(), y))
+
+    def recover_position(self):
+        app = QApplication.instance()
+        if not sufficiently_visible(self.frameGeometry(), [screen.availableGeometry() for screen in app.screens()]):
+            self._area = app.primaryScreen().availableGeometry()
+            self._place(self._area)
+        elif self.y() + self.height() > self._area.y() + self._area.height():
+            self._place(self._area)

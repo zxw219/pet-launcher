@@ -1,16 +1,20 @@
 """从选择器资产与本机 SKILL.md 生成只读目录快照。"""
 
+import csv
 import json
 import os
 import re
+import stat
 from dataclasses import dataclass
 from pathlib import Path
 from textwrap import dedent
 from time import perf_counter
 
-from core.originals import YOUMIND_SKILL_ID, YOUMIND_SKILL_PATH
-from core.skill_logic import assign_skill_families, classify, localize_skill
-from core.skill_store import SkillStore
+from core.originals import YOUMIND_SKILL_ID, YouMindCacheSource, discover_youmind, youmind_cache_status
+from core.intake import LocalizationOverlay
+from core.matching import prepare_search
+from core.settings import decode_json
+from core.skill_logic import CATEGORY_LABELS, assign_skill_families, classify, localize_skill, reference_list
 
 DEFAULT_SELECTOR_REPO = "~/Desktop/dsh-skill-selector"
 DEFAULT_SKILL_ROOTS = ("~/.dsh/skills", "~/.agents/skills", "~/.codex/skills")
@@ -29,6 +33,14 @@ class CatalogSnapshot:
     families: list[dict]
     warnings: list[str]
     stats: dict
+    youmind_source: YouMindCacheSource | None = None
+    youmind_status: dict | None = None
+    inventory: tuple = ()
+    localized_ids: frozenset = frozenset()
+
+    @property
+    def complete(self):
+        return not (self.warnings or self.stats.get("missing_roots")) and self.stats.get("scanned_roots", 0) > 0
 
 
 def _expand_path(value) -> Path:
@@ -74,7 +86,18 @@ def _parse_skill_md(md_path: Path) -> dict:
                 continue
             key, value = match.groups()
             value = value.strip()
-            if value in _BLOCK_STYLES:
+            if key in ("aliases", "keywords"):
+                sequence = []
+                if not value:
+                    while index < end and lines[index].lstrip().startswith("- "):
+                        sequence.append(lines[index].strip()[2:])
+                        index += 1
+                else:
+                    if value.startswith("[") and value.endswith("]"):
+                        value = value[1:-1]
+                    sequence = next(csv.reader([value], skipinitialspace=True), [])
+                value = [word for item in sequence if (word := _unquote(item.strip()))]
+            elif value in _BLOCK_STYLES:
                 start = index
                 while index < end and (not lines[index].strip() or lines[index][0].isspace()):
                     index += 1
@@ -96,6 +119,7 @@ def _parse_skill_md(md_path: Path) -> dict:
         "whenToUse": frontmatter.get("when_to_use") or frontmatter.get("whenToUse") or description,
         "userInvocable": frontmatter.get("user-invocable", frontmatter.get("userInvocable", "")).lower() != "false",
         "modelInvocable": frontmatter.get("disable-model-invocation", "").lower() != "true",
+        **{key: frontmatter[key] for key in ("aliases", "keywords") if key in frontmatter},
     }
 
 
@@ -108,40 +132,61 @@ def _live_record(md_path: Path, root: Path) -> dict:
     }
 
 
-def _scan_skill_roots(roots: list[str], *, stats=None, warnings=None) -> dict[str, dict]:
+def _nested_directories(folder, names, warnings):
+    for name in names:
+        if name.casefold() in _SKIP_DIRS:
+            continue
+        path = folder / name
+        try:
+            info = path.lstat()
+        except OSError as exc:
+            warnings.append(f"无法核对技能子目录 {path}：{exc}")
+            continue
+        if not (stat.S_ISLNK(info.st_mode) or getattr(info, "st_reparse_tag", 0) == stat.IO_REPARSE_TAG_MOUNT_POINT):
+            yield name
+
+
+def _scan_skill_roots(roots: list[str], *, stats=None, warnings=None, cancelled=None) -> dict[str, dict]:
     stats = stats if stats is not None else {}
     warnings = warnings if warnings is not None else []
     stats.update(scanned_dirs=0, scanned_roots=0, missing_roots=[])
     live = {}
 
     for value in roots:
-        root = _expand_path(value)
+        declared = _expand_path(value)
         try:
+            root = declared.resolve()
             exists = root.is_dir()
-        except OSError as exc:
-            warnings.append(f"无法访问技能目录 {root}：{exc}")
+        except (OSError, RuntimeError) as exc:
+            warnings.append(f"无法访问技能目录 {declared}：{exc}")
             continue
         if not exists:
-            stats["missing_roots"].append(str(root))
+            stats["missing_roots"].append(str(declared))
             continue
         stats["scanned_roots"] += 1
         for directory, subdirs, filenames in os.walk(
             root, onerror=lambda exc: warnings.append(f"无法扫描技能目录：{exc}"),
         ):
+            if cancelled is not None and cancelled.is_set():
+                return live
             folder = Path(directory)
             stats["scanned_dirs"] += 1
             if len(folder.relative_to(root).parts) >= 4:
                 subdirs.clear()
             else:
-                subdirs[:] = sorted(
-                    (name for name in subdirs if name.lower() not in _SKIP_DIRS),
-                    key=str.casefold,
-                )
+                subdirs[:] = sorted(_nested_directories(folder, subdirs, warnings), key=str.casefold)
             for name in sorted(filenames, key=str.casefold):
                 if name.lower() != "skill.md":
                     continue
                 try:
-                    record = _live_record(folder / name, root)
+                    entry = (folder / name).resolve(strict=True)
+                    if not entry.is_relative_to(root):
+                        warnings.append(f"技能入口指向扫描根目录外：{folder / name}")
+                        continue
+                    record = _live_record(entry, root)
+                    record["declared_root"] = str(declared)
+                    record["intake_entry"] = (os.path.normcase(str(root)),
+                                              os.path.normcase((folder / name).relative_to(root).as_posix()), record["id"])
                 except (OSError, RuntimeError) as exc:
                     warnings.append(f"无法读取 {folder / name}：{exc}")
                     continue
@@ -153,7 +198,7 @@ def _scan_skill_roots(roots: list[str], *, stats=None, warnings=None) -> dict[st
 
 def _read_asset(path: Path, fallback, warnings: list[str], *, warn_if_missing=False):
     try:
-        value = json.loads(path.read_text(encoding="utf-8-sig"))
+        value = decode_json(path.read_text(encoding="utf-8-sig"))
         if type(value) is not type(fallback):
             raise ValueError("JSON 数据类型不符")
         return value
@@ -165,7 +210,7 @@ def _read_asset(path: Path, fallback, warnings: list[str], *, warn_if_missing=Fa
     return fallback
 
 
-def apply_skill_state(skill: dict, store: SkillStore) -> dict:
+def apply_skill_state(skill: dict, store) -> dict:
     choice = store.choices.get(skill["id"], {})
     count, rating = store.skill_rating_summary(skill["id"])
     return {
@@ -175,11 +220,14 @@ def apply_skill_state(skill: dict, store: SkillStore) -> dict:
 
 
 class SkillCatalog:
-    def __init__(self, config: dict):
+    def __init__(self, config: dict, *, youmind_profile=None, overlay_path=None):
         self.selector_repo = _expand_path(config.get("selector_repo") or DEFAULT_SELECTOR_REPO)
         self.skill_roots = [_expand_path(root) for root in config.get("skill_roots", DEFAULT_SKILL_ROOTS)]
+        self.youmind_roots = tuple(config.get("youmind_cache_roots", ()))
+        self._youmind_profile = youmind_profile
+        self.overlay = LocalizationOverlay(overlay_path) if overlay_path is not None else None
 
-    def load(self, store: SkillStore) -> CatalogSnapshot:
+    def load(self, store, *, cancelled=None) -> CatalogSnapshot | None:
         started = perf_counter()
         warnings, stats = [], {}
         curated = _read_asset(self.selector_repo / "curated-skills.json", [], warnings, warn_if_missing=True)
@@ -191,15 +239,24 @@ class SkillCatalog:
             family_rows = []
         families = [
             row for row in family_rows if isinstance(row, dict) and isinstance(row.get("id"), str)
-            and all(isinstance(row.get(field, []), list) for field in ("rootIds", "memberIds", "prefixes"))
+            and all(isinstance(row.get(field, []), list) and all(isinstance(value, str) for value in row.get(field, []))
+                    for field in ("rootIds", "memberIds", "prefixes"))
         ]
 
-        live = _scan_skill_roots(self.skill_roots, stats=stats, warnings=warnings)
-        youmind = self.selector_repo / YOUMIND_SKILL_PATH
-        if YOUMIND_SKILL_ID not in live and youmind.is_file():
+        live = _scan_skill_roots(self.skill_roots, stats=stats, warnings=warnings, cancelled=cancelled)
+        if cancelled is not None and cancelled.is_set():
+            return None
+        inventory = tuple(sorted(record["intake_entry"] for record in live.values()))
+        overrides, overlay_warning = self.overlay.load() if self.overlay else ({}, "")
+        if overlay_warning:
+            warnings.append(overlay_warning)
+        source = discover_youmind(self.selector_repo, self.youmind_roots, profile=self._youmind_profile)
+        if source:
+            youmind = source.entry_path
             try:
                 live[YOUMIND_SKILL_ID] = {
                     **_live_record(youmind, youmind.parent.parent), "id": YOUMIND_SKILL_ID,
+                    "userInvocable": False,
                 }
             except (OSError, RuntimeError) as exc:
                 warnings.append(f"无法读取 YouMind 技能入口：{exc}")
@@ -208,10 +265,15 @@ class SkillCatalog:
         for card in curated:
             if not isinstance(card, dict) or not isinstance(card.get("id"), str) or not card["id"]:
                 continue
+            if any(card.get(key) is not None and not isinstance(card[key], str)
+                   for key in ("title", "category", "description", "whenToUse")):
+                warnings.append(f"忽略字段类型错误的精选技能 {card['id']}")
+                continue
             active = live.get(card["id"], {})
             merged[card["id"]] = merged_card = {
                 **active, **card, "origin": "existing", "available": bool(active),
                 "path": active.get("path"), "source_root": active.get("source_root"),
+                "declared_root": active.get("declared_root"),
                 "userInvocable": active.get("userInvocable", False),
                 "modelInvocable": active.get("modelInvocable", False),
             }
@@ -235,10 +297,27 @@ class SkillCatalog:
                 "available": entry.is_file(), "userInvocable": False, "modelInvocable": False,
             }
 
-        skills = [
-            apply_skill_state(localize_skill(skill, localizations), store)
-            for skill in assign_skill_families(list(merged.values()), families)
-        ]
+        skills, localized_ids = [], set()
+        for skill in assign_skill_families(list(merged.values()), families):
+            if cancelled is not None and cancelled.is_set():
+                return None
+            localized = localizations.get(skill["id"])
+            if isinstance(localized, dict) and any(
+                localized.get(field) is not None and not isinstance(localized[field], str)
+                for field in ("title", "description", "whenToUse")
+            ):
+                warnings.append(f"忽略字段类型错误的本地化技能 {skill['id']}")
+                localized = None
+            if skill["id"] in overrides:
+                localized = {**(localized if isinstance(localized, dict) else {}), **overrides[skill["id"]]}
+            if isinstance(localized, dict):
+                localized_ids.add(skill["id"])
+                skill = localize_skill(skill, {skill["id"]: localized})
+            skill["title"] = skill.get("title") or skill["id"]
+            skill["reference_files"] = reference_list(skill.get("path"))
+            skill["_search"] = prepare_search(skill, CATEGORY_LABELS)
+            skills.append(apply_skill_state(skill, store))
         stats.update(total=len(skills), available=sum(skill["available"] for skill in skills),
                      localizations=len(localizations), load_ms=round((perf_counter() - started) * 1000))
-        return CatalogSnapshot(skills, families, warnings, stats)
+        return CatalogSnapshot(skills, families, warnings, stats, source, youmind_cache_status(source),
+                               inventory, frozenset(localized_ids))

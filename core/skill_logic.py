@@ -5,6 +5,8 @@ import re
 from itertools import islice
 from pathlib import Path
 
+from core.matching import normalized, prepare_search, search_rank, task_recommendations, words
+
 STATUSES = ("testing", "keep", "watch", "retired")
 STATUS_LABELS = dict(zip(STATUSES, ("测试中", "保留", "观察", "隐藏")))
 CATEGORY_LABELS = {
@@ -41,31 +43,6 @@ _GENERAL = (
     ("coding", re.compile(r"代码|coding|开发|debug|git", re.I)),
     ("reverse", re.compile(r"反推|逆向|参考解析|reverse", re.I)),
 )
-_CONCEPTS = (
-    ("视频", "video", "seedance", "运镜"),
-    ("图片", "图像", "生图", "image", "头像", "人像"),
-    ("分镜", "storyboard"),
-    ("小说", "novel", "写作"),
-    ("剧本", "script", "台词"),
-    ("浏览器", "browser", "网页"),
-    ("搜索", "search", "检索"),
-    ("表格", "excel", "xlsx"),
-    ("文档", "word", "docx"),
-    ("幻灯", "ppt", "演示"),
-    ("pdf",),
-    ("blender", "三维", "3d"),
-    ("代码", "coding", "debug"),
-    ("反推", "逆向", "reverse"),
-    ("mj", "midjourney"),
-    ("表演", "acting", "动作"),
-    ("摄影", "镜头", "camera"),
-    ("调色", "grading"),
-)
-_SEARCH_FIELDS = (
-    "id", "title", "description", "whenToUse", "originalTitle",
-    "originalDescription", "originalWhenToUse", "familyTitle",
-    "familyDescription", "keywords", "platforms",
-)
 _REFERENCE_EXTENSIONS = {".md", ".json", ".yml", ".yaml", ".txt", ".csv"}
 _SLASH_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
@@ -86,17 +63,20 @@ def localize_skill(skill: dict, localizations: dict) -> dict:
     card = localizations.get(skill["id"])
     if not isinstance(card, dict):
         return skill
-    description = card.get("description", skill.get("description", ""))
+    description = card.get("description") or skill.get("description") or ""
     when = card.get("whenToUse")
+    category = card.get("category")
     return {
         **skill,
         "originalTitle": skill.get("title", ""),
         "originalDescription": skill.get("description", ""),
         "originalWhenToUse": skill.get("whenToUse", ""),
-        "title": card.get("title", skill.get("title", skill["id"])),
+        "title": card.get("title") or skill.get("title") or skill["id"],
         "description": description,
         "whenToUse": description if when is None else when,
-        "keywords": card.get("keywords") or [],
+        "keywords": list(dict.fromkeys((*words(skill.get("keywords")), *words(card.get("keywords"))))),
+        "aliases": list(dict.fromkeys((*words(skill.get("aliases")), *words(card.get("aliases"))))),
+        "category": category if isinstance(category, str) and category in CATEGORY_LABELS else skill.get("category"),
     }
 
 
@@ -128,61 +108,19 @@ def assign_skill_families(skills: list[dict], families: list[dict]) -> list[dict
     return result
 
 
-def _searchable(value) -> str:
-    if isinstance(value, str):
-        return value.lower()
-    if isinstance(value, dict):
-        words = value.values()
-    elif isinstance(value, (list, tuple)):
-        words = value
-    else:
-        return ""
-    return " ".join(word.lower() for word in words if isinstance(word, str))
-
-
 def skill_search_text(skill: dict) -> str:
-    return " ".join(filter(None, (_searchable(skill.get(key)) for key in _SEARCH_FIELDS)))
+    return (skill.get("_search") or prepare_search(skill, CATEGORY_LABELS, phonetics=False))["direct"]
+
+
+def recommendation_category(brief: str) -> str:
+    query = normalized(brief)
+    return next((key for key, title in CATEGORY_LABELS.items() if query == normalized(title)), "")
 
 
 def recommend_skills(skills: list[dict], brief: str) -> list[dict]:
-    query = brief[:1000].lower()
-    concepts = [group for group in _CONCEPTS if any(word in query for word in group)]
-    words = [word for word in re.split(r"[\s,，。；;：:！？!?]+", query) if len(word) > 1]
-    candidates = [
-        (skill, skill_search_text(skill)) for skill in skills
-        if skill.get("available") and skill.get("status") != "retired"
-    ]
-
-    def rank(terms, *, fallback=False):
-        ranked = []
-        for skill, haystack in candidates:
-            matches = [
-                next(word for word in group if word in query) for group in concepts
-                if any(word in haystack for word in group)
-            ]
-            exact = [word for word in terms if word in haystack]
-            if not matches and not exact:
-                continue
-            score = len(matches) * 10 + len(exact) * 3
-            score += (2 if skill.get("favorite") else 0) + (1 if skill.get("status") == "keep" else 0)
-            tags = list(dict.fromkeys(matches + exact))
-            if fallback:
-                tags = [tag for tag in tags if not any(tag != other and tag in other for other in tags)]
-            tags = tags[:4]
-            ranked.append((score, {**skill, "reason": "用途匹配：" + "、".join(tags)}))
-        return [skill for _, skill in sorted(ranked, key=lambda row: (-row[0], row[1]["id"]))]
-
-    ranked = rank(words)
-    if not ranked:
-        # 无空格中文任务可能整句都不在目录里。未命中时再尝试其中的短语。
-        phrases = {}
-        for phrase in re.findall(r"[\u3400-\u9fff]{4,}", query):
-            for width in (4, 3, 2):
-                for start in range(len(phrase) - width + 1):
-                    phrases[phrase[start:start + width]] = None
-        if phrases:
-            ranked = rank(phrases, fallback=True)
-    return ranked
+    if recommendation_category(brief):
+        return []
+    return task_recommendations(skills, brief, CATEGORY_LABELS)
 
 
 def filter_and_score_skills(
@@ -190,7 +128,8 @@ def filter_and_score_skills(
     status_filter: str = "", favorites_only: bool = False,
     available_only: bool = True, show_children: bool = False,
 ) -> list[dict]:
-    terms = list(dict.fromkeys(query.lower().split()))
+    query = normalized(query)
+    terms = tuple(dict.fromkeys(query.split()))
     rooted = {skill.get("familyId") for skill in skills if skill.get("familyRoot")} - {None, ""}
     hide_children = not (show_children or terms or favorites_only)
     matches = []
@@ -205,42 +144,16 @@ def filter_and_score_skills(
         if hide_children and skill.get("familyId") in rooted and not skill.get("familyRoot"):
             continue
         if terms:
-            haystack = skill_search_text(skill)
-            if not all(term in haystack for term in terms):
-                continue
-        matches.append(skill)
-
-    if terms:
-        return sorted(matches, key=lambda skill: (-_search_score(skill, terms), _search_title(skill)))
-    return sorted(matches, key=lambda skill: (
-        not skill.get("favorite"), not skill.get("familyRoot"),
-        STATUSES.index(skill["status"]) if skill.get("status") in STATUSES else 0,
-        _search_title(skill),
-    ))
-
-
-def _search_title(skill: dict) -> str:
-    return skill.get("title") or skill["id"]
-
-
-def _search_score(skill: dict, terms: list[str]) -> int:
-    title = _search_title(skill).lower()
-    skill_id = skill["id"].lower()
-    keywords = _searchable(skill.get("keywords"))
-    category = CATEGORY_LABELS.get(skill.get("category"), "").lower()
-    description = _searchable([skill.get("description"), skill.get("whenToUse")])
-    score = 30 if skill.get("familyRoot") else 0
-    score += (4 if skill.get("favorite") else 0) + (3 if skill.get("status") == "keep" else 0)
-    for term in terms:
-        if title == term:
-            score += 100
-        elif title.startswith(term):
-            score += 60
-        elif term in title:
-            score += 40
-        score += 15 * (term in skill_id) + 12 * (term in keywords)
-        score += 8 * (term in category) + 4 * (term in description)
-    return score
+            index = skill.get("_search") or prepare_search(skill, CATEGORY_LABELS)
+            score = search_rank(index, query, terms)
+            if score:
+                matches.append((-score, not skill.get("favorite"), skill.get("title") or skill["id"], skill["id"], skill))
+        else:
+            matches.append((not skill.get("favorite"), not skill.get("familyRoot"),
+                            STATUSES.index(status) if status in STATUSES else 0,
+                            skill.get("title") or skill["id"], skill["id"], skill))
+    matches.sort(key=lambda row: row[:-1])
+    return [row[-1] for row in matches]
 
 
 def reference_list(skill_path: str, limit: int = 40) -> list[str]:
@@ -295,7 +208,9 @@ def build_portable_prompt(
             f"   职责：{_role(roles, skill['id'], default)}",
             f"   技能入口：{_absolute_path(skill)}",
         ])
-        refs = reference_list(skill.get("path"))
+        refs = skill.get("reference_files")
+        if refs is None:
+            refs = reference_list(skill.get("path"))
         if refs:
             lines.extend([f"   参考文件目录：{Path(_absolute_path(skill)).parent}",
                           f"   参考文件：{', '.join(refs)}"])
@@ -308,19 +223,20 @@ def build_portable_prompt(
     return "\n".join(lines)
 
 
+def dsh_commands(skills: list[dict], primary_id: str) -> list[str]:
+    return [f"/{skill['id']}" for skill in _primary_first(skills, primary_id)
+            if _SLASH_ID.fullmatch(skill["id"]) and skill.get("userInvocable") is not False]
+
+
 def build_dsh_prompt(
     skills: list[dict], primary_id: str, roles: dict[str, str], brief: str,
 ) -> tuple[str, list[str]]:
     ordered = _primary_first(skills, primary_id)
     if not ordered:
         return "", []
-    slash_lines, path_lines = [], []
-    for skill in ordered:
-        skill_id = skill["id"]
-        if _SLASH_ID.fullmatch(skill_id) and skill.get("userInvocable") is not False:
-            slash_lines.append(f"/{skill_id}")
-        else:
-            path_lines.append(f"请完整读取技能入口 {_absolute_path(skill)}，并按需读取其参考文档。")
+    slash_lines = dsh_commands(ordered, primary_id)
+    path_lines = [f"请完整读取技能入口 {_absolute_path(skill)}，并按需读取其参考文档。"
+                  for skill in ordered if f"/{skill['id']}" not in slash_lines]
 
     primary, *helpers = ordered
     brief = brief[:6000]

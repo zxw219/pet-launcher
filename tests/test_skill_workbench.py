@@ -31,6 +31,31 @@ def write_file(path, content=""):
     return path
 
 
+def wait_for(predicate, timeout=3):
+    from PySide6.QtCore import QEventLoop, QTimer
+
+    if predicate():
+        return
+    loop = QEventLoop()
+    probe = QTimer()
+    deadline = QTimer()
+    deadline.setSingleShot(True)
+    deadline.timeout.connect(loop.quit)
+
+    def check():
+        if predicate():
+            loop.quit()
+
+    probe.timeout.connect(check)
+    probe.start(10)
+    deadline.start(round(timeout * 1000))
+    loop.exec()
+    probe.stop()
+    deadline.stop()
+    if not predicate():
+        raise AssertionError("Qt updates did not arrive before the deadline")
+
+
 def skill(skill_id, **fields):
     return {"id": skill_id, "title": skill_id, "available": True, "status": "testing", **fields}
 
@@ -124,7 +149,8 @@ class CatalogTests(unittest.TestCase):
             root = Path(folder)
             store = SkillStore(root / "state.json")
             with patch.dict(os.environ, {"PET_SELECTOR_TEST_ROOT": str(root / "selector")}):
-                catalog = SkillCatalog({"selector_repo": "%PET_SELECTOR_TEST_ROOT%", "skill_roots": []})
+                catalog = SkillCatalog({"selector_repo": "%PET_SELECTOR_TEST_ROOT%", "skill_roots": []},
+                                       youmind_profile=root / "unused-profile")
                 missing = catalog.load(store)
             self.assertEqual(missing.stats["available"], 0)
             self.assertTrue(missing.warnings)
@@ -273,8 +299,8 @@ class StoreTests(unittest.TestCase):
         before = self.path.read_bytes()
         loaded = SkillStore(self.path)
         self.assertEqual(loaded.choices, self.store.choices)
-        self.assertEqual(json.loads(before)["schemaVersion"], 1)
-        with patch("core.skill_store.os.replace", side_effect=PermissionError("locked")):
+        self.assertEqual(json.loads(before)["schemaVersion"], 2)
+        with patch("core.settings.os.replace", side_effect=PermissionError("locked")):
             with self.assertRaises(PermissionError):
                 self.store.set_choice("film", "watch")
         self.assertEqual(self.path.read_bytes(), before)
@@ -384,11 +410,11 @@ class OriginalsTests(unittest.TestCase):
     def test_local_cache_search_filters_media_and_preserves_full_template(self):
         with temporary_workspace() as folder:
             selector = Path(folder)
+            write_file(selector / YOUMIND_SKILL_PATH, "Original library.")
             references = (selector / YOUMIND_SKILL_PATH).parent / "references"
             cache = {"totalPrompts": 6, "categories": [{"slug": "portrait", "file": "portrait.json", "count": 6}]}
             manifest = write_file(references / "manifest.json", json.dumps(cache))
             self.assertFalse(youmind_cache_status(selector)["available"])
-            write_file(references / ".last-updated", "1796716800000")
             records = [
                 {"id": "unillustrated", "content": "portrait rain", "sourceMedia": []},
                 {"id": "best", "title": "Rain portrait", "content": "rain " * 80,
@@ -399,10 +425,12 @@ class OriginalsTests(unittest.TestCase):
             write_file(references / "portrait.json", json.dumps(records))
             status = youmind_cache_status(selector)
             self.assertTrue(status["available"])
-            self.assertEqual((status["category_count"], status["total_prompts"]), (1, 6))
-            self.assertTrue(status["updated_at"].endswith("Z"))
+            self.assertEqual(status["category_count"], 1)
+            self.assertIsNone(status["updated_at"])
             before = manifest.read_bytes()
-            items = search_youmind_local(selector, "portrait rain", category="portrait", limit=8)["items"]
+            result = search_youmind_local(selector, "portrait rain", category="portrait", limit=8)
+            self.assertEqual(result["scanned_records"], 6)
+            items = result["items"]
             self.assertEqual(len(items), 3)
             self.assertEqual(items[0]["id"], "best")
             self.assertEqual(items[0]["sourceMedia"], records[1]["sourceMedia"][:1])
@@ -434,6 +462,7 @@ class WorkbenchOffscreenTests(unittest.TestCase):
         for icon, avatar in zip(self.icons, ("chatgpt.png", "dsh.png")):
             icon.update(avatar=str(ROOT / "assets" / avatar), _avatar=str(ROOT / "assets" / avatar))
         self.config = {"selector_repo": str(self.selector), "skill_roots": [str(self.skill_root)]}
+        self.catalog = SkillCatalog(self.config, youmind_profile=self.root / "unused-profile")
         for skill_id, description in (
             ("film-root", "image prompt camera"), ("film-child", "image storyboard camera"),
             ("lighting", "light camera"),
@@ -452,6 +481,11 @@ class WorkbenchOffscreenTests(unittest.TestCase):
         write_file(self.selector / "packs" / "image-prompt-reverse" / "SKILL.md", "Original pack.")
         write_file(self.selector / YOUMIND_SKILL_PATH, "Original library.")
 
+    def choose_skill(self, window, skill_id):
+        self.assertTrue(window._catalog_model.find(skill_id).isValid())
+        window._catalog_view.focus_row(skill_id)
+        window._current_choose.click()
+
     def test_open_search_select_reorder_preview_and_dispatch_signal(self):
         from PySide6.QtCore import Qt
         from PySide6.QtTest import QSignalSpy, QTest
@@ -464,7 +498,7 @@ class WorkbenchOffscreenTests(unittest.TestCase):
         pet = PetWindow(str(ROOT / "assets" / "pet.png"), size=96)
         panel = Panel(self.icons, rows=[["chatgpt"], ["dsh"]])
         store = SkillStore(self.root / "state.json")
-        window = SkillWindow(self.icons, SkillCatalog(self.config), store, self.config)
+        window = SkillWindow(self.icons, self.catalog, store, self.config)
         for widget in (pet, panel, window):
             self.addCleanup(widget.close)
         pet.skill_workbench_requested.connect(window.show_centered)
@@ -488,17 +522,17 @@ class WorkbenchOffscreenTests(unittest.TestCase):
         self.assertEqual(panel_spy.count(), 1)
         self.assertTrue(window.isVisible())
 
-        self.assertNotIn("film-child", window._cards)
-        family = window.findChild(QPushButton, "familyToggle")
-        family.click()
-        self.assertTrue(window._cards["film-child"].isVisible())
+        self.assertFalse(window._catalog_model.find("film-child").isValid())
+        window._catalog_view.focus_row(("family", "film"))
+        window._current_choose.click()
+        self.assertTrue(window._catalog_model.find("film-child").isValid())
         window._search.setText("storyboard camera")
         QTest.qWait(200)
-        self.assertTrue(window._cards["film-child"].isVisible())
-        self.assertFalse(window._cards["film-root"].isVisible())
+        self.assertTrue(window._catalog_model.find("film-child").isValid())
+        self.assertFalse(window._catalog_model.find("film-root").isValid())
         window._search.setText("storyboard unmatched")
         QTest.qWait(200)
-        self.assertFalse(window._cards["film-child"].isVisible())
+        self.assertFalse(window._catalog_model.find("film-child").isValid())
         window._clear_filters()
 
         window._dispatch_buttons[""].click()
@@ -507,25 +541,30 @@ class WorkbenchOffscreenTests(unittest.TestCase):
         window._task.setPlainText("测试 image prompt")
         window._recommend()
         self.assertTrue(window._recommend_scroll.isVisible())
-        window._cards["film-root"].select.click()
+        self.choose_skill(window, "film-root")
         self.assertIn("【主技能】电影库", window._preview.toPlainText())
         self.assertIn("references/guide.md", window._preview.toPlainText())
         window._dispatch_buttons[""].click()
         self.assertEqual(dispatch_spy.at(0)[0], "")
 
         window._combine.click()
+        window._task.setPlainText("测试 image prompt")
         window._dispatch_buttons["dsh"].click()
         self.assertIn("至少需要", window._draft_status.text())
         self.assertEqual(dispatch_spy.count(), 1)
         window._show_children.setChecked(True)
-        for skill_id in ("film-child", "lighting", "pack:image-prompt-reverse"):
-            window._cards[skill_id].select.click()
+        for skill_id in ("film-root", "film-child", "lighting", "pack:image-prompt-reverse"):
+            self.choose_skill(window, skill_id)
         window._move_helper("lighting", -1)
         window._set_primary("film-child")
         current = window._selected_cards.itemAt(1).widget()
         current.findChild(QLineEdit).setText("负责确定摄影方案")
         window._dispatch_buttons["dsh"].click()
+        self.assertEqual(dispatch_spy.count(), 1)
+        confirmed = window._preview.toPlainText()
+        window._dispatch_buttons["dsh"].click()
         agent, draft, payload = dispatch_spy.at(1)
+        self.assertEqual(draft, confirmed)
         self.assertEqual(agent, "dsh")
         self.assertEqual(draft.splitlines()[:4], ["/film-child", "/film-root", "/lighting", ""])
         self.assertEqual(payload["kind"], "combination")
@@ -546,12 +585,11 @@ class WorkbenchOffscreenTests(unittest.TestCase):
         from ui.skill_window import SkillWindow
 
         store = SkillStore(self.root / "state.json")
-        window = SkillWindow(self.icons, SkillCatalog(self.config), store, self.config)
+        window = SkillWindow(self.icons, self.catalog, store, self.config)
         self.addCleanup(window.close)
         window.show_centered()
         window._task.setPlainText("保留正在编辑的任务")
-        card = window._cards["film-root"]
-        card.select.click()
+        self.choose_skill(window, "film-root")
         draft = window._preview.toPlainText()
         observed = {}
 
@@ -568,7 +606,7 @@ class WorkbenchOffscreenTests(unittest.TestCase):
                 dialog.reject()
 
         QTimer.singleShot(0, reopen_workbench)
-        next(button for button in card.findChildren(QPushButton) if button.text() == "详情").click()
+        window._current_details.click()
         self.assertEqual(observed, {
             "owner": window, "topmost": True, "modality": Qt.WindowModal, "targeted_dialog": True,
         })
@@ -580,24 +618,44 @@ class WorkbenchOffscreenTests(unittest.TestCase):
         from PySide6.QtWidgets import QComboBox, QPushButton
 
         import app
+        from core.settings import Loaded
+
+        outcomes = iter([
+            launcher.LaunchUpdate(launcher.LaunchState.LAUNCH_ACCEPTED, True),
+            launcher.LaunchUpdate(launcher.FOCUSED, True, 123),
+            launcher.LaunchUpdate(launcher.LaunchState.LAUNCH_ACCEPTED, True),
+        ])
+
+        def complete_launch(_target, callback):
+            callback(next(outcomes))
+            return True
 
         settings = {"icons": self.icons, "skills": self.config, "pet": {"avatar": self.icons[0]["avatar"]}}
         with patch.object(app, "ROOT", self.root), patch.object(app, "POS_PATH", self.root / "pos.json"), \
-                patch.object(app, "load_config", return_value=settings), patch.object(app.search_tool, "build_index", return_value=[]), \
+                patch.object(app, "load_config", return_value=Loaded(settings)), patch.object(app, "SkillCatalog", return_value=self.catalog), \
+                patch.object(app.search_tool, "build_index", return_value=[]), \
                 patch.object(app, "autostart_enabled", return_value=False), patch.object(app.LauncherApp, "_skill_notice") as notice, \
-                patch.object(launcher, "launch", side_effect=[(launcher.NOT_FOUND, 0), (launcher.FOCUSED, 123)]) as launch, \
+                patch.object(launcher.LaunchController, "request", side_effect=complete_launch) as launch, \
                 patch.object(launcher, "open_url_in_chrome", return_value=(launcher.STARTED, "已打开")) as open_web:
             instance = app.LauncherApp()
-            for widget in (instance.pet, instance.panel, instance.search, instance.skill_window):
+            self.assertIsNone(instance.skill_window)
+            self.assertIsNone(instance.skill_store)
+            for widget in (instance.pet, instance.panel, instance.search):
                 self.addCleanup(widget.close)
-            self.addCleanup(instance.tray.hide)
-            window = instance.skill_window
+            self.addCleanup(instance.shutdown)
+            with patch.object(app, "set_autostart", return_value=False) as set_autostart:
+                instance._autostart_action.setChecked(True)
+                set_autostart.assert_called_once_with(True)
+                self.assertFalse(instance._autostart_action.isChecked())
             fixed_avatar = instance.pet._pixmap.cacheKey()
             tray_actions = {action.text(): action for action in instance.tray.contextMenu().actions()}
             tray_actions["技能选择器"].trigger()
+            window = instance.skill_window
+            self.addCleanup(window.close)
             self.assertTrue(window.isVisible())
+            wait_for(lambda: window._catalog_model.find("film-root").isValid())
             window._task.setPlainText("制作电影分镜")
-            window._cards["film-root"].select.click()
+            self.choose_skill(window, "film-root")
             window._dispatch_buttons[""].click()
             launch.assert_not_called()
             self.assertEqual(len(instance.skill_store.trials), 1)
@@ -605,15 +663,20 @@ class WorkbenchOffscreenTests(unittest.TestCase):
             self.assertTrue(window.isVisible())
 
             window._dispatch_buttons["dsh"].click()
+            launch.assert_not_called()
+            window._dispatch_buttons["dsh"].click()
             self.assertTrue(window.isVisible())
-            self.assertIn("草稿已复制到剪贴板", notice.call_args.args[0])
+            self.assertIn("前台未核验", notice.call_args.args[0])
             self.assertTrue(self.qt.clipboard().text().startswith("/film-root\n\n"))
             window._dispatch_buttons["dsh"].click()
             self.assertFalse(window.isVisible())
             self.assertEqual(launch.call_count, 2)
-            self.assertIn("Ctrl+V", notice.call_args.args[0])
+            self.assertIn("手动粘贴", notice.call_args.args[0])
             self.assertEqual(instance.pet._pixmap.cacheKey(), fixed_avatar)
             self.assertEqual(len(SkillStore(instance.skill_store.path).trials), 3)
+            self.assertEqual([trial["deliveryStatus"] for trial in instance.skill_store.trials],
+                             ["focused", "launch_accepted", "copied"])
+            self.assertEqual(len({trial["id"] for trial in instance.skill_store.trials}), 3)
 
             tray_actions["技能选择器"].trigger()
             self.assertEqual(window._task.toPlainText(), "制作电影分镜")
@@ -621,17 +684,16 @@ class WorkbenchOffscreenTests(unittest.TestCase):
             window._tabs.setCurrentIndex(1)
             window._history_query.setText("DSH")
             window._render_history()
-            self.assertEqual(window._history_cards.count(), 2)
-            trial_card = window._history_cards.itemAt(0).widget()
-            buttons = {button.text(): button for button in trial_card.findChildren(QPushButton)}
+            self.assertEqual(window._history_model.rowCount(), 2)
+            window._history_view.setCurrentIndex(window._history_model.index(0, 0))
 
             def confirm_review():
                 dialog = self.qt.activeModalWidget()
-                dialog.findChild(QComboBox).setCurrentIndex(3)
+                next(combo for combo in dialog.findChildren(QComboBox) if combo.findData(4) != -1).setCurrentIndex(3)
                 dialog.accept()
 
             QTimer.singleShot(0, confirm_review)
-            buttons["评价 1–5 星"].click()
+            next(button for button in window._history_buttons if button.text() == "评价").click()
             self.assertEqual(instance.skill_store.skill_rating_summary("film-root"), (1, 4.0))
             window._load_trial(instance.skill_store.trials[0])
             self.assertEqual(window._tabs.currentIndex(), 0)
@@ -641,42 +703,51 @@ class WorkbenchOffscreenTests(unittest.TestCase):
             window.open_original_web_requested.emit("https://www.aipromptfill.com/")
             open_web.assert_not_called()
             window.open_original_web_requested.emit("promptfill")
+            wait_for(lambda: open_web.called)
             open_web.assert_called_once_with("https://www.aipromptfill.com/")
             self.assertIn("尚未拉取完整库", window._youmind_status.text())
-            with patch.object(launcher, "launch", return_value=(launcher.STARTED, 0)):
-                window._dispatch_youmind("chatgpt")
-            self.assertIn("references/manifest.json", self.qt.clipboard().text())
+            window._dispatch_youmind("chatgpt")
+            self.assertEqual(launch.call_count, 2)
+            window._dispatch_youmind("chatgpt")
+            self.assertIn(str(window._snapshot.youmind_source.manifest_path), self.qt.clipboard().text())
             self.assertIn(str(self.selector / YOUMIND_SKILL_PATH), self.qt.clipboard().text())
             self.assertEqual(instance.skill_store.trials[0]["skillId"], "ai-image-prompts-skill")
 
             new_skill = write_file(self.skill_root / "new-skill" / "SKILL.md", "New skill.")
             tray_actions["刷新技能目录"].trigger()
+            wait_for(lambda: "new-skill" in window._skills)
             self.assertEqual(window._skills["new-skill"]["path"], str(new_skill.resolve()))
+            with patch.object(self.catalog, "skill_roots", [self.root / "unavailable-root"]):
+                tray_actions["刷新技能目录"].trigger()
+                wait_for(lambda: not instance._catalog_loading)
+            self.assertIn("unavailable-root", window._notice.text())
+            self.assertIn("new-skill", window._skills)
 
     def test_import_export_and_copy_original_template(self):
-        from PySide6.QtWidgets import QFileDialog, QPushButton
+        from PySide6.QtWidgets import QPushButton
 
         from ui.skill_window import SkillWindow
 
         store = SkillStore(self.root / "state.json")
-        window = SkillWindow(self.icons, SkillCatalog(self.config), store, self.config)
+        window = SkillWindow(self.icons, self.catalog, store, self.config)
         self.addCleanup(window.close)
+        self.addCleanup(window.stop_background)
         state = write_file(self.root / "incoming.json", json.dumps({
             "schemaVersion": 1,
             "choices": {
                 "film-root": {"status": "keep", "favorite": True, "updatedAt": "2026-12-08T08:00:00Z"},
             },
         }))
-        with patch.object(QFileDialog, "getOpenFileName", return_value=(str(state), "")):
+        with patch.object(window, "_select_state_file", return_value=str(state)):
             window._import_json()
         self.assertEqual(window._skills["film-root"]["status"], "keep")
         self.assertTrue(window._skills["film-root"]["favorite"])
         exported = self.root / "exported.json"
-        with patch.object(QFileDialog, "getSaveFileName", return_value=(str(exported), "")):
+        with patch.object(window, "_select_state_file", return_value=str(exported)):
             window._export_json()
         self.assertEqual(json.loads(exported.read_text(encoding="utf-8"))["choices"], store.choices)
         protected = self.selector / "exported.json"
-        with patch.object(QFileDialog, "getSaveFileName", return_value=(str(protected), "")):
+        with patch.object(window, "_select_state_file", return_value=str(protected)):
             window._export_json()
         self.assertFalse(protected.exists())
 
@@ -693,6 +764,7 @@ class WorkbenchOffscreenTests(unittest.TestCase):
         window._tabs.setCurrentIndex(2)
         window._youmind_query.setText("portrait")
         window._search_youmind()
+        wait_for(lambda: window._youmind_counts == (1, 1))
         self.assertEqual(window._youmind_results.count(), 1)
         window._youmind_results.itemAt(0).widget().findChild(QPushButton).click()
         self.assertEqual(self.qt.clipboard().text(), body)
