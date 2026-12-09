@@ -9,6 +9,8 @@ from PySide6.QtWidgets import (
     QApplication, QLineEdit, QListWidget, QListWidgetItem, QVBoxLayout, QWidget,
 )
 
+from core import launcher
+
 WIDTH = 620
 CORNER = 16
 INPUT_HEIGHT = 54
@@ -48,7 +50,7 @@ class SearchWindow(QWidget):
             """
         )
         self._input.textChanged.connect(self._refresh)
-        self._input.returnPressed.connect(self._commit_first)
+        self._input.returnPressed.connect(self._commit_selected)
         self._input.installEventFilter(self)
         layout.addWidget(self._input)
 
@@ -120,18 +122,15 @@ class SearchWindow(QWidget):
             height += count * ROW_HEIGHT + 12
         self.setFixedSize(WIDTH, height)
 
-    def _commit_first(self):
-        if self._results.count():
-            self._commit_item(self._results.item(0))
-        elif self._input.text().strip():
-            from core.search import search
-            hits = search(self._input.text(), self._index, limit=1)
-            if hits:
-                self.target_chosen.emit(hits[0])
+    def _commit_selected(self):
+        item = self._results.currentItem()
+        if item is not None:
+            self._commit_item(item)
 
     def _commit_item(self, item):
         entry = item.data(Qt.UserRole)
         if entry:
+            self.dismiss()
             self.target_chosen.emit(entry)
 
     # ── 键盘 ──
@@ -150,36 +149,13 @@ class SearchWindow(QWidget):
         return super().eventFilter(obj, event)
 
     def _force_foreground(self):
-        """Qt 的 activateWindow 对 topmost Tool 窗口常被系统拒绝，借前台线程硬拉一次。"""
-        try:
-            import ctypes
-            user32 = ctypes.WinDLL("user32", use_last_error=True)
-            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-            hwnd = int(self.winId())
-            current = kernel32.GetCurrentThreadId()
-            fg = user32.GetForegroundWindow()
-            threads = {user32.GetWindowThreadProcessId(fg, None) if fg else 0,
-                       user32.GetWindowThreadProcessId(hwnd, None)}
-            attached = []
-            for thread in threads:
-                if thread and thread != current and user32.AttachThreadInput(current, thread, True):
-                    attached.append(thread)
-            try:
-                user32.SetForegroundWindow(hwnd)
-                user32.BringWindowToTop(hwnd)
-            finally:
-                for thread in attached:
-                    user32.AttachThreadInput(current, thread, False)
-        except Exception:
-            pass
+        if QApplication.platformName() == "windows":
+            launcher.focus_window(int(self.winId()), restore=False)
 
     def _is_foreground(self):
-        """用 Win32 前台窗口判断，Qt 的 isActiveWindow 在 Tool 窗口上可能不准。"""
-        try:
-            import ctypes
-            return ctypes.windll.user32.GetForegroundWindow() == int(self.winId())
-        except Exception:
-            return True
+        if QApplication.platformName() == "windows":
+            return launcher.is_foreground_window(int(self.winId()))
+        return self.isActiveWindow()
 
     def dismiss(self):
         self._auto_timer.stop()

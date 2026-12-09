@@ -1,5 +1,12 @@
-' 静默启动桌宠启动器（无控制台窗口）
+Set files = CreateObject("Scripting.FileSystemObject")
 Set shell = CreateObject("WScript.Shell")
-shell.CurrentDirectory = "C:\Users\Administrator\Desktop\pet-launcher"
-shell.Run """C:\Users\Administrator\AppData\Local\Programs\Python\Python312\pythonw.exe"" """ & _
-          shell.CurrentDirectory & "\app.py""", 0, False
+
+root = files.GetParentFolderName(WScript.ScriptFullName)
+pythonw = files.BuildPath(root, ".venv\Scripts\pythonw.exe")
+If Not files.FileExists(pythonw) Then
+    MsgBox "Missing .venv\Scripts\pythonw.exe. Set up the project virtual environment first.", 16, "pet-launcher"
+    WScript.Quit 1
+End If
+
+shell.CurrentDirectory = root
+shell.Run """" & pythonw & """ """ & files.BuildPath(root, "app.py") & """", 0, False

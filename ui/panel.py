@@ -1,13 +1,15 @@
-"""右键面板：多排智能体图标 + 末尾的搜索按钮。
+"""右键面板：多排智能体图标 + 末尾的技能选择和搜索按钮。
 
 排布由配置里的 panel.rows 决定（每组 id 占一排），没列到的图标追加到最后一行。
 面板只负责显示与收集点击，启动逻辑和搜索窗都由调用方处理。
 """
 
-from PySide6.QtCore import QPointF, QRect, QSize, Qt, QTimer, Signal
+from PySide6.QtCore import QPointF, QRect, QRectF, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import (QColor, QCursor, QIcon, QPainter, QPainterPath, QPen,
                            QPixmap)
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QToolButton, QVBoxLayout, QWidget
+
+from core import launcher
 
 ICON_SIZE = 44
 PANEL_PADDING = 10
@@ -47,14 +49,13 @@ class IconButton(QToolButton):
         )
 
 
-class SearchGlyph(QToolButton):
-    """虚线方框 + 手绘放大镜，避免 emoji 字体不可控。"""
-
-    def __init__(self, parent=None):
+class _PanelGlyph(QToolButton):
+    def __init__(self, tooltip, parent=None):
         super().__init__(parent)
         self.setFixedSize(ICON_SIZE, ICON_SIZE)
         self.setCursor(Qt.PointingHandCursor)
-        self.setToolTip("搜索并运行软件")
+        self.setToolTip(tooltip)
+        self.setAccessibleName(tooltip)
         self.setStyleSheet(
             """
             QToolButton {
@@ -65,6 +66,13 @@ class SearchGlyph(QToolButton):
             QToolButton:hover { background: rgba(255,255,255,0.14); }
             """
         )
+
+
+class SearchGlyph(_PanelGlyph):
+    """虚线方框 + 手绘放大镜，避免 emoji 字体不可控。"""
+
+    def __init__(self, parent=None):
+        super().__init__("搜索并运行软件", parent)
 
     def paintEvent(self, event):
         super().paintEvent(event)
@@ -78,9 +86,36 @@ class SearchGlyph(QToolButton):
         painter.drawLine(start, QPointF(cx + 7, cy + 7))
 
 
+class SkillGlyph(_PanelGlyph):
+    def __init__(self, parent=None):
+        super().__init__("技能选择器（双击桌宠也可打开）", parent)
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setPen(QPen(QColor(226, 226, 235, 150), 1.5))
+        painter.setBrush(Qt.NoBrush)
+        painter.drawRoundedRect(QRectF(12, 11, 15, 18), 3, 3)
+        painter.setPen(QPen(QColor(226, 226, 235), 1.5))
+        painter.setBrush(QColor(36, 37, 46))
+        painter.drawRoundedRect(QRectF(16, 15, 15, 18), 3, 3)
+        star = QPainterPath(QPointF(24, 18.5))
+        star.lineTo(25.5, 22.5)
+        star.lineTo(29.5, 24)
+        star.lineTo(25.5, 25.5)
+        star.lineTo(24, 29.5)
+        star.lineTo(22.5, 25.5)
+        star.lineTo(18.5, 24)
+        star.lineTo(22.5, 22.5)
+        star.closeSubpath()
+        painter.fillPath(star, QColor(180, 168, 255))
+
+
 class Panel(QWidget):
     agent_clicked = Signal(str)
     search_requested = Signal()
+    skill_workbench_requested = Signal()
     dismissed = Signal()
 
     def __init__(self, icons, hide_ms=900, rows=None, parent=None):
@@ -106,12 +141,15 @@ class Panel(QWidget):
                 button.clicked.connect(lambda _=False, i=icon["id"]: self.agent_clicked.emit(i))
                 row.addWidget(button)
             count = len(group)
-            # 搜索按钮固定接在最后一排末尾
+            # 技能选择和搜索接在最后一排末尾
             if index == len(groups) - 1:
+                self._skill_toggle = SkillGlyph()
+                self._skill_toggle.clicked.connect(self.skill_workbench_requested.emit)
+                row.addWidget(self._skill_toggle)
                 self._search_toggle = SearchGlyph()
                 self._search_toggle.clicked.connect(self.search_requested.emit)
                 row.addWidget(self._search_toggle)
-                count += 1
+                count += 2
             row.addStretch(1)
             layout.addLayout(row)
             counts.append(count)
@@ -153,7 +191,7 @@ class Panel(QWidget):
                 groups[-1] = groups[-1] + rest
             else:
                 groups.append(rest)
-        return groups
+        return groups or [[]]
 
     def paintEvent(self, event):
         painter = QPainter(self)
@@ -207,29 +245,8 @@ class Panel(QWidget):
             self.dismissed.emit()
 
     def _force_foreground(self):
-        """Qt 的 activateWindow 对 topmost Tool 窗口常被系统拒绝，借前台线程输入队列硬拉一次。"""
-        try:
-            import ctypes
-            from ctypes import wintypes
-            user32 = ctypes.WinDLL("user32", use_last_error=True)
-            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-            hwnd = int(self.winId())
-            current = kernel32.GetCurrentThreadId()
-            fg = user32.GetForegroundWindow()
-            threads = {user32.GetWindowThreadProcessId(fg, None) if fg else 0,
-                       user32.GetWindowThreadProcessId(hwnd, None)}
-            attached = []
-            for thread in threads:
-                if thread and thread != current and user32.AttachThreadInput(current, thread, True):
-                    attached.append(thread)
-            try:
-                user32.SetForegroundWindow(hwnd)
-                user32.BringWindowToTop(hwnd)
-            finally:
-                for thread in attached:
-                    user32.AttachThreadInput(current, thread, False)
-        except Exception:
-            pass
+        if QApplication.platformName() == "windows":
+            launcher.focus_window(int(self.winId()), restore=False)
 
     def keyPressEvent(self, event):
         if event.key() == Qt.Key_Escape:

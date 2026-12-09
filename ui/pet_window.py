@@ -16,6 +16,7 @@ class PetWindow(QWidget):
     """只负责形象和窗口行为；启动逻辑一律交给回调。"""
 
     panel_requested = Signal(QRect)      # 桌宠的全局矩形，面板据此定位
+    skill_workbench_requested = Signal()
     resized = Signal(int)
     moved = Signal()                     # 位置变化，面板需要跟着挪
 
@@ -97,6 +98,16 @@ class PetWindow(QWidget):
             self.setCursor(Qt.ClosedHandCursor)
         elif event.button() == Qt.RightButton:
             self.panel_requested.emit(self.frameGeometry())
+
+    def mouseDoubleClickEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            self._drag_origin = None
+            self._moved = False
+            self.setCursor(Qt.OpenHandCursor)
+            self.skill_workbench_requested.emit()
+            event.accept()
+        else:
+            super().mouseDoubleClickEvent(event)
 
     def mouseMoveEvent(self, event):
         if self._drag_origin is None:

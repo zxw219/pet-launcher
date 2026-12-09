@@ -15,6 +15,7 @@ import os
 import subprocess
 import time
 from ctypes import wintypes
+from urllib.parse import urlsplit
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -40,9 +41,19 @@ user32.IsWindowVisible.argtypes = [wintypes.HWND]
 user32.AttachThreadInput.argtypes = [wintypes.DWORD, wintypes.DWORD, wintypes.BOOL]
 user32.SetForegroundWindow.argtypes = [wintypes.HWND]
 user32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
+user32.IsIconic.argtypes = [wintypes.HWND]
+user32.BringWindowToTop.argtypes = [wintypes.HWND]
 kernel32.OpenProcess.restype = wintypes.HANDLE
 kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
 kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+kernel32.QueryFullProcessImageNameW.argtypes = [
+    wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD)
+]
+shell32.ShellExecuteW.argtypes = [
+    wintypes.HWND, wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.LPCWSTR,
+    wintypes.LPCWSTR, ctypes.c_int,
+]
+shell32.ShellExecuteW.restype = ctypes.c_ssize_t
 
 
 class Target:
@@ -104,17 +115,19 @@ def find_window(target_path):
     return 0
 
 
-def focus_window(hwnd):
+def is_foreground_window(hwnd):
+    return user32.GetForegroundWindow() == hwnd
+
+
+def focus_window(hwnd, *, restore=True):
     """还原并提到前台。抢前台失败返回 False。
 
     用 AttachThreadInput 借前台线程的输入队列，避免 keybd_event 那类副作用。
     """
     if not hwnd:
         return False
-    if user32.IsIconic(hwnd):
-        user32.ShowWindow(hwnd, SW_RESTORE)
-    else:
-        user32.ShowWindow(hwnd, SW_SHOWNORMAL)
+    if restore:
+        user32.ShowWindow(hwnd, SW_RESTORE if user32.IsIconic(hwnd) else SW_SHOWNORMAL)
 
     foreground = user32.GetForegroundWindow()
     if foreground == hwnd:
@@ -165,15 +178,20 @@ def launch(target, wait_seconds=WAIT_WINDOW_SECONDS):
     if target.kind in ("exe", "lnk") and not os.path.exists(target.path):
         return NOT_FOUND, 0
 
-    if target.kind in ("exe", "lnk"):
+    if target.kind == "exe":
         hwnd = find_window(target.path)
         if hwnd:
             return (FOCUSED if focus_window(hwnd) else DENIED), hwnd
 
-    if not _start(target):
+    try:
+        started = _start(target)
+    except OSError:
+        started = False
+    if not started:
         return NOT_FOUND, 0
 
-    if target.kind not in ("exe", "lnk"):
+    # 快捷方式的路径不是进程 exe 路径，无法用于窗口匹配。
+    if target.kind != "exe":
         return STARTED, 0
 
     deadline = time.time() + wait_seconds
@@ -184,3 +202,45 @@ def launch(target, wait_seconds=WAIT_WINDOW_SECONDS):
             focus_window(hwnd)
             return STARTED, hwnd
     return STARTED_SLOW, 0
+
+
+def find_chrome_executable(env=None):
+    """按 ProgramFiles / ProgramFiles(x86) / LOCALAPPDATA 顺序查找本机 Chrome。"""
+    source = os.environ if env is None else env
+    roots = [
+        source.get("ProgramFiles"),
+        source.get("ProgramFiles(x86)"),
+        source.get("LOCALAPPDATA"),
+    ]
+    for root in roots:
+        if not root:
+            continue
+        candidate = os.path.join(root, "Google", "Chrome", "Application", "chrome.exe")
+        if os.path.isfile(candidate):
+            return candidate
+    return None
+
+
+def open_url_in_chrome(url: str) -> tuple[str, str]:
+    """在 Chrome 新窗口中打开 HTTPS 页面。未安装时使用系统默认浏览器。"""
+    try:
+        valid = (isinstance(url, str) and url.lower().startswith("https://") and not any(c.isspace() for c in url)
+                 and "\0" not in url and urlsplit(url).hostname)
+    except ValueError:
+        valid = False
+    if not valid:
+        return DENIED, "原版网站入口仅支持有效的 HTTPS 地址。"
+
+    chrome = find_chrome_executable()
+    if chrome:
+        flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+        try:
+            subprocess.Popen([chrome, "--new-window", url], creationflags=flags)
+        except OSError as exc:
+            return DENIED, f"无法打开 Chrome 新窗口：{exc}"
+        return STARTED, "已请求在 Chrome 新窗口打开原版网站。"
+
+    result, _hwnd = launch(Target("url", url))
+    if result in (FOCUSED, STARTED):
+        return result, "未检测到 Chrome，已改用系统默认浏览器打开。"
+    return result, "未检测到 Chrome，系统默认浏览器打开失败。"

@@ -3,34 +3,20 @@
     {
       "id": "workbuddy",
       "name": "WorkBuddy",
-      "kind": "exe",
-      "target": "C:/Program Files/WorkBuddy/WorkBuddy.exe",
+      "kind": "lnk",
+      "target": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/WorkBuddy.lnk",
       "prompt": "",
-      "avatar": "assets/workbuddy.png"
-    },
-    {
-      "id": "workbuddy-ai",
-      "name": "WorkBuddy AI",
-      "kind": "uwp",
-      "target": "WorkBuddy.WorkBuddyAI",
-      "prompt": "",
-      "avatar": "assets/workbuddy-ai.png"
+      "avatar": "assets/workbuddy.png",
+      "draft_mode": "portable"
     },
     {
       "id": "dsh",
       "name": "DSH",
       "kind": "exe",
-      "target": "C:/Users/Administrator/AppData/Local/Programs/DeepSeek Harness/DeepSeek Harness.exe",
+      "target": "C:/Users/admin/AppData/Local/Programs/DeepSeek Harness/DeepSeek Harness.exe",
       "prompt": "",
-      "avatar": "assets/dsh.png"
-    },
-    {
-      "id": "doubao",
-      "name": "豆包",
-      "kind": "exe",
-      "target": "E:/doubao/app/Doubao.exe",
-      "prompt": "",
-      "avatar": "assets/doubao.png"
+      "avatar": "assets/dsh.png",
+      "draft_mode": "dsh_slash"
     },
     {
       "id": "chatgpt",
@@ -38,28 +24,22 @@
       "kind": "uwp",
       "target": "OpenAI.Codex_2p2nqsd0c76g0!App",
       "prompt": "",
-      "avatar": "assets/chatgpt.png"
-    },
-    {
-      "id": "gemini",
-      "name": "Gemini",
-      "kind": "exe",
-      "target": "C:/Users/Administrator/AppData/Local/Google/Gemini/Gemini.exe",
-      "prompt": "",
-      "avatar": "assets/gemini.png"
+      "avatar": "assets/chatgpt.png",
+      "draft_mode": "portable"
     },
     {
       "id": "antigravity",
       "name": "反重力",
       "kind": "exe",
-      "target": "C:/Users/Administrator/AppData/Local/Programs/antigravity/Antigravity.exe",
+      "target": "C:/Users/admin/AppData/Local/Programs/antigravity/Antigravity.exe",
       "prompt": "",
-      "avatar": "assets/antigravity.png"
+      "avatar": "assets/antigravity.png",
+      "draft_mode": "portable"
     }
   ],
   "panel": {
     "rows": [
-      ["workbuddy", "doubao", "workbuddy-ai", "gemini"],
+      ["workbuddy"],
       ["dsh", "chatgpt", "antigravity"]
     ]
   },
@@ -72,5 +52,14 @@
   "ui": {
     "panel_hide_ms": 900,
     "search_hide_ms": 1200
+  },
+  "skills": {
+    "selector_repo": "C:/Users/admin/Desktop/dsh-skill-selector",
+    "skill_roots": [
+      "C:/Users/admin/Desktop/my-skills"
+    ],
+    "default_draft_mode": "portable",
+    "window_width": 980,
+    "window_height": 720
   }
 }

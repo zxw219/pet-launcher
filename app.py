@@ -19,9 +19,13 @@ from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 from core import icons as icon_tool
 from core import launcher
 from core import search as search_tool
+from core.originals import original_web_url
+from core.skill_catalog import SkillCatalog
+from core.skill_store import SkillStore
 from ui.panel import Panel
 from ui.pet_window import PetWindow
 from ui.search_window import SearchWindow
+from ui.skill_window import SkillWindow
 
 CONFIG_PATH = ROOT / "config" / "agents.json"
 POS_PATH = ROOT / "data" / "pos.json"
@@ -103,6 +107,7 @@ class LauncherApp:
                              size=self.pet_cfg.get("size", 140),
                              config_path=str(POS_PATH))
         self.pet.panel_requested.connect(self._show_panel)
+        self.pet.skill_workbench_requested.connect(self._open_skill_workbench)
         self.pet.moved.connect(self._follow_pet)
         self.pet.show()
 
@@ -111,10 +116,19 @@ class LauncherApp:
                            rows=self.config.get("panel", {}).get("rows"))
         self.panel.agent_clicked.connect(self._on_agent)
         self.panel.search_requested.connect(self._open_search)
+        self.panel.skill_workbench_requested.connect(self._open_skill_workbench)
 
         self.search = SearchWindow(self.index,
                                    hide_ms=self.ui_cfg.get("search_hide_ms", 1200))
         self.search.target_chosen.connect(self._on_target)
+
+        skill_config = self.config.get("skills", {})
+        self.skill_store = SkillStore(ROOT / "data" / "skill_state.json")
+        self.skill_catalog = SkillCatalog(skill_config)
+        self.skill_window = SkillWindow(self.icons, self.skill_catalog, self.skill_store, skill_config)
+        self.skill_window.dispatch_requested.connect(self._on_skill_dispatch)
+        self.skill_window.open_original_web_requested.connect(self._on_open_original_web)
+        self.skill_window.reload_requested.connect(self._reload_skill_catalog)
 
         self.tray = self._build_tray()
 
@@ -155,6 +169,57 @@ class LauncherApp:
         self.panel.hide()
         self.search.show_centered()
 
+    def _open_skill_workbench(self):
+        self.panel.hide()
+        self.search.dismiss()
+        self.skill_window.show_centered()
+
+    def _reload_skill_catalog(self):
+        snapshot = self.skill_window.reload()
+        stats = snapshot.stats
+        self._skill_notice(f"技能目录已刷新。可用 {stats['available']} / 共 {stats['total']}。")
+
+    def _on_skill_dispatch(self, agent_id, draft_text, trial_payload):
+        QApplication.clipboard().setText(draft_text)
+        notices = list(trial_payload.get("warnings", []))
+        try:
+            self.skill_store.add_trial(
+                trial_payload["skill_id"], trial_payload["skill_title"], trial_payload["brief"],
+                agent_id, draft_text, kind=trial_payload.get("kind"),
+                primary_id=trial_payload.get("primary_id"), members=trial_payload.get("members"),
+            )
+        except (OSError, ValueError) as exc:
+            notices.append(f"使用记录保存失败：{exc}")
+
+        icon = next((item for item in self.icons if item["id"] == agent_id), None)
+        if not agent_id:
+            message = "已复制技能草稿到剪贴板"
+        elif not icon:
+            message = "找不到目标智能体（草稿已复制到剪贴板）"
+        else:
+            result, _hwnd = launcher.launch(build_target(icon))
+            self._sync_pet_avatar(icon)
+            if result in (launcher.FOCUSED, launcher.STARTED):
+                self.skill_window.hide()
+                message = f"已复制技能草稿并切到 {icon['name']}，按 Ctrl+V 粘贴发送"
+            else:
+                message = RESULT_TEXT.get(result, "目标启动失败") + "（草稿已复制到剪贴板）"
+        message = "\n".join([message, *notices])
+        if self.skill_window.isVisible():
+            self.skill_window.show_notice(message)
+        self._skill_notice(message)
+
+    def _on_open_original_web(self, original_id):
+        url = original_web_url(original_id)
+        if url is None:
+            self._skill_notice("请选择工作台中的原版网站入口。")
+            return
+        _result, notice = launcher.open_url_in_chrome(url)
+        self._skill_notice(notice)
+
+    def _skill_notice(self, message):
+        self.tray.showMessage("技能选择器", message, QSystemTrayIcon.Information, 4000)
+
     def _on_agent(self, agent_id):
         icon = next((i for i in self.icons if i["id"] == agent_id), None)
         if not icon:
@@ -163,11 +228,13 @@ class LauncherApp:
         if prompt:
             QApplication.clipboard().setText(prompt)
         result, _hwnd = launcher.launch(build_target(icon))
-        # 配置了固定形象（pet.avatar）就不跟随智能体切换
-        if icon.get("_avatar") and not self.pet_cfg.get("avatar"):
-            self.pet.set_avatar(icon["_avatar"])
+        self._sync_pet_avatar(icon)
         self.panel.hide()
         self._notify(result)
+
+    def _sync_pet_avatar(self, icon):
+        if icon.get("_avatar") and not self.pet_cfg.get("avatar"):
+            self.pet.set_avatar(icon["_avatar"])
 
     def _on_target(self, entry):
         kind, path = entry.target if isinstance(entry.target, tuple) else ("exe", entry.target)
@@ -210,7 +277,7 @@ class LauncherApp:
         tray = QSystemTrayIcon(self._tray_icon(), self.pet)
         tray.setToolTip("桌宠启动器 · 运行中")
 
-        menu = QMenu()
+        menu = QMenu(self.pet)
 
         show_action = QAction("显示桌宠", menu)
         show_action.triggered.connect(self._restore_pet)
@@ -220,6 +287,10 @@ class LauncherApp:
         hide_action.triggered.connect(self.pet.hide)
         menu.addAction(hide_action)
 
+        menu.addSeparator()
+
+        menu.addAction("技能选择器", self._open_skill_workbench)
+        menu.addAction("刷新技能目录", self._reload_skill_catalog)
         menu.addSeparator()
 
         self._autostart_action = QAction("开机自动启动", menu)
