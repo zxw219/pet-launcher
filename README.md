@@ -148,3 +148,7 @@ ui/skill_window.py    技能选择器工作台
 $env:QT_QPA_PLATFORM="offscreen"
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+
+## 许可证
+
+本项目的源代码和文档采用 [MIT 许可证](LICENSE)。`assets/` 下的角色图像和品牌标识按各自权利人的授权条款使用，素材来源见「更换图标」。
