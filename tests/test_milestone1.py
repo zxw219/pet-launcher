@@ -386,14 +386,147 @@ class DesktopMilestoneTests(QtTests):
         wait_for(lambda: visible)
         self.assertEqual(visible, ["current"])
 
-    def test_bootstrap_logs_missing_environment_without_starting_an_app(self):
+    def test_bootstrap_checks_project_and_desktop_environments(self):
+        for desktop_python, expected in ((False, b"Missing .venv"), (True, b"Missing app.py")):
+            with self.subTest(desktop_python=desktop_python):
+                root = self.workspace()
+                script = root / "启动.vbs"
+                script.write_bytes((ROOT / script.name).read_bytes())
+                local_app_data = root / "local-appdata"
+                if desktop_python:
+                    write_file(local_app_data / "pet-launcher/venv/Scripts/pythonw.exe")
+                started = subprocess.run(["cscript.exe", "//B", "//Nologo", str(script)],
+                                         env={**os.environ, "LOCALAPPDATA": str(local_app_data)},
+                                         capture_output=True, timeout=5, creationflags=subprocess.CREATE_NO_WINDOW)
+                self.assertEqual(started.returncode, 1, (started.stdout, started.stderr))
+                self.assertIn(expected, (root / "data/pet-launcher.log").read_bytes())
+
+    def test_desktop_script_uses_installed_pythonw_and_loads_venv_packages(self):
         root = self.workspace()
         script = root / "启动.vbs"
         script.write_bytes((ROOT / script.name).read_bytes())
-        started = subprocess.run(["cscript.exe", "//B", "//Nologo", str(script)],
-                                 capture_output=True, timeout=5, creationflags=subprocess.CREATE_NO_WINDOW)
-        self.assertEqual(started.returncode, 1, (started.stdout, started.stderr))
-        self.assertIn(b"Missing .venv", (root / "data/pet-launcher.log").read_bytes())
+        venv = root / ".venv"
+        shim = write_file(venv / "Scripts/pythonw.exe", "This placeholder cannot be executed.")
+        base = Path(sys._base_executable).with_name("pythonw.exe")
+        write_file(venv / "pyvenv.cfg", f"home = {base.parent}\ninclude-system-site-packages = false\n")
+        write_file(venv / "Lib/site-packages/pet_fixture.py", "value = 117")
+        write_file(root / "app.py", """\
+import ctypes, json, sys
+from pathlib import Path
+import pet_fixture
+image = ctypes.create_unicode_buffer(32768)
+ctypes.windll.kernel32.GetModuleFileNameW(None, image, len(image))
+temp = Path(__file__).with_name("report.tmp")
+temp.write_text(json.dumps([image.value, sys.executable, sys.prefix, pet_fixture.value]))
+temp.replace(temp.with_suffix(".json"))
+""")
+        result = subprocess.run(["cscript.exe", "//B", "//Nologo", str(script)], cwd=root,
+                                env={**os.environ, "LOCALAPPDATA": str(root / "local")},
+                                capture_output=True, timeout=5, creationflags=subprocess.CREATE_NO_WINDOW)
+        self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
+        report = root / "report.json"
+        wait_for(report.exists)
+        image, executable, prefix, value = json.loads(report.read_bytes())
+        self.assertEqual((Path(image), Path(executable), Path(prefix), value), (base, shim, venv, 117))
+
+    def test_skill_center_button_reports_child_error_and_coalesces_double_click(self):
+        import app
+        from core.settings import Loaded
+        from ui.panel import SkillCenterGlyph
+
+        root = self.workspace()
+        entry = write_file(root / "launch_app.py", """\
+import sys, time
+assert "--from-pet" in sys.argv
+time.sleep(0.1)
+print("浏览器未能置前", file=sys.stderr)
+raise SystemExit(1)
+""")
+        config = {"icons": [], "skills": {"skill_roots": []},
+                  "skill_center": {"name": "技能管理中心", "entry": str(entry)}}
+        with (patch.object(app, "ROOT", root), patch.object(app, "POS_PATH", root / "pos.json"),
+              patch.object(app, "load_config", return_value=Loaded(config)),
+              patch.object(app, "autostart_enabled", return_value=False), patch.object(app.PetWindow, "show"),
+              patch.object(app.launcher.user32, "AllowSetForegroundWindow") as grant,
+              patch.object(app.QMessageBox, "warning") as warning):
+            instance = app.LauncherApp()
+            for widget in (instance.pet, instance.panel, instance.search):
+                self.addCleanup(widget.close)
+            self.addCleanup(instance.shutdown)
+            instance._startup_timer.stop()
+            button = instance.panel.findChild(SkillCenterGlyph)
+            button.click()
+            button.click()
+            self.assertIn("skill-center", instance.pet._busy)
+            wait_for(lambda: warning.called)
+            self.assertNotIn("skill-center", instance.pet._busy)
+            grant.assert_called_once()
+            self.assertGreater(grant.call_args.args[0], 0)
+            warning.assert_called_once_with(instance.pet, "技能中心启动失败", "浏览器未能置前")
+
+            warning.reset_mock()
+            with patch.object(app.sys, "_base_executable", str(root / "missing/python.exe")):
+                button.click()
+                wait_for(lambda: warning.called)
+            self.assertTrue(warning.call_args.args[-1])
+            grant.assert_called_once()
+
+            warning.reset_mock()
+            write_file(entry, "import time\ntime.sleep(10)\n")
+            instance._center_deadline.setInterval(150)
+            button.click()
+            wait_for(lambda: warning.called)
+            self.assertIn("限定时间", warning.call_args.args[-1])
+            self.assertNotIn("skill-center", instance.pet._busy)
+
+    def test_launcher_panel_contains_only_icon_rows_and_fits_grid(self):
+        from PySide6.QtWidgets import QWidget
+
+        import app
+        from core.settings import Loaded
+        from ui.panel import ICON_SIZE, PANEL_PADDING, SPACING, IconButton, SearchGlyph, SkillGlyph
+
+        root = self.workspace()
+        assets = ROOT / "assets"
+        icons = [
+            {"id": "workbuddy", "name": "WorkBuddy", "kind": "lnk", "target": "fixture.lnk",
+             "avatar": str(assets / "workbuddy.png"),
+             "pet_animation": str(assets / "desktop-pets/01-WorkBuddy-CN.webp")},
+            {"id": "chatgpt", "name": "ChatGPT", "kind": "uwp", "target": "Fixture!App"},
+        ]
+        settings = {"icons": icons, "panel": {"rows": [["workbuddy"], ["chatgpt"]]},
+                    "pet": {"animated": True}, "skills": {"skill_roots": []}}
+        with (patch.object(app, "ROOT", root), patch.object(app, "POS_PATH", root / "pos.json"),
+              patch.object(app, "load_config", return_value=Loaded(settings)),
+              patch.object(app, "autostart_enabled", return_value=False), patch.object(app.PetWindow, "show")):
+            instance = app.LauncherApp()
+            for widget in (instance.pet, instance.panel, instance.search):
+                self.addCleanup(widget.close)
+            self.addCleanup(instance.shutdown)
+            instance._startup_timer.stop()
+
+            panel = instance.panel
+            layout = panel.layout()
+            self.assertEqual(layout.count(), 2)
+            first_row, last_row = [layout.itemAt(index).layout() for index in range(2)]
+            self.assertIsInstance(first_row.itemAt(0).widget(), IconButton)
+            self.assertEqual([type(last_row.itemAt(index).widget()) for index in range(3)],
+                             [IconButton, SkillGlyph, SearchGlyph])
+            self.assertEqual(len(panel.findChildren(QWidget)), 4)
+            self.assertEqual((panel.width(), panel.height()),
+                             (3 * ICON_SIZE + 2 * SPACING + 2 * PANEL_PADDING,
+                              2 * ICON_SIZE + SPACING + 2 * PANEL_PADDING))
+
+            self.assertTrue(instance.pet._animated)
+            with self.assertLogs(app.LOG, level="INFO") as logs:
+                instance._log_tray_status()
+            self.assertIn(hex(launcher.current_integrity_rid()), logs.output[0])
+            actions = {action.text(): action for action in instance.tray.contextMenu().actions()}
+            self.assertIn("退出", actions)
+            toggle = actions["静态省电"]
+            toggle.trigger()
+            self.assertFalse(instance.pet._animated)
+            self.assertEqual(toggle.text(), "动图桌宠")
 
 
 class CacheMilestoneTests(QtTests):

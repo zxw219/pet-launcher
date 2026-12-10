@@ -57,6 +57,7 @@ def _bind(dll, name, result, *arguments):
 
 
 _bind(user32, "GetForegroundWindow", wintypes.HWND)
+_bind(user32, "AllowSetForegroundWindow", wintypes.BOOL, wintypes.DWORD)
 _bind(user32, "GetWindowThreadProcessId", wintypes.DWORD, wintypes.HWND, ctypes.POINTER(wintypes.DWORD))
 _bind(user32, "IsWindowVisible", wintypes.BOOL, wintypes.HWND)
 _bind(user32, "IsIconic", wintypes.BOOL, wintypes.HWND)
@@ -81,6 +82,26 @@ _bind(kernel32, "GetPackagesByPackageFamily", wintypes.LONG, wintypes.LPCWSTR,
 _bind(kernel32, "GetPackagePathByFullName", wintypes.LONG, wintypes.LPCWSTR,
       ctypes.POINTER(wintypes.UINT), wintypes.LPWSTR)
 _bind(ole32, "CoInitializeEx", wintypes.LONG, ctypes.c_void_p, wintypes.DWORD)
+
+
+def current_integrity_rid():
+    """Read the current process token's mandatory integrity SID on Windows 10/11."""
+    advapi = ctypes.WinDLL("advapi32", use_last_error=True)
+    get_info = _bind(advapi, "GetTokenInformation", wintypes.BOOL, wintypes.HANDLE, ctypes.c_int,
+                     ctypes.c_void_p, wintypes.DWORD, ctypes.POINTER(wintypes.DWORD))
+    count = _bind(advapi, "GetSidSubAuthorityCount", ctypes.POINTER(ctypes.c_ubyte), ctypes.c_void_p)
+    authority = _bind(advapi, "GetSidSubAuthority", ctypes.POINTER(wintypes.DWORD),
+                      ctypes.c_void_p, wintypes.DWORD)
+    token = wintypes.HANDLE(-4)  # GetCurrentProcessToken pseudo-handle
+    size = wintypes.DWORD()
+    get_info(token, 25, None, 0, ctypes.byref(size))  # TokenIntegrityLevel
+    if not size.value:
+        return None
+    label = ctypes.create_string_buffer(size.value)
+    if not get_info(token, 25, label, size.value, ctypes.byref(size)):
+        return None
+    sid = ctypes.c_void_p.from_buffer(label).value
+    return authority(sid, count(sid)[0] - 1)[0]
 
 
 class Target:

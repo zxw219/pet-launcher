@@ -110,13 +110,29 @@ class SkillGlyph(_PanelGlyph):
         painter.fillPath(star, QColor(180, 168, 255))
 
 
+class SkillCenterGlyph(_PanelGlyph):
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setPen(QPen(QColor(152, 189, 255), 1.5))
+        painter.setBrush(QColor(36, 48, 71))
+        painter.drawRoundedRect(QRectF(11, 16, 22, 16), 3, 3)
+        painter.drawLine(QPointF(12, 17), QPointF(12, 13))
+        painter.drawLine(QPointF(12, 13), QPointF(21, 13))
+        painter.drawLine(QPointF(21, 13), QPointF(24, 17))
+        painter.drawLine(QPointF(16, 22), QPointF(28, 22))
+        painter.drawLine(QPointF(16, 26), QPointF(24, 26))
+
+
 class Panel(QWidget):
     agent_clicked = Signal(str)
     search_requested = Signal()
     skill_workbench_requested = Signal()
+    skill_center_requested = Signal()
     dismissed = Signal()
 
-    def __init__(self, icons, hide_ms=900, rows=None, parent=None):
+    def __init__(self, icons, hide_ms=900, rows=None, parent=None, *, skill_center_name=None):
         super().__init__(parent)
 
         self.setWindowFlags(Qt.FramelessWindowHint | Qt.Tool | Qt.WindowStaysOnTopHint)
@@ -144,6 +160,11 @@ class Panel(QWidget):
                 self._skill_toggle = SkillGlyph()
                 self._skill_toggle.clicked.connect(self.skill_workbench_requested.emit)
                 row.addWidget(self._skill_toggle)
+                if skill_center_name:
+                    center = SkillCenterGlyph(skill_center_name)
+                    center.clicked.connect(self.skill_center_requested.emit)
+                    row.addWidget(center)
+                    count += 1
                 self._search_toggle = SearchGlyph()
                 self._search_toggle.clicked.connect(self.search_requested.emit)
                 row.addWidget(self._search_toggle)

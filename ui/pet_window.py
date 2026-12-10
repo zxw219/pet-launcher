@@ -266,7 +266,7 @@ class PetWindow(QWidget):
         self._refresh_bubble()
 
     def _refresh_bubble(self):
-        message = self._busy.get("launch") or self._busy.get("catalog")
+        message = self._busy.get("skill-center") or self._busy.get("launch") or self._busy.get("catalog")
         if not message or not self.isVisible():
             if self._bubble:
                 self._bubble.hide()

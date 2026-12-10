@@ -14,7 +14,7 @@ from time import monotonic
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from PySide6.QtCore import QRect, QSignalBlocker, Qt, QTimer
+from PySide6.QtCore import QProcess, QRect, QSignalBlocker, Qt, QTimer
 from PySide6.QtGui import QAction, QBrush, QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QApplication, QMenu, QMessageBox, QSystemTrayIcon
 
@@ -107,6 +107,14 @@ class LauncherApp:
         self._catalog_jobs = LatestJob("pet-catalog", qt)
         self._index_jobs = LatestJob("pet-software-index", qt)
         self._browser_jobs = LatestJob("pet-browser", qt)
+        self._center_process = QProcess(qt)
+        self._center_process.started.connect(self._center_started)
+        self._center_process.errorOccurred.connect(self._center_error)
+        self._center_process.finished.connect(self._center_finished)
+        self._center_deadline = QTimer(self._center_process)
+        self._center_deadline.setSingleShot(True)
+        self._center_deadline.setInterval(30000)
+        self._center_deadline.timeout.connect(self._center_process.kill)
         self._trash_recovery = LatestJob("pet-trash-recovery", qt)
         self._closed = False
         self._catalog_loading = False
@@ -127,12 +135,23 @@ class LauncherApp:
         self.pet.moved.connect(self._follow_pet)
         self.pet.show()
 
+        center = self.config.get("skill_center")
+        entry = center.get("entry") if isinstance(center, dict) else None
+        self._skill_center_entry = None
+        center_name = None
+        if isinstance(entry, str) and "\0" not in entry:
+            path = Path(entry)
+            if path.is_absolute() and path.name.casefold() == "launch_app.py":
+                self._skill_center_entry = path
+                label = center.get("name")
+                center_name = label.strip() if isinstance(label, str) and label.strip() else "技能中心"
         self.panel = Panel(self.icons,
                            hide_ms=self.ui_cfg.get("panel_hide_ms", 900),
-                           rows=self.config.get("panel", {}).get("rows"))
+                           rows=self.config.get("panel", {}).get("rows"), skill_center_name=center_name)
         self.panel.agent_clicked.connect(self._on_agent)
         self.panel.search_requested.connect(self._open_search)
         self.panel.skill_workbench_requested.connect(self._open_skill_workbench)
+        self.panel.skill_center_requested.connect(self._open_skill_center)
 
         self.search = SearchWindow([],
                                    hide_ms=self.ui_cfg.get("search_hide_ms", 1200))
@@ -151,6 +170,8 @@ class LauncherApp:
         self.skill_store = self.skill_window = self._catalog_snapshot = None
         self.windows = WindowCoordinator(self.pet, self.panel, self.search, qt)
         self.tray = self._build_tray()
+        if qt.platformName() == "windows":
+            QTimer.singleShot(1000, self.tray, self._log_tray_status)
         self._startup_warning = "\n".join(message for message in (loaded_config.warning, self.pet.position_warning)
                                          if message)
         self._startup_timer = QTimer(qt)
@@ -219,6 +240,44 @@ class LauncherApp:
 
     def _open_search(self):
         self.windows.show_search()
+
+    def _open_skill_center(self):
+        entry = self._skill_center_entry
+        if entry is None or self._center_process.state() != QProcess.NotRunning:
+            return
+        self.pet.set_busy("skill-center", "正在打开技能中心…")
+        self._center_deadline.start()
+        pythonw = Path(sys._base_executable).with_name("pythonw.exe")
+        self._center_process.setWorkingDirectory(str(entry.parent))
+        self._center_process.start(str(pythonw), ["-B", "-X", "utf8", str(entry), "--from-pet"])
+
+    def _center_started(self):
+        launcher.user32.AllowSetForegroundWindow(self._center_process.processId())
+        self.panel.hide()
+
+    def _center_error(self, error):
+        if error == QProcess.FailedToStart and not self._closed:
+            self._center_deadline.stop()
+            self.pet.set_busy("skill-center")
+            self.panel.hide()
+            self._center_warning(self._center_process.errorString())
+
+    def _center_finished(self, code, status):
+        detail = bytes(self._center_process.readAllStandardError()).decode("utf-8", "replace").strip()
+        if self._closed:
+            return
+        expired = not self._center_deadline.isActive()
+        self._center_deadline.stop()
+        self.pet.set_busy("skill-center")
+        if expired:
+            logfile = self._skill_center_entry.parent / "data" / "skill-center.log"
+            self._center_warning(f"未能在限定时间内确认浏览器窗口。启动日志位于\n{logfile}")
+        elif code or status == QProcess.CrashExit:
+            self._center_warning(detail or f"启动程序提前退出，退出码 0x{code & 0xffffffff:08X}。")
+
+    def _center_warning(self, detail):
+        LOG.error("技能中心启动失败：%s", detail)
+        QMessageBox.warning(self.pet, "技能中心启动失败", detail)
 
     def _trash_recovered(self, _records, error):
         if self.skill_window:
@@ -511,6 +570,15 @@ class LauncherApp:
         if reason in (QSystemTrayIcon.Trigger, QSystemTrayIcon.DoubleClick):
             self._restore_pet()
 
+    def _log_tray_status(self):
+        if self._closed:
+            return
+        level = launcher.current_integrity_rid()
+        rect = self.tray.geometry()
+        LOG.info("桌宠 PID=%s，完整性=%s，托盘可用=%s，Windows 返回的图标位置=%s",
+                 os.getpid(), hex(level) if level is not None else "未知",
+                 self.tray.isSystemTrayAvailable(), rect.getRect() if not rect.isEmpty() else "未取得")
+
     def _toggle_autostart(self, enabled):
         ok = set_autostart(enabled)
         if not ok:
@@ -544,11 +612,15 @@ class LauncherApp:
         self._catalog_jobs.close()
         self._index_jobs.close()
         self._browser_jobs.close()
+        self._center_deadline.stop()
+        if self._center_process.state() != QProcess.NotRunning:
+            self._center_process.kill()
         self._trash_recovery.close()
         if self.skill_window:
             self.skill_window.stop_background()
         self.pet.set_busy("launch")
         self.pet.set_busy("catalog")
+        self.pet.set_busy("skill-center")
         self.pet.stop_animation()
         self.pet.flush_position()
         self.tray.hide()
