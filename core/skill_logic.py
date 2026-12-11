@@ -5,7 +5,7 @@ import re
 from itertools import islice
 from pathlib import Path
 
-from core.matching import normalized, prepare_search, search_rank, task_recommendations, words
+from core.matching import CATEGORY_ALIASES, normalized, prepare_search, search_rank, task_recommendations, words
 
 STATUSES = ("testing", "keep", "watch", "retired")
 STATUS_LABELS = dict(zip(STATUSES, ("测试中", "保留", "观察", "隐藏")))
@@ -14,7 +14,7 @@ CATEGORY_LABELS = {
     "video": "视频创作",
     "storyboard": "分镜与导演",
     "execution": "生成与工具",
-    "knowledge": "影视知识",
+    "knowledge": "知识与方法",
     "reverse": "参考解析",
     "writing": "写作",
     "browser": "浏览器与网络",
@@ -114,7 +114,8 @@ def skill_search_text(skill: dict) -> str:
 
 def recommendation_category(brief: str) -> str:
     query = normalized(brief)
-    return next((key for key, title in CATEGORY_LABELS.items() if query == normalized(title)), "")
+    return next((key for key, title in CATEGORY_LABELS.items()
+                 if query in (normalized(title), *CATEGORY_ALIASES.get(key, ()))), "")
 
 
 def recommend_skills(skills: list[dict], brief: str) -> list[dict]:

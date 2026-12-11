@@ -208,11 +208,11 @@ def _can_select(skill):
     return skill and skill.get("available") and skill.get("status") != "retired"
 
 
-def _family_title(skill):
-    title = skill.get("familyTitle")
+def _family_title(family):
+    title = family.get("title")
     if isinstance(title, dict):
         title = title.get("zh") or title.get("en")
-    return title or skill.get("familyId", "")
+    return title or family["id"]
 
 
 class SkillWindow(QWidget):
@@ -247,6 +247,10 @@ class SkillWindow(QWidget):
         self._selected = []
         self._roles = {}
         self._expanded_families = {}
+        self._query_expanded = {}
+        self._family_query = ""
+        self._frequency = {}
+        self._scene_id = ""
         self._family_groups = {}
         self._recommended_task = None
         self._recommend_in_flight = False
@@ -363,12 +367,26 @@ class SkillWindow(QWidget):
         return header
 
     def _build_catalog_page(self):
+        page = QWidget()
+        layout = _column(page)
+        self._scene_scroll = QScrollArea()
+        self._scene_scroll.setWidgetResizable(True)
+        self._scene_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self._scene_scroll.setFixedHeight(43)
+        bar = QWidget()
+        self._scene_bar = QHBoxLayout(bar)
+        self._scene_bar.setContentsMargins(2, 0, 2, 0)
+        self._scene_bar.setSizeConstraint(QLayout.SetMinimumSize)
+        self._scene_scroll.setWidget(bar)
+        self._scene_scroll.hide()
+        layout.addWidget(self._scene_scroll)
         self._splitter = QSplitter(Qt.Horizontal)
         self._splitter.setChildrenCollapsible(False)
         self._splitter.setHandleWidth(5)
         self._splitter.addWidget(self._build_directory_column())
         self._splitter.addWidget(self._build_draft_column())
-        return self._splitter
+        layout.addWidget(self._splitter, 1)
+        return page
 
     def _build_directory_column(self):
         pane = QWidget()
@@ -416,7 +434,10 @@ class SkillWindow(QWidget):
         selectors = QHBoxLayout()
         self._category = _combo([("全部分类", ""), *((label, key) for key, label in CATEGORY_LABELS.items())])
         self._status = _combo([("全部状态", ""), *((label, key) for key, label in STATUS_LABELS.items())])
-        for combo in (self._category, self._status):
+        self._origin = _combo([("全部来源", "")])
+        self._origin.setAccessibleName("按来源筛选")
+        self._origin.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        for combo in (self._category, self._origin, self._status):
             combo.currentIndexChanged.connect(self._render_catalog)
             selectors.addWidget(combo, 1)
         layout.addLayout(selectors)
@@ -425,7 +446,7 @@ class SkillWindow(QWidget):
         self._available = QCheckBox("仅可用")
         self._available.setChecked(True)
         self._favorites = QCheckBox("仅收藏")
-        self._show_children = QCheckBox("显示子技能")
+        self._show_children = QCheckBox("展开全部家族")
         for check in (self._available, self._favorites, self._show_children):
             options.addWidget(check)
         self._available.toggled.connect(self._render_catalog)
@@ -811,6 +832,7 @@ class SkillWindow(QWidget):
             self._load_workbench()
             self._pages.widget(0).setEnabled(True)
         self._refresh_stats()
+        self._refresh_taxonomy()
         self._render_catalog()
         self._render_selected()
         self._update_preview(queue_save=False)
@@ -841,60 +863,118 @@ class SkillWindow(QWidget):
         title = skill.get("title") or key
         category = CATEGORY_LABELS.get(skill.get("category"), skill.get("category") or "")
         status = STATUS_LABELS.get(skill.get("status"), "") if skill.get("available") else "未找到入口"
-        description = " ".join((skill.get("description") or "").split())
-        subtitle = " · ".join(filter(None, (key, status, description)))
+        description = " ".join((skill.get("whenToUse") or skill.get("description") or "").split())
+        subtitle = " · ".join(filter(None, (skill.get("variant"), description)))
+        badge = " · ".join(filter(None, (skill.get("originLabel"), category)))
         rating = skill.get("averageRating")
         marked = "★ 已收藏" if skill.get("favorite") else ""
         score = f"★ {rating:.1f} ({skill['reviewCount']})" if rating is not None else ""
-        return Row(key, title, subtitle, category, " · ".join(filter(None, (marked, score))),
-                   "\n".join(filter(None, (title, key, category, status, description))),
+        return Row(key, title, subtitle, badge, " · ".join(filter(None, (marked, score))),
+                   "\n".join(filter(None, (title, key, badge, skill.get("subtopic"), status, subtitle))),
                    unavailable=not _can_select(skill), chosen=key in self._selected,
                    primary=bool(self._selected and key == self._selected[0]), child=child)
 
     @staticmethod
-    def _family_row(key, root, members, expanded):
+    def _family_row(key, family, members, expanded):
         indicator, action = ("▾", "收起") if expanded else ("▸", "展开")
-        return Row(key, f"{indicator} {_family_title(root)}", f"{len(members)} 个子技能 · {action}", family=True)
+        return Row(key, f"{indicator} {_family_title(family)}", f"{len(members)} 个技能 · {action}", family=True)
 
-    def _render_catalog(self, *, keep_anchor_family=True):
+    def _refresh_taxonomy(self):
+        taxonomy = self._snapshot.taxonomy or {}
+        origin = self._origin.currentData()
+        with QSignalBlocker(self._origin):
+            self._origin.clear()
+            self._origin.addItem("全部来源", "")
+            for key, row in taxonomy.get("origins", {}).items():
+                self._origin.addItem(row["label"], key)
+            self._origin.setCurrentIndex(max(0, self._origin.findData(origin)))
+        self._scenes = {s["id"]: s for s in taxonomy.get("scenes", ())}
+        if self._scene_id not in self._scenes:
+            self._scene_id = ""
+        _clear_layout(self._scene_bar)
+        self._scene_buttons = {}
+        self._scene_scroll.setVisible(bool(self._scenes))
+        if self._scenes:
+            self._scene_bar.addWidget(_label("我想干什么", "heading"))
+            for key, title in [("", "全部"), *((k, s["title"]) for k, s in self._scenes.items())]:
+                button = _button(title, partial(self._set_scene, key))
+                button.setCheckable(True)
+                button.setChecked(key == self._scene_id)
+                self._scene_buttons[key] = button
+                self._scene_bar.addWidget(button)
+            self._scene_bar.addStretch(1)
+
+    def _set_scene(self, key):
+        self._scene_id = key
+        for item, button in self._scene_buttons.items():
+            button.setChecked(item == key)
+        self._render_catalog()
+
+    def _family_state(self):
+        return self._query_expanded if self._family_query else self._expanded_families
+
+    def _is_family_open(self, family):
+        return self._family_state().get(family, bool(self._family_query) or self._show_children.isChecked())
+
+    def _render_catalog(self):
         if self._snapshot is None:
             return
         self._filter_timer.stop()
         query = self._search.text().strip()
         favorites_only = self._favorites.isChecked()
-        show_children = self._show_children.isChecked()
         skills = filter_and_score_skills(
             self._snapshot.skills, query, category=self._category.currentData(),
             status_filter=self._status.currentData(), available_only=self._available.isChecked(),
             favorites_only=favorites_only, show_children=True,
         )
-        group_results = not (query or favorites_only)
-        visible_roots = {skill["familyId"] for skill in skills if skill.get("familyRoot")} if group_results else set()
-        if keep_anchor_family and visible_roots:
-            current, top, _, _ = self._catalog_view.anchor()
-            for key in (current, top):
-                skill = self._skills.get(key)
-                if skill and not skill.get("familyRoot") and skill.get("familyId") in visible_roots:
-                    self._expanded_families[skill["familyId"]] = True
-        children = defaultdict(list)
-        for skill in skills:
-            if skill.get("familyId") in visible_roots and not skill.get("familyRoot"):
-                children[skill["familyId"]].append(skill)
+        if query != self._family_query:
+            self._query_expanded.clear()
+            self._family_query = query
+        origin = self._origin.currentData()
+        if origin:
+            skills = [skill for skill in skills if skill.get("originId") == origin]
+        scene = self._scenes.get(self._scene_id)
+        if scene:
+            members = set(scene["memberIds"])
+            skills = [skill for skill in skills if skill["id"] in members]
+        if not query:
+            skills.sort(key=lambda s: (not s.get("favorite"), -self._frequency.get(s["id"], 0)))
 
-        rows = []
-        self._family_groups.clear()
+        by_id = {skill["id"]: skill for skill in skills}
+        priority = scene["coreIds"] if scene else ()
+        rows = [self._skill_row(by_id[key]) for key in priority if key in by_id]
+        core_ids = set(priority)
+        children = defaultdict(list)
+        singles = []
+        families = {row["id"]: row for row in self._snapshot.families}
         for skill in skills:
-            family = skill.get("familyId")
-            if family in visible_roots and not skill.get("familyRoot"):
+            if skill["id"] in core_ids:
                 continue
-            rows.append(self._skill_row(skill))
-            if skill.get("familyRoot") and (members := children.pop(family, None)):
-                key = ("family", family)
-                expanded = self._expanded_families.get(family, show_children)
-                self._family_groups[key] = (skill, members)
-                rows.append(self._family_row(key, skill, members, expanded))
-                if expanded:
-                    rows.extend(self._skill_row(member, child=True) for member in members)
+            family = families.get(skill.get("familyId"))
+            if family and (family.get("shared") or not skill.get("familyRoot")):
+                children[family["id"]].append(skill)
+            else:
+                singles.append(skill)
+        self._family_groups.clear()
+        if query:
+            # Preserve search relevance between drawers and standalone entries.
+            order = [("family", s["familyId"]) if s.get("familyId") in children and
+                     (families[s["familyId"]].get("shared") or not s.get("familyRoot")) else s["id"]
+                     for s in skills if s["id"] not in core_ids]
+        else:
+            order = [("family", key) for key in families if key in children] + [s["id"] for s in singles]
+        for key in dict.fromkeys(order):
+            if isinstance(key, str):
+                rows.append(self._skill_row(by_id[key]))
+                continue
+            family_id = key[1]
+            members = children[family_id]
+            family = families[family_id]
+            self._family_groups[key] = (family, members)
+            expanded = self._is_family_open(family_id)
+            rows.append(self._family_row(key, family, members, expanded))
+            if expanded:
+                rows.extend(self._skill_row(member, child=True) for member in members)
         self._catalog_view.set_rows(rows)
         _show_text(self._catalog_empty, "" if rows else "没有匹配的技能。")
         self._update_catalog_actions()
@@ -902,10 +982,10 @@ class SkillWindow(QWidget):
     def _toggle_family(self, family, expanded):
         key = ("family", family)
         group = self._family_groups.get(key)
-        if not group or self._expanded_families.get(family, self._show_children.isChecked()) == expanded:
+        if not group or self._is_family_open(family) == expanded:
             return
         anchor = self._catalog_view.anchor()
-        self._expanded_families[family] = expanded
+        self._family_state()[family] = expanded
         root, members = group
         self._catalog_model.change_family(self._family_row(key, root, members, expanded),
                                           [self._skill_row(skill, child=True) for skill in members], expanded)
@@ -918,8 +998,8 @@ class SkillWindow(QWidget):
     def _catalog_action(self):
         group = self._current_family()
         if group:
-            family = group[0]["familyId"]
-            self._toggle_family(family, not self._expanded_families.get(family, self._show_children.isChecked()))
+            family = group[0]["id"]
+            self._toggle_family(family, not self._is_family_open(family))
         else:
             self._on_current_skill(self._select_skill)
 
@@ -933,7 +1013,7 @@ class SkillWindow(QWidget):
         skill = self._skills.get(key)
         group = self._current_family()
         if group:
-            expanded = self._expanded_families.get(group[0]["familyId"], self._show_children.isChecked())
+            expanded = self._is_family_open(group[0]["id"])
             select_label = "收起子技能" if expanded else "展开子技能"
         else:
             select_label = "取消选择" if key in self._selected else "选择"
@@ -956,13 +1036,18 @@ class SkillWindow(QWidget):
 
     def _reset_expanded_families(self):
         self._expanded_families.clear()
-        self._render_catalog(keep_anchor_family=False)
+        self._query_expanded = {key[1]: self._show_children.isChecked() for key in self._family_groups}
+        self._render_catalog()
 
     def _clear_filters(self, *, category=""):
-        widgets = (self._search, self._category, self._status, self._available, self._favorites, self._show_children)
+        widgets = (self._search, self._category, self._origin, self._status, self._available, self._favorites, self._show_children)
         blockers = [QSignalBlocker(widget) for widget in widgets]
         self._search.clear()
         self._category.setCurrentIndex(self._category.findData(category))
+        self._origin.setCurrentIndex(0)
+        self._scene_id = ""
+        for key, button in self._scene_buttons.items():
+            button.setChecked(not key)
         self._status.setCurrentIndex(0)
         self._available.setChecked(True)
         self._favorites.setChecked(False)
@@ -1083,6 +1168,10 @@ class SkillWindow(QWidget):
             ("简介", skill.get("description")),
             ("适用场景", skill.get("whenToUse")),
             ("副作用", skill.get("sideEffects")),
+            ("来源", skill.get("originLabel")),
+            ("完整出处", skill.get("sourceDetail")),
+            ("家族子主题", skill.get("subtopic")),
+            ("版本区别", skill.get("variant")),
             ("来源目录", skill.get("source_root")),
             ("SKILL.md", skill.get("path") or "未找到本机技能"),
             ("原版标题", skill.get("originalTitle")),
@@ -1639,6 +1728,14 @@ class SkillWindow(QWidget):
 
     def history_changed(self):
         self._history_dirty = True
+        frequency = defaultdict(int)
+        for trial in self._store.trials if self._store else ():
+            ids = {trial["skillId"], *(member["skillId"] for member in trial.get("members", ()))}
+            for key in ids:
+                frequency[key] += 1
+        if frequency != self._frequency:
+            self._frequency = frequency
+            self._render_catalog()
         self._refresh_recents()
         if self._tabs.currentIndex() == 1:
             self._render_history()

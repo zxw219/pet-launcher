@@ -1,6 +1,10 @@
 __pycache__/
 *.py[cod]
 data/
+!/data/
+/data/*
+!/data/custom_localizations.json
+!/data/custom_taxonomy.json
 assets/cache/
 _*.png
 run.log

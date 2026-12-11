@@ -73,10 +73,13 @@ def _fields(values):
                                for word in words(tuple(value.values()) if isinstance(value, dict) else value)))
 
 
+CATEGORY_ALIASES = {"knowledge": ("影视知识",)}
+
+
 def prepare_search(skill, category_labels, *, phonetics=True):
     titles = _fields((skill.get("title"), skill.get("originalTitle")))
     aliases = _fields(words(skill.get("aliases")))
-    keywords = _fields(words(skill.get("keywords")))
+    keywords = _fields((*words(skill.get("keywords")), skill.get("variant"), skill.get("subtopic")))
     category = category_labels.get(skill.get("category"), "")
 
     def family_fields(*keys):
@@ -84,12 +87,13 @@ def prepare_search(skill, category_labels, *, phonetics=True):
 
     descriptions = _fields(tuple(skill.get(key) for key in (
         "description", "whenToUse", "originalDescription", "originalWhenToUse",
-    )) + family_fields("familyDescription"))
+    )) + family_fields("familyDescription") + (category,))
     skill_id = normalized(skill["id"])
     higher_fields = _fields((skill_id, *aliases, *titles, *family_fields("familyTitle")))
     return {
         "exact": (skill_id, aliases, titles),
         "direct": "\n".join((*higher_fields, *_fields((skill.get("familyTitle"),)), *keywords, *descriptions, normalized(category),
+                             *CATEGORY_ALIASES.get(skill.get("category"), ()),
                              normalized(skill.get("category") or ""), *_fields(words(skill.get("platforms"))))),
         "pinyin": tuple(dict.fromkeys(p for value in (*titles, *aliases, *keywords) for p in pinyin_terms(value)))
         if phonetics else (),

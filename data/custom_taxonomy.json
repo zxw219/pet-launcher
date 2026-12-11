@@ -1,0 +1,3287 @@
+{
+  "version": 1,
+  "origins": {
+    "blender": {
+      "label": "Blender 专家",
+      "description": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d"
+    },
+    "wb-blender": {
+      "label": "WorkBuddy 三维",
+      "description": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实"
+    },
+    "books": {
+      "label": "影视书单",
+      "description": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验"
+    },
+    "local-film": {
+      "label": "本地影视入口",
+      "description": "本地知识库聚合入口，原始作者未单独核实"
+    },
+    "matt": {
+      "label": "Matt 工程",
+      "description": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd"
+    },
+    "khazix": {
+      "label": "Khazix",
+      "description": "KKKKhazix/khazix-skills · d7d6b2b20e6372e9be012d57897b7113d49b4f96"
+    },
+    "dsh-media": {
+      "label": "DSH 影音",
+      "description": "DSH 环境快照所列随包影音工具，分发渠道可核验"
+    },
+    "dsh-tools": {
+      "label": "DSH 工具",
+      "description": "DSH 环境快照所列随包工具，分发渠道可核验"
+    },
+    "moke": {
+      "label": "Moke 创作",
+      "description": "入口作者字段署名 Moke，含合作作品"
+    },
+    "community": {
+      "label": "开源社区",
+      "description": "技能原文或安装记录指明的独立项目或本地改编"
+    },
+    "workbuddy": {
+      "label": "WorkBuddy",
+      "description": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实"
+    },
+    "local": {
+      "label": "本地·出处待查",
+      "description": "未找到上游仓库声明、环境快照或首次导出的对应记录"
+    }
+  },
+  "skills": {
+    "acting-performance": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "action-choreography-reference": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "action-rhythm-editing": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "action-showcase-direction": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "aesthetic-style-intelligence": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "agent-cast": {
+      "origin": "khazix",
+      "source": "KKKKhazix/khazix-skills · d7d6b2b20e6372e9be012d57897b7113d49b4f96 · 本次固定提交整目录逐文件核验 · agent-cast"
+    },
+    "agent-emotion-system": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "agent-optimization-suite": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "agent-self-maintenance": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "ai-material-realism": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "ai-vfx-video-pipeline": {
+      "origin": "local",
+      "source": "未找到上游仓库声明、环境快照或首次导出的对应记录 · 无本库 Git 跟踪、DSH 快照和本轮收据"
+    },
+    "ai-video-iteration-doctor": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同",
+      "variant": "下一轮：根据失败样片找原因，选最小的一处改动重新生成。"
+    },
+    "ai-video-output-review": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同",
+      "variant": "生成后：逐镜核对实际输出和预期，记录偏差。"
+    },
+    "ai-video-prompt-director": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "ai-video-prompt-preflight": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同",
+      "variant": "生成前：检查提示词、首尾帧和上传素材是否互相矛盾。"
+    },
+    "ai-video-workflow": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "aihot": {
+      "origin": "khazix",
+      "source": "KKKKhazix/khazix-skills · d7d6b2b20e6372e9be012d57897b7113d49b4f96 · 本次固定提交整目录逐文件核验 · aihot"
+    },
+    "almendros-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "an-camera-director": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "analog-found-footage-horror": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "anamorphic-look": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "animation": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "动作、绑定与模拟"
+    },
+    "anime-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "anti-distill": {
+      "origin": "community",
+      "source": "技能原文或安装记录指明的独立项目或本地改编 · leilei926524-tech/anti-distill"
+    },
+    "apocalypse-worlds": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "世界观与环境设定"
+    },
+    "archviz": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "场景、资产与预演"
+    },
+    "ask-matt": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/ask-matt",
+      "subtopic": "engineering"
+    },
+    "asset-manager": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "asset-optimization": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "导出、性能与质量检查"
+    },
+    "baidu-drive": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；原始仓库待查"
+    },
+    "biome-worlds": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "世界观与环境设定"
+    },
+    "blender-assembly-structure": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "角色、道具与建模"
+    },
+    "blender-deformation-rigging": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "动作、绑定与模拟"
+    },
+    "blender-direct-surface-modeling": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "角色、道具与建模"
+    },
+    "blender-director": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "制作统筹"
+    },
+    "blender-geometry-nodes-studio": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "几何节点与程序生成"
+    },
+    "blender-geometry-validation": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "导出、性能与质量检查"
+    },
+    "blender-lighting-analysis": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "材质、灯光与渲染"
+    },
+    "blender-local-asset-library": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "场景、资产与预演"
+    },
+    "blender-material-surfacing": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "材质、灯光与渲染"
+    },
+    "blender-mcp-previs": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端 · DSH 随包分发",
+      "subtopic": "场景、资产与预演"
+    },
+    "blender-modeler": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "角色、道具与建模"
+    },
+    "blender-npr-cycles": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "材质、灯光与渲染"
+    },
+    "blender-npr-eevee": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "材质、灯光与渲染"
+    },
+    "blender-procedural-systems": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "几何节点与程序生成"
+    },
+    "blender-production-router": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "制作统筹"
+    },
+    "blender-reference-reconstruction": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "角色、道具与建模"
+    },
+    "blender-scene-design": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "场景、资产与预演"
+    },
+    "blender-simulation-effects": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端",
+      "subtopic": "动作、绑定与模拟"
+    },
+    "blender-whitebox-action-previs": {
+      "origin": "wb-blender",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · 主库 Git 追踪、技能正文及一级目录；未确定原始远端 · DSH 随包分发",
+      "subtopic": "场景、资产与预演"
+    },
+    "body-horror-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "bounded-explore-select": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "browser-cdp": {
+      "origin": "community",
+      "source": "技能原文或安装记录指明的独立项目或本地改编 · zenstory-ai/oh-story-claudecode · DSH 随包分发"
+    },
+    "brutalist-mood": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "camera-cinematography": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "材质、灯光与渲染"
+    },
+    "camera-lens-anchoring": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/camera-reference/camera-lens-anchoring · 统一换行相同 · 跨书综合 — cinematography-brown + color-grading + ai-shortfilm-prompts 方法论 + 行业实践 · 跨书综合 — cinematography-brown + color-grading + ai-shortfilm-prompts 方法论 + 行业实践 · 综合",
+      "subtopic": "跨书综合 — cinematography-brown + color-grading + ai-shortfilm-prompts 方法论 + 行业实践"
+    },
+    "caomao-yu-meng-2": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "capsule-engine": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cardiff-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "cartoon-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "cg-cinematic-prompts": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cg-mythic-beast-character": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · MOKE · DSH 随包分发"
+    },
+    "character-archetypes": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "角色、道具与建模"
+    },
+    "character-artist": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "角色、道具与建模"
+    },
+    "character-continuity-bible": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "chibi-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "chief-of-staff": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/in-progress/chief-of-staff",
+      "subtopic": "in-progress"
+    },
+    "chinese-aesthetic-video-director": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinema-dna-21x9x3": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinema-language-atlas": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-agnes-varda": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-akira-kurosawa": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-alfred-hitchcock": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-andrei-tarkovsky": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-audiovisual-language": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-bong-joon-ho": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-chantal-akerman": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-christopher-nolan": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-david-fincher": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-denis-villeneuve": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-director": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-edward-yang": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-federico-fellini": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-frame-director": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-hirokazu-koreeda": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-hou-hsiao-hsien": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-ingmar-bergman": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-megastructure": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · MOKE · DSH 随包分发"
+    },
+    "cinematic-music-sound-design": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-park-chan-wook": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-pedro-almodovar": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-scene-prompts": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-sergio-leone": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-sofia-coppola": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-stanley-kubrick": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-style-repair": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-terrence-malick": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-vfx-director": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-video-prompt-engineer": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-wes-anderson": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-wong-kar-wai": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-yasujiro-ozu": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematic-zhang-yimou": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cinematography-180-degree-rule": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/cinematography-brown/cinematography-180-degree-rule · 统一换行相同 · 《电影摄影：理论与实践》 Blain Brown · 《电影摄影：理论与实践》 Blain Brown · 第6章 电影连续性",
+      "subtopic": "《电影摄影：理论与实践》 Blain Brown"
+    },
+    "cinematography-back-lighting": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/cinematography-brown/cinematography-back-lighting · 统一换行相同 · 《电影摄影：理论与实践》 Blain Brown · 《电影摄影：理论与实践》 Blain Brown · 第7章 布光基础",
+      "subtopic": "《电影摄影：理论与实践》 Blain Brown"
+    },
+    "cinematography-hard-soft-light": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/cinematography-brown/cinematography-hard-soft-light · 统一换行相同 · 《电影摄影：理论与实践》 Blain Brown · 《电影摄影：理论与实践》 Blain Brown · 第7章 布光基础",
+      "subtopic": "《电影摄影：理论与实践》 Blain Brown"
+    },
+    "cinematography-light-direction-mood": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/cinematography-brown/cinematography-light-direction-mood · 统一换行相同 · 《电影摄影：理论与实践》 Blain Brown · 《电影摄影：理论与实践》 Blain Brown · 第7章 布光基础",
+      "subtopic": "《电影摄影：理论与实践》 Blain Brown"
+    },
+    "cinematography-master-scene": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/cinematography-brown/cinematography-master-scene · 统一换行相同 · 《电影摄影：理论与实践》 Blain Brown · 《电影摄影：理论与实践》 Blain Brown · 第2章 摄影技法",
+      "subtopic": "《电影摄影：理论与实践》 Blain Brown"
+    },
+    "cinematography-three-point-lighting": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/cinematography-brown/cinematography-three-point-lighting · 统一换行相同 · 《电影摄影：理论与实践》 Blain Brown · 《电影摄影：理论与实践》 Blain Brown · 第7章 布光基础",
+      "subtopic": "《电影摄影：理论与实践》 Blain Brown"
+    },
+    "cinematography-zone-system": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/cinematography-brown/cinematography-zone-system · 统一换行相同 · 《电影摄影：理论与实践》 Blain Brown · 《电影摄影：理论与实践》 Blain Brown · 第10章 曝光",
+      "subtopic": "《电影摄影：理论与实践》 Blain Brown"
+    },
+    "ciwei-superi-guofeng-video": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "claude-handoff": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/in-progress/claude-handoff",
+      "subtopic": "in-progress",
+      "variant": "除了交接稿，还可交给新的 Claude 后台会话继续。"
+    },
+    "cloth-sim": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "动作、绑定与模拟"
+    },
+    "code-review": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/code-review",
+      "subtopic": "engineering"
+    },
+    "codebase-design": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/codebase-design",
+      "subtopic": "engineering"
+    },
+    "collision-proxy": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "导出、性能与质量检查"
+    },
+    "color-grading-color-temperature": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/color-grading/color-grading-color-temperature · 统一换行相同 · 《调色师手册》Alexis Van Hurkman · 《调色师手册》Alexis Van Hurkman · 第4章、第8章",
+      "subtopic": "《调色师手册》Alexis Van Hurkman"
+    },
+    "color-grading-contrast-before-color": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/color-grading/color-grading-contrast-before-color · 统一换行相同 · 《调色师手册》第2版 Alexis Van Hurkman · 《调色师手册》第2版 Alexis Van Hurkman · 第4章",
+      "subtopic": "《调色师手册》第2版 Alexis Van Hurkman"
+    },
+    "color-grading-contrast-saturation": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/color-grading/color-grading-contrast-saturation · 统一换行相同 · 《调色师手册》Alexis Van Hurkman · 《调色师手册》Alexis Van Hurkman · 第3章、第4章、第9章",
+      "subtopic": "《调色师手册》Alexis Van Hurkman"
+    },
+    "color-grading-filter-nonlinear": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/color-grading/color-grading-filter-nonlinear · 统一换行相同 · 《调色师手册》Alexis Van Hurkman · 《调色师手册》Alexis Van Hurkman · 第11章、第3章",
+      "subtopic": "《调色师手册》Alexis Van Hurkman"
+    },
+    "color-grading-log-workflow": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/color-grading/color-grading-log-workflow · 统一换行相同 · 《调色师手册》第2版 Alexis Van Hurkman · 《调色师手册》第2版 Alexis Van Hurkman · 第3章",
+      "subtopic": "《调色师手册》第2版 Alexis Van Hurkman"
+    },
+    "color-grading-look-development": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/color-grading/color-grading-look-development · 统一换行相同 · 《调色师手册》第2版 Alexis Van Hurkman · 《调色师手册》第2版 Alexis Van Hurkman · 第7章、第11章",
+      "subtopic": "《调色师手册》第2版 Alexis Van Hurkman"
+    },
+    "color-grading-memory-colors": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/color-grading/color-grading-memory-colors · 统一换行相同 · 《调色师手册》Alexis Van Hurkman · 《调色师手册》Alexis Van Hurkman · 第8章",
+      "subtopic": "《调色师手册》Alexis Van Hurkman"
+    },
+    "color-grading-overexposure-recovery": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/color-grading/color-grading-overexposure-recovery · 统一换行相同 · 《调色师手册》第2版 Alexis Van Hurkman · 《调色师手册》第2版 Alexis Van Hurkman · 第3章",
+      "subtopic": "《调色师手册》第2版 Alexis Van Hurkman"
+    },
+    "color-grading-primary-workflow": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/color-grading/color-grading-primary-workflow · 统一换行相同 · 《调色师手册》第2版 Alexis Van Hurkman · 《调色师手册》第2版 Alexis Van Hurkman · 第3章、第4章",
+      "subtopic": "《调色师手册》第2版 Alexis Van Hurkman"
+    },
+    "color-grading-shot-matching": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/color-grading/color-grading-shot-matching · 统一换行相同 · 《调色师手册》第2版 Alexis Van Hurkman · 《调色师手册》第2版 Alexis Van Hurkman · 第9章",
+      "subtopic": "《调色师手册》第2版 Alexis Van Hurkman"
+    },
+    "color-grading-skin-tone-vectorscope": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/color-grading/color-grading-skin-tone-vectorscope · 统一换行相同 · 《调色师手册》第2版 Alexis Van Hurkman · 《调色师手册》第2版 Alexis Van Hurkman · 第8章",
+      "subtopic": "《调色师手册》第2版 Alexis Van Hurkman"
+    },
+    "comic-book-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "compositing": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "材质、灯光与渲染"
+    },
+    "concise-user-facing-output": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "constraint-input-router": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "cosmic-eldritch-horror": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "coutard-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "cozy-wholesome-mood": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "creative-anchor-director": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "creative-casebook": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "creative-production-ledger": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "creative-research-first": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "creature-artist": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "角色、道具与建模"
+    },
+    "cross-shot-consistency-audit": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "dark-gritty-mood": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "darwin-skill": {
+      "origin": "community",
+      "source": "技能原文或安装记录指明的独立项目或本地改编 · alchaincyf/darwin-skill"
+    },
+    "diagnosing-bugs": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/diagnosing-bugs",
+      "subtopic": "engineering"
+    },
+    "dialogue-barrier-narrative": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-barrier-narrative · 统一换行相同 · 《大师镜头 第二卷》Christopher Kenworthy · 《大师镜头 第二卷》Christopher Kenworthy · 第1.5节\"障碍物\"",
+      "subtopic": "《大师镜头 第二卷》Christopher Kenworthy"
+    },
+    "dialogue-busy-hands-no-eye-contact": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-busy-hands-no-eye-contact · 统一换行相同 · 《大师镜头 第二卷》 Christopher Kenworthy · 《大师镜头 第二卷》 Christopher Kenworthy · 第1章, 第3章, 第5章, 第9章, 第11章",
+      "subtopic": "《大师镜头 第二卷》 Christopher Kenworthy"
+    },
+    "dialogue-camera-follow-identity": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-camera-follow-identity · 统一换行相同 · 《大师镜头 第二卷》 Christopher Kenworthy · 《大师镜头 第二卷》 Christopher Kenworthy · 第3章 §3.6 / 第7章 §7.10",
+      "subtopic": "《大师镜头 第二卷》 Christopher Kenworthy"
+    },
+    "dialogue-camera-height-stance": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-camera-height-stance · 统一换行相同 · 《大师镜头 第二卷》Christopher Kenworthy · 《大师镜头 第二卷》Christopher Kenworthy · 第2.8节\"高度对比\"",
+      "subtopic": "《大师镜头 第二卷》Christopher Kenworthy"
+    },
+    "dialogue-closeup-timing": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-closeup-timing · 统一换行相同 · 《大师镜头 第二卷》 Christopher Kenworthy · 《大师镜头 第二卷》 Christopher Kenworthy · 第1章 §1.8 / 第9章 §9.10 / 第8章 §8.4",
+      "subtopic": "《大师镜头 第二卷》 Christopher Kenworthy"
+    },
+    "dialogue-deep-staging": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-deep-staging · 统一换行相同 · 《大师镜头 第二卷》 Christopher Kenworthy · 《大师镜头 第二卷》 Christopher Kenworthy · 第1.9节\"深布景\"",
+      "subtopic": "《大师镜头 第二卷》 Christopher Kenworthy"
+    },
+    "dialogue-delayed-reveal": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-delayed-reveal · 统一换行相同 · 《大师镜头 第二卷》 Christopher Kenworthy · 《大师镜头 第二卷》 Christopher Kenworthy · 第4.6节\"延迟揭示\"",
+      "subtopic": "《大师镜头 第二卷》 Christopher Kenworthy"
+    },
+    "dialogue-distance-collapse-arc": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-distance-collapse-arc · 统一换行相同 · 《大师镜头 第二卷》 Christopher Kenworthy · 《大师镜头 第二卷》 Christopher Kenworthy · 第8章 §8.3 / §8.5",
+      "subtopic": "《大师镜头 第二卷》 Christopher Kenworthy"
+    },
+    "dialogue-focal-character-temperament": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-focal-character-temperament · 统一换行相同 · 《大师镜头 第二卷》 Christopher Kenworthy · 《大师镜头 第二卷》 Christopher Kenworthy · 第1章, 第2章, 第3章",
+      "subtopic": "《大师镜头 第二卷》 Christopher Kenworthy"
+    },
+    "dialogue-focal-progression": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-focal-progression · 统一换行相同 · 《大师镜头 第二卷》Christopher Kenworthy · 《大师镜头 第二卷》Christopher Kenworthy · 第2.2节\"缩近距离\"",
+      "subtopic": "《大师镜头 第二卷》Christopher Kenworthy"
+    },
+    "dialogue-gaze-mapping": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-gaze-mapping · 统一换行相同 · 《大师镜头 第二卷》 Christopher Kenworthy · 《大师镜头 第二卷》 Christopher Kenworthy · 第4章 多人会话",
+      "subtopic": "《大师镜头 第二卷》 Christopher Kenworthy"
+    },
+    "dialogue-position-swap": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-position-swap · 统一换行相同 · 《大师镜头 第二卷》Christopher Kenworthy · 《大师镜头 第二卷》Christopher Kenworthy · 第3.3节\"位置调换\"",
+      "subtopic": "《大师镜头 第二卷》Christopher Kenworthy"
+    },
+    "dialogue-task-overload": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-task-overload · 统一换行相同 · 《大师镜头 第二卷》 Christopher Kenworthy · 《大师镜头 第二卷》 Christopher Kenworthy · 结语 / 第6.9节",
+      "subtopic": "《大师镜头 第二卷》 Christopher Kenworthy"
+    },
+    "dialogue-telephoto-claustrophobia": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v2/dialogue-telephoto-claustrophobia · 统一换行相同 · 《大师镜头 第二卷》 Christopher Kenworthy · 《大师镜头 第二卷》 Christopher Kenworthy · 第2章, 第5章",
+      "subtopic": "《大师镜头 第二卷》 Christopher Kenworthy"
+    },
+    "direct-seedance-2-5-prompts": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同",
+      "variant": "基础五段稿：镜头已定，要把素材、声画和时间轴编成一份可复制成稿。"
+    },
+    "direct-seedance-2-5-prompts-v2": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同",
+      "variant": "预演修订版：构图已锁定或约束互相打架，要检查复杂度，并在同一 Markdown 文件修订。"
+    },
+    "direct-seedance-2-5-prompts-z": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同",
+      "variant": "六栏版：视觉风格与光线独立成栏，对白和音效跟随事件脚本的时间段。"
+    },
+    "directing-activity-vs-action": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-activity-vs-action · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第10章, 第2章, 第6章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-ambiguity-diagnosis": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-ambiguity-diagnosis · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第 4 章 / 第 6 章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-coincidence-trouble": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-coincidence-trouble · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第 6 章 / 第 2 章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-contrast-emphasis": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-contrast-emphasis · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第19章 / 第23章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-credible-impossible": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-credible-impossible · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第 2 章 / 第 13 章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-dramatic-irony": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-dramatic-irony · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第11章, 第9章, 第16章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-end-before-begin": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-end-before-begin · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第 6 章 / 第 7 章 / 第 9 章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-idea-generation": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-idea-generation · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第5章, 第4章, 第16章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-invisible-witness": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-invisible-witness · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第18章, 第19章, 第23章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-odets-rewrite": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-odets-rewrite · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第14章 / 第16章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-protagonist-endangered": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-protagonist-endangered · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第16章 / 第2章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-reaction-over-action": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-reaction-over-action · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第10章 / 第26章 / 第23章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-scene-necessity": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-scene-necessity · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第 7 章 / 第 26 章 / 第 6 章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-story-framework": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-story-framework · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第9章, 第2章, 第16章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "directing-tension-formula": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/directing-masterclass/directing-tension-formula · 统一换行相同 · 《电影导演大师课》 Alexander Mackendrick · 《电影导演大师课》 Alexander Mackendrick · 第2章 / 第9章",
+      "subtopic": "《电影导演大师课》 Alexander Mackendrick"
+    },
+    "director-seedance-prompt": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "director-workflow-70": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "domain-modeling": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/domain-modeling",
+      "subtopic": "engineering"
+    },
+    "doyle-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "dream-surreal-mood": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "dream-weirdcore-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "emmanuel-lubezki-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "emotion-prompt": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "entity-continuity-system": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "entrocamp-behaviors": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "environment-artist": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "场景、资产与预演"
+    },
+    "evidence-driven-self-iteration": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "export-pipeline": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "导出、性能与质量检查"
+    },
+    "fantasy-worlds": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "世界观与环境设定"
+    },
+    "film-breakdown-distiller": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "film-knowledge": {
+      "origin": "local-film",
+      "source": "本地知识库聚合入口，原始作者未单独核实 · metadata 标注本地知识库；聚合入口 · DSH 随包分发",
+      "variant": "DSH 已登记的英文 ID，作为影视书单总入口按题目找章节。"
+    },
+    "find-skills": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；原始仓库待查"
+    },
+    "folk-horror-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "fraser-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "frutiger-aero-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "game-scene-631": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "generate-four-dimensional-voice-prompt": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "genre-action-combat": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "genre-card-party-idle": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "genre-metroidvania-roguelike": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "genre-narrative-vn": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "genre-open-world-sandbox": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "genre-puzzle-platformer": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "genre-racing-sports": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "genre-rpg": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "genre-shooter": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "genre-soulslike": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "genre-stealth": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "genre-strategy-sim": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "genre-survival": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "游戏类型美术方向"
+    },
+    "geometry-nodes": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "几何节点与程序生成"
+    },
+    "git-guardrails-claude-code": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/misc/git-guardrails-claude-code",
+      "subtopic": "misc"
+    },
+    "github": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；原始仓库待查"
+    },
+    "github-ai-trends": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；原始仓库待查"
+    },
+    "github-trending-cn": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；原始仓库待查"
+    },
+    "global-skill-evolution": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "godot-export": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "导出、性能与质量检查"
+    },
+    "gpt-image": {
+      "origin": "community",
+      "source": "技能原文或安装记录指明的独立项目或本地改编 · wuyoscar/gpt_image_2_skill · DSH 随包分发"
+    },
+    "gptimage2-prompt-assistant": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "grill-me": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/productivity/grill-me",
+      "subtopic": "productivity",
+      "variant": "兼容入口：把单次方案盘问交给 grilling。"
+    },
+    "grill-with-docs": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/grill-with-docs",
+      "subtopic": "engineering",
+      "variant": "边盘问边记录，把确认的术语和设计决定写进项目文档。"
+    },
+    "grilling": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/productivity/grilling",
+      "subtopic": "productivity",
+      "variant": "直接启动逐轮盘问，围绕影响决策的问题追问。"
+    },
+    "guided-skill-publisher": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "h3-prompt-writing": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；自署 MiniMax"
+    },
+    "hackernews-frontpage": {
+      "origin": "community",
+      "source": "技能原文或安装记录指明的独立项目或本地改编 · garrytan/gstack（本地独立适配） · DSH 随包分发"
+    },
+    "hair-groom": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "动作、绑定与模拟"
+    },
+    "hall-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "hand-painted-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "handoff": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/productivity/handoff",
+      "subtopic": "productivity",
+      "variant": "生成给下一位助手阅读的交接稿。"
+    },
+    "happywan-pe": {
+      "origin": "local",
+      "source": "未找到上游仓库声明、环境快照或首次导出的对应记录 · 无本库 Git 跟踪、DSH 快照和本轮收据"
+    },
+    "hard-surface": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "角色、道具与建模"
+    },
+    "hd-2d-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "higgsfield-acting-director": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "higgsfield-acting-skill": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "higgsfield-fight-scene": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "higgsfield-prompt-engine": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "higgsfield-seedance-prompt-writer": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "high-tension-shot-design": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "historical-worlds": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "世界观与环境设定"
+    },
+    "horror-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "hot-memory-system": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "hoytema-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "hv-analysis": {
+      "origin": "khazix",
+      "source": "KKKKhazix/khazix-skills · d7d6b2b20e6372e9be012d57897b7113d49b4f96 · 本次固定提交整目录逐文件核验 · hv-analysis"
+    },
+    "im2-clean-image": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "image-impact-frame": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "image-portrait-3x4": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "image-portrait-4d": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "image-prompt-reverse": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "image-replication-json": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "image-swiss-poster": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "implement": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/implement",
+      "subtopic": "engineering",
+      "variant": "按规格落地一个工作项。"
+    },
+    "implement-spec": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/implement-spec",
+      "subtopic": "engineering",
+      "variant": "按依赖关系整合整份规格里的多个工作项。"
+    },
+    "improve-codebase-architecture": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/improve-codebase-architecture",
+      "subtopic": "engineering"
+    },
+    "indie-horror-aesthetics": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "industry-briefing": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "inertial-camera-previs": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "invariant-exploration-director": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "isometric-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "jiangxi-meishu-canmou": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "khazix-writer": {
+      "origin": "khazix",
+      "source": "KKKKhazix/khazix-skills · d7d6b2b20e6372e9be012d57897b7113d49b4f96 · 本次固定提交整目录逐文件核验 · khazix-writer"
+    },
+    "khondji-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "kinetic-action-visual-master": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "koda-storyboard-image": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "leader": {
+      "origin": "khazix",
+      "source": "KKKKhazix/khazix-skills · d7d6b2b20e6372e9be012d57897b7113d49b4f96 · 本次固定提交整目录逐文件核验 · leader"
+    },
+    "leos-six-department-directing-team-skill-v1": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "lighting": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "材质、灯光与渲染"
+    },
+    "liminal-space-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "lira-image-prompts": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "local-asset-workbench": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "lod-pipeline": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "导出、性能与质量检查"
+    },
+    "longform-skill-distiller": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "lookdev": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "材质、灯光与渲染"
+    },
+    "loop-me": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/in-progress/loop-me",
+      "subtopic": "in-progress"
+    },
+    "lowpoly-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "manga-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "mark-lee-pingbing-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "mascot-puppet-horror": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "master-shot-camera-planning": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "materials": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "材质、灯光与渲染"
+    },
+    "mcporter": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；原始仓库待查"
+    },
+    "mechanical-transformation-design": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "midjourney-prompt-skill": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "migrate-to-shoehorn": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/misc/migrate-to-shoehorn",
+      "subtopic": "misc"
+    },
+    "minimalist-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "minimax-h3-prompting": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "minimum-visual-bible": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "mokeaigc-v25": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "mokeaigc-v9": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "mr-li-seedance-25": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "msv3-body-performance": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v3/msv3-body-performance · 统一换行相同 · 《大师镜头 第三卷》Christopher Kenworthy · 《大师镜头 第三卷》Christopher Kenworthy · 第8.2节、第2.7节",
+      "subtopic": "《大师镜头 第三卷》Christopher Kenworthy"
+    },
+    "msv3-lens-emotion-mapping": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v3/msv3-lens-emotion-mapping · 统一换行相同 · 《大师镜头 第三卷》Christopher Kenworthy · 《大师镜头 第三卷》Christopher Kenworthy · 第1章 (1.1–1.10)",
+      "subtopic": "《大师镜头 第三卷》Christopher Kenworthy"
+    },
+    "msv3-power-distance": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v3/msv3-power-distance · 统一换行相同 · 《大师镜头 第三卷》Christopher Kenworthy · 《大师镜头 第三卷》Christopher Kenworthy · 第5.5节、第5.4节、第9.10节",
+      "subtopic": "《大师镜头 第三卷》Christopher Kenworthy"
+    },
+    "msv3-speed-conveyance": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v3/msv3-speed-conveyance · 统一换行相同 · 《大师镜头 第三卷》Christopher Kenworthy · 《大师镜头 第三卷》Christopher Kenworthy · 第2章、第7.7节",
+      "subtopic": "《大师镜头 第三卷》Christopher Kenworthy"
+    },
+    "msv3-symbolic-staging": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v3/msv3-symbolic-staging · 统一换行相同 · 《大师镜头 第三卷》Christopher Kenworthy · 《大师镜头 第三卷》Christopher Kenworthy · 第5章 (5.1–5.8)",
+      "subtopic": "《大师镜头 第三卷》Christopher Kenworthy"
+    },
+    "msv3-unexpected-reveal": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v3/msv3-unexpected-reveal · 统一换行相同 · 《大师镜头 第三卷》Christopher Kenworthy · 《大师镜头 第三卷》Christopher Kenworthy · 第4章、第6章",
+      "subtopic": "《大师镜头 第三卷》Christopher Kenworthy"
+    },
+    "neat-freak": {
+      "origin": "khazix",
+      "source": "KKKKhazix/khazix-skills · d7d6b2b20e6372e9be012d57897b7113d49b4f96 · 本次固定提交整目录逐文件核验 · neat-freak"
+    },
+    "neon-retrofuturism": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "noir-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "nykvist-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "obsidian": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；原始仓库待查",
+      "variant": "通过命令行管理本地 Markdown 笔记库，适合按笔记名称查找、移动与整理。"
+    },
+    "obsidian-rest-api": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；同 ID，入口字节不同",
+      "variant": "通过 Obsidian 的 Local REST API 插件连接已打开的笔记库，适合按路径或标签读写。"
+    },
+    "painterly-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "pdf": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "perfect-docs": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/in-progress/perfect-docs",
+      "subtopic": "in-progress"
+    },
+    "performance-scene-director": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "physics-sim": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "动作、绑定与模拟"
+    },
+    "pixel-art-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "pixel-previs": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "playwright": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "pr": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/pr",
+      "subtopic": "engineering"
+    },
+    "pre-publish-security": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "prieto-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "procedural-modeling": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "几何节点与程序生成"
+    },
+    "production-design-worldbuilding": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "professional-storyboard-director": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "prompt-contamination-guard": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "prompt-library": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "prompt-reverse-engineer": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "prop-artist": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "角色、道具与建模"
+    },
+    "prototype": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/prototype",
+      "subtopic": "engineering"
+    },
+    "psx-horror-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "qa-review": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "导出、性能与质量检查"
+    },
+    "qq-email": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；原始仓库待查"
+    },
+    "rea-video": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；原始仓库待查"
+    },
+    "realistic-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "reference-hunting-board": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "reference-lut-generator": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "reference-role-planner": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "rendering": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "材质、灯光与渲染"
+    },
+    "requirement-brief-builder": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "research": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/research",
+      "subtopic": "engineering"
+    },
+    "retopology": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "角色、道具与建模"
+    },
+    "retro": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/retro",
+      "subtopic": "engineering"
+    },
+    "retro-16bit-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "retro-8bit-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "richardson-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "rigging": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "动作、绑定与模拟"
+    },
+    "roger-deakins-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "rpg-workflow-dashboard": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "ryan-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "scaffold-exercises": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/misc/scaffold-exercises",
+      "subtopic": "misc"
+    },
+    "scene-assembly": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "场景、资产与预演"
+    },
+    "scene-transition-binary-opposition": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/scene-transitions/scene-transition-binary-opposition · 统一换行相同 · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 第2章, 第5章, 第3章",
+      "subtopic": "《大师场景：顶级场景转换术》 Jeffrey Michael Bays"
+    },
+    "scene-transition-caboose-diagnosis": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/scene-transitions/scene-transition-caboose-diagnosis · 统一换行相同 · 《大师场景》Jeffrey Michael Bays · 《大师场景》Jeffrey Michael Bays · 术语表、第8章",
+      "subtopic": "《大师场景》Jeffrey Michael Bays"
+    },
+    "scene-transition-four-function-diagnosis": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/scene-transitions/scene-transition-four-function-diagnosis · 统一换行相同 · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 第1章, 第9章, 术语表",
+      "subtopic": "《大师场景：顶级场景转换术》 Jeffrey Michael Bays"
+    },
+    "scene-transition-low-point-no-plot": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/scene-transitions/scene-transition-low-point-no-plot · 统一换行相同 · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 第5章, 第4章",
+      "subtopic": "《大师场景：顶级场景转换术》 Jeffrey Michael Bays"
+    },
+    "scene-transition-loyalty-transfer": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/scene-transitions/scene-transition-loyalty-transfer · 统一换行相同 · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 第4章",
+      "subtopic": "《大师场景：顶级场景转换术》 Jeffrey Michael Bays"
+    },
+    "scene-transition-music-quadrant": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/scene-transitions/scene-transition-music-quadrant · 统一换行相同 · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 第6章",
+      "subtopic": "《大师场景：顶级场景转换术》 Jeffrey Michael Bays"
+    },
+    "scene-transition-seamless-pause": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/scene-transitions/scene-transition-seamless-pause · 统一换行相同 · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 第5章, 第1章",
+      "subtopic": "《大师场景：顶级场景转换术》 Jeffrey Michael Bays"
+    },
+    "scene-transition-synch-node": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/scene-transitions/scene-transition-synch-node · 统一换行相同 · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 第3章, 第7章",
+      "subtopic": "《大师场景：顶级场景转换术》 Jeffrey Michael Bays"
+    },
+    "scene-transition-weather-contrast": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/scene-transitions/scene-transition-weather-contrast · 统一换行相同 · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 《大师场景：顶级场景转换术》 Jeffrey Michael Bays · 第5章, 第2章",
+      "subtopic": "《大师场景：顶级场景转换术》 Jeffrey Michael Bays"
+    },
+    "sci-fi-punk-worlds": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "世界观与环境设定"
+    },
+    "score-and-mix-picture": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "screenwriting-story-craft": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "sculpting": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "角色、道具与建模"
+    },
+    "sd25-pe": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；同 ID，入口字节不同"
+    },
+    "sd25-physics-prompt": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seale-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "security-baseline": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-2-5-prompting": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-antislop": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-audio": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-camera": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-characters": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-continuation": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-copyright": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-examples-ja": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-examples-ko": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-examples-zh": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-fight-director": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-filter": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-interview": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同",
+      "variant": "完整创意访谈：从模糊想法问到能交给导演或提示词作者的简报。"
+    },
+    "seedance-interview-short": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同",
+      "variant": "短访谈：最多问三个会改变镜头结果的问题，快速进入写稿。"
+    },
+    "seedance-lighting": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-motion": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-pipeline": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-prompt": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同",
+      "variant": "全稿：创意明确，要同时交代参考、动作、镜头、声音和连续性。"
+    },
+    "seedance-prompt-short": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同",
+      "variant": "限字版：已有内容要压缩，仍须保留动作终点、素材引用和接续约束。"
+    },
+    "seedance-recipes": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-sequence": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-storyboard-generator": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-style": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-troubleshoot": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-vfx": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-vocab-en": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-vocab-es": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-vocab-ja": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-vocab-ko": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-vocab-ru": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "seedance-vocab-zh": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "self-reflection": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "semantic-concept-poster": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "semantic-recall": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "set-dressing": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "场景、资产与预演"
+    },
+    "setup-matt-pocock-skills": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/setup-matt-pocock-skills",
+      "subtopic": "engineering"
+    },
+    "setup-pre-commit": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/misc/setup-pre-commit",
+      "subtopic": "misc"
+    },
+    "setup-ts-deep-modules": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/in-progress/setup-ts-deep-modules",
+      "subtopic": "in-progress"
+    },
+    "short-drama-scriptwriting": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "short-drama-storyboard": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "shot-camera-choreography": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v1/shot-camera-choreography · 统一换行相同 · 《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy · 《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy · 前言, 第5章, 第6章, 第11章, 结语",
+      "subtopic": "《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy"
+    },
+    "shot-design-angle-context": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/shot-design/shot-design-angle-context · 统一换行相同 · 《电影镜头设计》Steven D. Katz · 《电影镜头设计》Steven D. Katz · 第14章",
+      "subtopic": "《电影镜头设计》Steven D. Katz"
+    },
+    "shot-design-axis-of-action": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/shot-design/shot-design-axis-of-action · 统一换行相同 · 《电影镜头设计：从构思到银幕》 Steven D. Katz · 《电影镜头设计：从构思到银幕》 Steven D. Katz · 第六章 镜头构图：空间关系",
+      "subtopic": "《电影镜头设计：从构思到银幕》 Steven D. Katz"
+    },
+    "shot-design-continuity-composition": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/shot-design/shot-design-continuity-composition · 统一换行相同 · 《电影镜头设计》Steven D. Katz · 《电影镜头设计》Steven D. Katz · 第6章",
+      "subtopic": "《电影镜头设计》Steven D. Katz"
+    },
+    "shot-design-dialogue-staging": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/shot-design/shot-design-dialogue-staging · 统一换行相同 · 《电影镜头设计：从构思到银幕》 Steven D. Katz · 《电影镜头设计：从构思到银幕》 Steven D. Katz · 第九章、第十章、第十一章",
+      "subtopic": "《电影镜头设计：从构思到银幕》 Steven D. Katz"
+    },
+    "shot-design-dramatic-range": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/shot-design/shot-design-dramatic-range · 统一换行相同 · 《电影镜头设计：从构思到银幕》 Steven D. Katz · 《电影镜头设计：从构思到银幕》 Steven D. Katz · 第十三章 画面的纵深、第十九章 推轨镜头",
+      "subtopic": "《电影镜头设计：从构思到银幕》 Steven D. Katz"
+    },
+    "shot-design-pov-spectrum": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/shot-design/shot-design-pov-spectrum · 统一换行相同 · 《电影镜头设计：从构思到银幕》 Steven D. Katz · 《电影镜头设计：从构思到银幕》 Steven D. Katz · 第十六章 视点、第十五章 开放与封闭式构图",
+      "subtopic": "《电影镜头设计：从构思到银幕》 Steven D. Katz"
+    },
+    "shot-design-sightline-cut": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/shot-design/shot-design-sightline-cut · 统一换行相同 · 《电影镜头设计》Steven D. Katz · 《电影镜头设计》Steven D. Katz · 第6章、第16章",
+      "subtopic": "《电影镜头设计》Steven D. Katz"
+    },
+    "shot-design-storyboard-rapid": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/shot-design/shot-design-storyboard-rapid · 统一换行相同 · 《电影镜头设计：从构思到银幕》 Steven D. Katz · 《电影镜头设计：从构思到银幕》 Steven D. Katz · 第三章 故事板、第十四章 摄影机角度",
+      "subtopic": "《电影镜头设计：从构思到银幕》 Steven D. Katz"
+    },
+    "shot-distract-and-scare": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v1/shot-distract-and-scare · 统一换行相同 · 《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy · 《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy · 第7章, 第2章, 第8章, 第12章",
+      "subtopic": "《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy"
+    },
+    "shot-dual-camera-tension": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v1/shot-dual-camera-tension · 统一换行相同 · 《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy · 《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy · 第2章, 第5章",
+      "subtopic": "《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy"
+    },
+    "shot-equal-length-rhythm": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v1/shot-equal-length-rhythm · 统一换行相同 · 《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy · 《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy · 第4章, 第7章",
+      "subtopic": "《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy"
+    },
+    "shot-information-progression": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "shot-still-vs-motion-decision": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v1/shot-still-vs-motion-decision · 统一换行相同 · 《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy · 《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy · 第5章, 第2章, 第12章",
+      "subtopic": "《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy"
+    },
+    "shot-telephoto-compression": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/master-shots-v1/shot-telephoto-compression · 统一换行相同 · 《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy · 《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy · 第1章, 第2章, 第4章, 第12章",
+      "subtopic": "《大师镜头：低成本拍大片的100个高级技巧（第1卷）》 Christopher Kenworthy"
+    },
+    "software-factory": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/in-progress/software-factory",
+      "subtopic": "in-progress"
+    },
+    "sophia-mode": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "sound-design-auditory-hierarchy": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-auditory-hierarchy · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 第八章",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "sound-design-consistency": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-consistency · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 第八章",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "sound-design-contrast-drama": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-contrast-drama · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 第一章/第三章",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "sound-design-diegetic-taxonomy": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-diegetic-taxonomy · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 第七章",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "sound-design-energy-model": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-energy-model · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 引言",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "sound-design-entrainment": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-entrainment · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 第四章/第五章",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "sound-design-expectation": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-expectation · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 第五章",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "sound-design-less-is-more": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-less-is-more · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 第四章",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "sound-design-listening-modes": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-listening-modes · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 第四章",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "sound-design-music-story-parallel": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-music-story-parallel · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 第八章",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "sound-design-size-control": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-size-control · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 第七章",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "sound-design-sonata-drama": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-sonata-drama · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 第五章/第八章",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "sound-design-sync-illusion": {
+      "origin": "books",
+      "source": "geegl/directorskills · 57d2ef52d · 依据技能标注的书名和章节核验 · output/books/sound-design/sound-design-sync-illusion · 统一换行相同 · 声音设计 — David Sonnenschein · 声音设计 — David Sonnenschein · 第一章",
+      "subtopic": "声音设计 — David Sonnenschein"
+    },
+    "source-evidence-auditor": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "space-perspective-expression": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "stop-motion-craft-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "storage-analyzer": {
+      "origin": "khazix",
+      "source": "KKKKhazix/khazix-skills · d7d6b2b20e6372e9be012d57897b7113d49b4f96 · 本次固定提交整目录逐文件核验 · storage-analyzer"
+    },
+    "storaro-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "storyboard-shot-breakdown": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；原始仓库待查"
+    },
+    "style-replicator": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "stylized-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "suno-music-prompts": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（_meta.json） · DSH 随包分发"
+    },
+    "task-layer-executor": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "tdd": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/tdd",
+      "subtopic": "engineering"
+    },
+    "teach": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/productivity/teach",
+      "subtopic": "productivity"
+    },
+    "tencent-meeting-skill": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；原始仓库待查"
+    },
+    "texture-workflow": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "材质、灯光与渲染"
+    },
+    "think-one-step-further": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "to-questionnaire": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/productivity/to-questionnaire",
+      "subtopic": "productivity"
+    },
+    "to-spec": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/to-spec",
+      "subtopic": "engineering"
+    },
+    "to-tickets": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/to-tickets",
+      "subtopic": "engineering"
+    },
+    "toland-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "toonflow": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "track-cross-platform-hotspots": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "triage": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/triage",
+      "subtopic": "engineering"
+    },
+    "unity-export": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "导出、性能与质量检查"
+    },
+    "unreal-export": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "导出、性能与质量检查"
+    },
+    "uv-workflow": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "材质、灯光与渲染"
+    },
+    "vector-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "vegetation-artist": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "场景、资产与预演"
+    },
+    "vehicle-artist": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "角色、道具与建模"
+    },
+    "vfx-effect-construction-engine": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "vfx-fx": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 字节相同",
+      "subtopic": "动作、绑定与模拟"
+    },
+    "video-shotcraft": {
+      "origin": "community",
+      "source": "技能原文或安装记录指明的独立项目或本地改编 · Vincentwei1021/video-shotcraft · DSH 随包分发"
+    },
+    "video-structure-design": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "viral-screenwriter": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "visual-calibration-loop": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "visual-console-eras": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "visual-reference-vocabulary": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "visual-style-aesthetic-direction": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "voxel-style": {
+      "origin": "blender",
+      "source": "arjun988/blender-skills · 904f095d8f36a6e72adaebb08d07f884a074743d · 作者字段和上游目录 · 统一换行相同",
+      "subtopic": "视觉风格与氛围"
+    },
+    "wait-what": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/productivity/wait-what",
+      "subtopic": "productivity"
+    },
+    "wayfinder": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/wayfinder",
+      "subtopic": "engineering"
+    },
+    "web-access": {
+      "origin": "community",
+      "source": "技能原文或安装记录指明的独立项目或本地改编 · eze-is/web-access"
+    },
+    "willis-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "windows-safe-cleanup": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "wizard": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/engineering/wizard",
+      "subtopic": "engineering"
+    },
+    "wonghowe-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "workrally": {
+      "origin": "workbuddy",
+      "source": "zxw219/my-skills · WorkBuddy 首次聚合导出 3f17094，原作者未单独核实 · Git 首次导出；自署 WorkRally Team"
+    },
+    "writing-beats": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/in-progress/writing-beats",
+      "subtopic": "in-progress"
+    },
+    "writing-for-agents": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/productivity/writing-for-agents",
+      "subtopic": "productivity"
+    },
+    "writing-fragments": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/in-progress/writing-fragments",
+      "subtopic": "in-progress"
+    },
+    "writing-shape": {
+      "origin": "matt",
+      "source": "mattpocock/skills · 1fffdf0c54d934d4cde43044cdf7477ec5284dfd · 本次固定提交整目录逐文件核验 · skills/in-progress/writing-shape",
+      "subtopic": "in-progress"
+    },
+    "young-cinematography": {
+      "origin": "moke",
+      "source": "入口作者字段署名 Moke，含合作作品 · 作者字段（含合作署名时保留） · Moke & 呼噜噜 · DSH 随包分发"
+    },
+    "zxw-film-sop": {
+      "origin": "dsh-tools",
+      "source": "DSH 环境快照所列随包工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "zy-cinematic-realism": {
+      "origin": "community",
+      "source": "技能原文或安装记录指明的独立项目或本地改编 · popopo-99/zy-cinematic-realism · DSH 随包分发"
+    },
+    "剧本转漫画": {
+      "origin": "dsh-media",
+      "source": "DSH 环境快照所列随包影音工具，分发渠道可核验 · 快照随包；入口字节相同"
+    },
+    "影视知识库": {
+      "origin": "local-film",
+      "source": "本地知识库聚合入口，原始作者未单独核实 · metadata 标注本地知识库；聚合入口",
+      "variant": "同一知识路由的中文 ID，单独保留在目录，可用中文名搜索。"
+    }
+  },
+  "families": [
+    {
+      "id": "film-knowledge",
+      "title": "影视知识库",
+      "memberIds": [
+        "film-knowledge",
+        "camera-lens-anchoring",
+        "cinematography-180-degree-rule",
+        "cinematography-back-lighting",
+        "cinematography-hard-soft-light",
+        "cinematography-light-direction-mood",
+        "cinematography-master-scene",
+        "cinematography-three-point-lighting",
+        "cinematography-zone-system",
+        "color-grading-color-temperature",
+        "color-grading-contrast-before-color",
+        "color-grading-contrast-saturation",
+        "color-grading-filter-nonlinear",
+        "color-grading-log-workflow",
+        "color-grading-look-development",
+        "color-grading-memory-colors",
+        "color-grading-overexposure-recovery",
+        "color-grading-primary-workflow",
+        "color-grading-shot-matching",
+        "color-grading-skin-tone-vectorscope",
+        "dialogue-barrier-narrative",
+        "dialogue-busy-hands-no-eye-contact",
+        "dialogue-camera-follow-identity",
+        "dialogue-camera-height-stance",
+        "dialogue-closeup-timing",
+        "dialogue-deep-staging",
+        "dialogue-delayed-reveal",
+        "dialogue-distance-collapse-arc",
+        "dialogue-focal-character-temperament",
+        "dialogue-focal-progression",
+        "dialogue-gaze-mapping",
+        "dialogue-position-swap",
+        "dialogue-task-overload",
+        "dialogue-telephoto-claustrophobia",
+        "directing-activity-vs-action",
+        "directing-ambiguity-diagnosis",
+        "directing-coincidence-trouble",
+        "directing-contrast-emphasis",
+        "directing-credible-impossible",
+        "directing-dramatic-irony",
+        "directing-end-before-begin",
+        "directing-idea-generation",
+        "directing-invisible-witness",
+        "directing-odets-rewrite",
+        "directing-protagonist-endangered",
+        "directing-reaction-over-action",
+        "directing-scene-necessity",
+        "directing-story-framework",
+        "directing-tension-formula",
+        "msv3-body-performance",
+        "msv3-lens-emotion-mapping",
+        "msv3-power-distance",
+        "msv3-speed-conveyance",
+        "msv3-symbolic-staging",
+        "msv3-unexpected-reveal",
+        "scene-transition-binary-opposition",
+        "scene-transition-caboose-diagnosis",
+        "scene-transition-four-function-diagnosis",
+        "scene-transition-low-point-no-plot",
+        "scene-transition-loyalty-transfer",
+        "scene-transition-music-quadrant",
+        "scene-transition-seamless-pause",
+        "scene-transition-synch-node",
+        "scene-transition-weather-contrast",
+        "shot-camera-choreography",
+        "shot-design-angle-context",
+        "shot-design-axis-of-action",
+        "shot-design-continuity-composition",
+        "shot-design-dialogue-staging",
+        "shot-design-dramatic-range",
+        "shot-design-pov-spectrum",
+        "shot-design-sightline-cut",
+        "shot-design-storyboard-rapid",
+        "shot-distract-and-scare",
+        "shot-dual-camera-tension",
+        "shot-equal-length-rhythm",
+        "shot-still-vs-motion-decision",
+        "shot-telephoto-compression",
+        "sound-design-auditory-hierarchy",
+        "sound-design-consistency",
+        "sound-design-contrast-drama",
+        "sound-design-diegetic-taxonomy",
+        "sound-design-energy-model",
+        "sound-design-entrainment",
+        "sound-design-expectation",
+        "sound-design-less-is-more",
+        "sound-design-listening-modes",
+        "sound-design-music-story-parallel",
+        "sound-design-size-control",
+        "sound-design-sonata-drama",
+        "sound-design-sync-illusion"
+      ],
+      "rootIds": [
+        "film-knowledge"
+      ],
+      "relation": "toolbox"
+    },
+    {
+      "id": "blender-studio",
+      "title": "Blender 三维专家与风格库",
+      "memberIds": [
+        "analog-found-footage-horror",
+        "animation",
+        "anime-style",
+        "apocalypse-worlds",
+        "archviz",
+        "asset-optimization",
+        "biome-worlds",
+        "blender-assembly-structure",
+        "blender-deformation-rigging",
+        "blender-direct-surface-modeling",
+        "blender-director",
+        "blender-geometry-nodes-studio",
+        "blender-geometry-validation",
+        "blender-lighting-analysis",
+        "blender-local-asset-library",
+        "blender-material-surfacing",
+        "blender-mcp-previs",
+        "blender-modeler",
+        "blender-npr-cycles",
+        "blender-npr-eevee",
+        "blender-procedural-systems",
+        "blender-production-router",
+        "blender-reference-reconstruction",
+        "blender-scene-design",
+        "blender-simulation-effects",
+        "blender-whitebox-action-previs",
+        "body-horror-style",
+        "brutalist-mood",
+        "camera-cinematography",
+        "cartoon-style",
+        "character-archetypes",
+        "character-artist",
+        "chibi-style",
+        "cloth-sim",
+        "collision-proxy",
+        "comic-book-style",
+        "compositing",
+        "cosmic-eldritch-horror",
+        "cozy-wholesome-mood",
+        "creature-artist",
+        "dark-gritty-mood",
+        "dream-surreal-mood",
+        "dream-weirdcore-style",
+        "environment-artist",
+        "export-pipeline",
+        "fantasy-worlds",
+        "folk-horror-style",
+        "frutiger-aero-style",
+        "genre-action-combat",
+        "genre-card-party-idle",
+        "genre-metroidvania-roguelike",
+        "genre-narrative-vn",
+        "genre-open-world-sandbox",
+        "genre-puzzle-platformer",
+        "genre-racing-sports",
+        "genre-rpg",
+        "genre-shooter",
+        "genre-soulslike",
+        "genre-stealth",
+        "genre-strategy-sim",
+        "genre-survival",
+        "geometry-nodes",
+        "godot-export",
+        "hair-groom",
+        "hand-painted-style",
+        "hard-surface",
+        "hd-2d-style",
+        "historical-worlds",
+        "horror-style",
+        "indie-horror-aesthetics",
+        "isometric-style",
+        "lighting",
+        "liminal-space-style",
+        "lod-pipeline",
+        "lookdev",
+        "lowpoly-style",
+        "manga-style",
+        "mascot-puppet-horror",
+        "materials",
+        "minimalist-style",
+        "neon-retrofuturism",
+        "noir-style",
+        "painterly-style",
+        "physics-sim",
+        "pixel-art-style",
+        "procedural-modeling",
+        "prop-artist",
+        "psx-horror-style",
+        "qa-review",
+        "realistic-style",
+        "rendering",
+        "retopology",
+        "retro-16bit-style",
+        "retro-8bit-style",
+        "rigging",
+        "scene-assembly",
+        "sci-fi-punk-worlds",
+        "sculpting",
+        "set-dressing",
+        "stop-motion-craft-style",
+        "stylized-style",
+        "texture-workflow",
+        "unity-export",
+        "unreal-export",
+        "uv-workflow",
+        "vector-style",
+        "vegetation-artist",
+        "vehicle-artist",
+        "vfx-fx",
+        "visual-console-eras",
+        "voxel-style"
+      ],
+      "rootIds": [],
+      "relation": "category"
+    },
+    {
+      "id": "matt-engineering",
+      "title": "Matt 工程与工作流套件",
+      "memberIds": [
+        "ask-matt",
+        "chief-of-staff",
+        "claude-handoff",
+        "code-review",
+        "codebase-design",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "git-guardrails-claude-code",
+        "grill-me",
+        "grill-with-docs",
+        "grilling",
+        "handoff",
+        "implement",
+        "implement-spec",
+        "improve-codebase-architecture",
+        "loop-me",
+        "migrate-to-shoehorn",
+        "perfect-docs",
+        "pr",
+        "prototype",
+        "research",
+        "retro",
+        "scaffold-exercises",
+        "setup-matt-pocock-skills",
+        "setup-pre-commit",
+        "setup-ts-deep-modules",
+        "software-factory",
+        "tdd",
+        "teach",
+        "to-questionnaire",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "wait-what",
+        "wayfinder",
+        "wizard",
+        "writing-beats",
+        "writing-for-agents",
+        "writing-fragments",
+        "writing-shape"
+      ],
+      "rootIds": [],
+      "relation": "category"
+    },
+    {
+      "id": "seedance",
+      "title": "Seedance 视频提示词系列",
+      "memberIds": [
+        "direct-seedance-2-5-prompts",
+        "direct-seedance-2-5-prompts-v2",
+        "direct-seedance-2-5-prompts-z",
+        "director-seedance-prompt",
+        "higgsfield-seedance-prompt-writer",
+        "mr-li-seedance-25",
+        "sd25-pe",
+        "sd25-physics-prompt",
+        "seedance-2-5-prompting",
+        "seedance-antislop",
+        "seedance-audio",
+        "seedance-camera",
+        "seedance-characters",
+        "seedance-continuation",
+        "seedance-copyright",
+        "seedance-examples-ja",
+        "seedance-examples-ko",
+        "seedance-examples-zh",
+        "seedance-fight-director",
+        "seedance-filter",
+        "seedance-interview",
+        "seedance-interview-short",
+        "seedance-lighting",
+        "seedance-motion",
+        "seedance-pipeline",
+        "seedance-prompt",
+        "seedance-prompt-short",
+        "seedance-recipes",
+        "seedance-sequence",
+        "seedance-storyboard-generator",
+        "seedance-style",
+        "seedance-troubleshoot",
+        "seedance-vfx",
+        "seedance-vocab-en",
+        "seedance-vocab-es",
+        "seedance-vocab-ja",
+        "seedance-vocab-ko",
+        "seedance-vocab-ru",
+        "seedance-vocab-zh"
+      ],
+      "rootIds": [],
+      "relation": "category"
+    },
+    {
+      "id": "one-frame-directors",
+      "title": "单帧电影导演大师库",
+      "memberIds": [
+        "cinematic-agnes-varda",
+        "cinematic-akira-kurosawa",
+        "cinematic-alfred-hitchcock",
+        "cinematic-andrei-tarkovsky",
+        "cinematic-bong-joon-ho",
+        "cinematic-chantal-akerman",
+        "cinematic-christopher-nolan",
+        "cinematic-david-fincher",
+        "cinematic-denis-villeneuve",
+        "cinematic-edward-yang",
+        "cinematic-federico-fellini",
+        "cinematic-hirokazu-koreeda",
+        "cinematic-hou-hsiao-hsien",
+        "cinematic-ingmar-bergman",
+        "cinematic-park-chan-wook",
+        "cinematic-pedro-almodovar",
+        "cinematic-sergio-leone",
+        "cinematic-sofia-coppola",
+        "cinematic-stanley-kubrick",
+        "cinematic-terrence-malick",
+        "cinematic-wes-anderson",
+        "cinematic-wong-kar-wai",
+        "cinematic-yasujiro-ozu",
+        "cinematic-zhang-yimou"
+      ],
+      "rootIds": [],
+      "relation": "category"
+    },
+    {
+      "id": "moke-dp",
+      "title": "Moke 摄影师光影美学",
+      "memberIds": [
+        "almendros-cinematography",
+        "cardiff-cinematography",
+        "coutard-cinematography",
+        "doyle-cinematography",
+        "emmanuel-lubezki-cinematography",
+        "fraser-cinematography",
+        "hall-cinematography",
+        "hoytema-cinematography",
+        "khondji-cinematography",
+        "mark-lee-pingbing-cinematography",
+        "nykvist-cinematography",
+        "prieto-cinematography",
+        "richardson-cinematography",
+        "roger-deakins-cinematography",
+        "ryan-cinematography",
+        "seale-cinematography",
+        "storaro-cinematography",
+        "toland-cinematography",
+        "willis-cinematography",
+        "wonghowe-cinematography",
+        "young-cinematography"
+      ],
+      "rootIds": [],
+      "relation": "category"
+    },
+    {
+      "id": "khazix-tools",
+      "title": "Khazix 效率工具箱",
+      "memberIds": [
+        "agent-cast",
+        "aihot",
+        "hv-analysis",
+        "khazix-writer",
+        "leader",
+        "neat-freak",
+        "storage-analyzer"
+      ],
+      "rootIds": [],
+      "relation": "category"
+    },
+    {
+      "id": "video-production",
+      "title": "AI 视频制作与质检",
+      "memberIds": [
+        "ai-video-workflow",
+        "ai-video-prompt-director",
+        "ai-video-prompt-preflight",
+        "ai-video-output-review",
+        "ai-video-iteration-doctor",
+        "ai-vfx-video-pipeline"
+      ],
+      "rootIds": [],
+      "relation": "category"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "video",
+      "title": "🎬 写视频提示词",
+      "coreIds": [
+        "direct-seedance-2-5-prompts",
+        "seedance-prompt",
+        "ai-video-prompt-director"
+      ],
+      "memberIds": [
+        "direct-seedance-2-5-prompts",
+        "seedance-prompt",
+        "ai-video-prompt-director",
+        "ai-vfx-video-pipeline",
+        "ai-video-iteration-doctor",
+        "ai-video-output-review",
+        "ai-video-prompt-preflight",
+        "ai-video-workflow",
+        "anamorphic-look",
+        "caomao-yu-meng-2",
+        "chinese-aesthetic-video-director",
+        "cinematic-audiovisual-language",
+        "cinematic-vfx-director",
+        "cinematic-video-prompt-engineer",
+        "ciwei-superi-guofeng-video",
+        "direct-seedance-2-5-prompts-v2",
+        "direct-seedance-2-5-prompts-z",
+        "director-seedance-prompt",
+        "emotion-prompt",
+        "generate-four-dimensional-voice-prompt",
+        "h3-prompt-writing",
+        "happywan-pe",
+        "higgsfield-acting-director",
+        "higgsfield-acting-skill",
+        "higgsfield-fight-scene",
+        "higgsfield-seedance-prompt-writer",
+        "minimax-h3-prompting",
+        "mokeaigc-v25",
+        "mokeaigc-v9",
+        "mr-li-seedance-25",
+        "reference-lut-generator",
+        "reference-role-planner",
+        "sd25-pe",
+        "sd25-physics-prompt",
+        "seedance-2-5-prompting",
+        "seedance-antislop",
+        "seedance-audio",
+        "seedance-camera",
+        "seedance-characters",
+        "seedance-continuation",
+        "seedance-copyright",
+        "seedance-examples-ja",
+        "seedance-examples-ko",
+        "seedance-examples-zh",
+        "seedance-fight-director",
+        "seedance-filter",
+        "seedance-interview",
+        "seedance-interview-short",
+        "seedance-lighting",
+        "seedance-motion",
+        "seedance-pipeline",
+        "seedance-prompt-short",
+        "seedance-recipes",
+        "seedance-sequence",
+        "seedance-storyboard-generator",
+        "seedance-style",
+        "seedance-troubleshoot",
+        "seedance-vfx",
+        "seedance-vocab-en",
+        "seedance-vocab-es",
+        "seedance-vocab-ja",
+        "seedance-vocab-ko",
+        "seedance-vocab-ru",
+        "seedance-vocab-zh",
+        "video-shotcraft",
+        "video-structure-design"
+      ]
+    },
+    {
+      "id": "image",
+      "title": "🖼️ 生图与修图",
+      "coreIds": [
+        "gptimage2-prompt-assistant",
+        "im2-clean-image",
+        "cinematic-frame-director"
+      ],
+      "memberIds": [
+        "gptimage2-prompt-assistant",
+        "im2-clean-image",
+        "cinematic-frame-director",
+        "ai-material-realism",
+        "almendros-cinematography",
+        "cardiff-cinematography",
+        "cg-cinematic-prompts",
+        "cg-mythic-beast-character",
+        "cinematic-agnes-varda",
+        "cinematic-akira-kurosawa",
+        "cinematic-alfred-hitchcock",
+        "cinematic-andrei-tarkovsky",
+        "cinematic-bong-joon-ho",
+        "cinematic-chantal-akerman",
+        "cinematic-christopher-nolan",
+        "cinematic-david-fincher",
+        "cinematic-denis-villeneuve",
+        "cinematic-edward-yang",
+        "cinematic-federico-fellini",
+        "cinematic-hirokazu-koreeda",
+        "cinematic-hou-hsiao-hsien",
+        "cinematic-ingmar-bergman",
+        "cinematic-megastructure",
+        "cinematic-park-chan-wook",
+        "cinematic-pedro-almodovar",
+        "cinematic-scene-prompts",
+        "cinematic-sergio-leone",
+        "cinematic-sofia-coppola",
+        "cinematic-stanley-kubrick",
+        "cinematic-style-repair",
+        "cinematic-terrence-malick",
+        "cinematic-wes-anderson",
+        "cinematic-wong-kar-wai",
+        "cinematic-yasujiro-ozu",
+        "cinematic-zhang-yimou",
+        "coutard-cinematography",
+        "doyle-cinematography",
+        "emmanuel-lubezki-cinematography",
+        "fraser-cinematography",
+        "game-scene-631",
+        "gpt-image",
+        "hall-cinematography",
+        "hoytema-cinematography",
+        "image-impact-frame",
+        "image-portrait-3x4",
+        "image-portrait-4d",
+        "image-prompt-reverse",
+        "image-swiss-poster",
+        "khondji-cinematography",
+        "lira-image-prompts",
+        "mark-lee-pingbing-cinematography",
+        "midjourney-prompt-skill",
+        "nykvist-cinematography",
+        "prieto-cinematography",
+        "richardson-cinematography",
+        "roger-deakins-cinematography",
+        "ryan-cinematography",
+        "seale-cinematography",
+        "semantic-concept-poster",
+        "space-perspective-expression",
+        "storaro-cinematography",
+        "toland-cinematography",
+        "visual-calibration-loop",
+        "visual-style-aesthetic-direction",
+        "willis-cinematography",
+        "wonghowe-cinematography",
+        "young-cinematography",
+        "zy-cinematic-realism"
+      ]
+    },
+    {
+      "id": "film",
+      "title": "🎞️ 分镜 / 导演 / 光影",
+      "coreIds": [
+        "film-knowledge",
+        "professional-storyboard-director",
+        "cinematic-director"
+      ],
+      "memberIds": [
+        "film-knowledge",
+        "professional-storyboard-director",
+        "cinematic-director",
+        "acting-performance",
+        "action-choreography-reference",
+        "action-rhythm-editing",
+        "action-showcase-direction",
+        "almendros-cinematography",
+        "an-camera-director",
+        "camera-lens-anchoring",
+        "cardiff-cinematography",
+        "character-continuity-bible",
+        "cinema-dna-21x9x3",
+        "cinematic-agnes-varda",
+        "cinematic-akira-kurosawa",
+        "cinematic-alfred-hitchcock",
+        "cinematic-andrei-tarkovsky",
+        "cinematic-bong-joon-ho",
+        "cinematic-chantal-akerman",
+        "cinematic-christopher-nolan",
+        "cinematic-david-fincher",
+        "cinematic-denis-villeneuve",
+        "cinematic-edward-yang",
+        "cinematic-federico-fellini",
+        "cinematic-hirokazu-koreeda",
+        "cinematic-hou-hsiao-hsien",
+        "cinematic-ingmar-bergman",
+        "cinematic-park-chan-wook",
+        "cinematic-pedro-almodovar",
+        "cinematic-sergio-leone",
+        "cinematic-sofia-coppola",
+        "cinematic-stanley-kubrick",
+        "cinematic-terrence-malick",
+        "cinematic-wes-anderson",
+        "cinematic-wong-kar-wai",
+        "cinematic-yasujiro-ozu",
+        "cinematic-zhang-yimou",
+        "cinematography-180-degree-rule",
+        "cinematography-back-lighting",
+        "cinematography-hard-soft-light",
+        "cinematography-light-direction-mood",
+        "cinematography-master-scene",
+        "cinematography-three-point-lighting",
+        "cinematography-zone-system",
+        "color-grading-color-temperature",
+        "color-grading-contrast-before-color",
+        "color-grading-contrast-saturation",
+        "color-grading-filter-nonlinear",
+        "color-grading-log-workflow",
+        "color-grading-look-development",
+        "color-grading-memory-colors",
+        "color-grading-overexposure-recovery",
+        "color-grading-primary-workflow",
+        "color-grading-shot-matching",
+        "color-grading-skin-tone-vectorscope",
+        "coutard-cinematography",
+        "cross-shot-consistency-audit",
+        "dialogue-barrier-narrative",
+        "dialogue-busy-hands-no-eye-contact",
+        "dialogue-camera-follow-identity",
+        "dialogue-camera-height-stance",
+        "dialogue-closeup-timing",
+        "dialogue-deep-staging",
+        "dialogue-delayed-reveal",
+        "dialogue-distance-collapse-arc",
+        "dialogue-focal-character-temperament",
+        "dialogue-focal-progression",
+        "dialogue-gaze-mapping",
+        "dialogue-position-swap",
+        "dialogue-task-overload",
+        "dialogue-telephoto-claustrophobia",
+        "directing-activity-vs-action",
+        "directing-ambiguity-diagnosis",
+        "directing-coincidence-trouble",
+        "directing-contrast-emphasis",
+        "directing-credible-impossible",
+        "directing-dramatic-irony",
+        "directing-end-before-begin",
+        "directing-idea-generation",
+        "directing-invisible-witness",
+        "directing-odets-rewrite",
+        "directing-protagonist-endangered",
+        "directing-reaction-over-action",
+        "directing-scene-necessity",
+        "directing-story-framework",
+        "directing-tension-formula",
+        "director-workflow-70",
+        "doyle-cinematography",
+        "emmanuel-lubezki-cinematography",
+        "entity-continuity-system",
+        "fraser-cinematography",
+        "hall-cinematography",
+        "high-tension-shot-design",
+        "hoytema-cinematography",
+        "inertial-camera-previs",
+        "khondji-cinematography",
+        "kinetic-action-visual-master",
+        "koda-storyboard-image",
+        "leos-six-department-directing-team-skill-v1",
+        "mark-lee-pingbing-cinematography",
+        "master-shot-camera-planning",
+        "mechanical-transformation-design",
+        "minimum-visual-bible",
+        "msv3-body-performance",
+        "msv3-lens-emotion-mapping",
+        "msv3-power-distance",
+        "msv3-speed-conveyance",
+        "msv3-symbolic-staging",
+        "msv3-unexpected-reveal",
+        "nykvist-cinematography",
+        "performance-scene-director",
+        "pixel-previs",
+        "prieto-cinematography",
+        "production-design-worldbuilding",
+        "reference-lut-generator",
+        "richardson-cinematography",
+        "roger-deakins-cinematography",
+        "ryan-cinematography",
+        "scene-transition-binary-opposition",
+        "scene-transition-caboose-diagnosis",
+        "scene-transition-four-function-diagnosis",
+        "scene-transition-low-point-no-plot",
+        "scene-transition-loyalty-transfer",
+        "scene-transition-music-quadrant",
+        "scene-transition-seamless-pause",
+        "scene-transition-synch-node",
+        "scene-transition-weather-contrast",
+        "score-and-mix-picture",
+        "seale-cinematography",
+        "seedance-storyboard-generator",
+        "short-drama-storyboard",
+        "shot-camera-choreography",
+        "shot-design-angle-context",
+        "shot-design-axis-of-action",
+        "shot-design-continuity-composition",
+        "shot-design-dialogue-staging",
+        "shot-design-dramatic-range",
+        "shot-design-pov-spectrum",
+        "shot-design-sightline-cut",
+        "shot-design-storyboard-rapid",
+        "shot-distract-and-scare",
+        "shot-dual-camera-tension",
+        "shot-equal-length-rhythm",
+        "shot-information-progression",
+        "shot-still-vs-motion-decision",
+        "shot-telephoto-compression",
+        "sound-design-auditory-hierarchy",
+        "sound-design-consistency",
+        "sound-design-contrast-drama",
+        "sound-design-diegetic-taxonomy",
+        "sound-design-energy-model",
+        "sound-design-entrainment",
+        "sound-design-expectation",
+        "sound-design-less-is-more",
+        "sound-design-listening-modes",
+        "sound-design-music-story-parallel",
+        "sound-design-size-control",
+        "sound-design-sonata-drama",
+        "sound-design-sync-illusion",
+        "storaro-cinematography",
+        "storyboard-shot-breakdown",
+        "toland-cinematography",
+        "willis-cinematography",
+        "wonghowe-cinematography",
+        "young-cinematography",
+        "剧本转漫画"
+      ]
+    },
+    {
+      "id": "blender",
+      "title": "🧊 Blender 三维与风格",
+      "coreIds": [
+        "blender-production-router",
+        "blender-director",
+        "blender-modeler"
+      ],
+      "memberIds": [
+        "blender-production-router",
+        "blender-director",
+        "blender-modeler",
+        "analog-found-footage-horror",
+        "animation",
+        "anime-style",
+        "apocalypse-worlds",
+        "archviz",
+        "asset-optimization",
+        "biome-worlds",
+        "blender-assembly-structure",
+        "blender-deformation-rigging",
+        "blender-direct-surface-modeling",
+        "blender-geometry-nodes-studio",
+        "blender-geometry-validation",
+        "blender-lighting-analysis",
+        "blender-local-asset-library",
+        "blender-material-surfacing",
+        "blender-mcp-previs",
+        "blender-npr-cycles",
+        "blender-npr-eevee",
+        "blender-procedural-systems",
+        "blender-reference-reconstruction",
+        "blender-scene-design",
+        "blender-simulation-effects",
+        "blender-whitebox-action-previs",
+        "body-horror-style",
+        "brutalist-mood",
+        "camera-cinematography",
+        "cartoon-style",
+        "character-archetypes",
+        "character-artist",
+        "chibi-style",
+        "cloth-sim",
+        "collision-proxy",
+        "comic-book-style",
+        "compositing",
+        "cosmic-eldritch-horror",
+        "cozy-wholesome-mood",
+        "creature-artist",
+        "dark-gritty-mood",
+        "dream-surreal-mood",
+        "dream-weirdcore-style",
+        "environment-artist",
+        "export-pipeline",
+        "fantasy-worlds",
+        "folk-horror-style",
+        "frutiger-aero-style",
+        "genre-action-combat",
+        "genre-card-party-idle",
+        "genre-metroidvania-roguelike",
+        "genre-narrative-vn",
+        "genre-open-world-sandbox",
+        "genre-puzzle-platformer",
+        "genre-racing-sports",
+        "genre-rpg",
+        "genre-shooter",
+        "genre-soulslike",
+        "genre-stealth",
+        "genre-strategy-sim",
+        "genre-survival",
+        "geometry-nodes",
+        "godot-export",
+        "hair-groom",
+        "hand-painted-style",
+        "hard-surface",
+        "hd-2d-style",
+        "historical-worlds",
+        "horror-style",
+        "indie-horror-aesthetics",
+        "isometric-style",
+        "lighting",
+        "liminal-space-style",
+        "lod-pipeline",
+        "lookdev",
+        "lowpoly-style",
+        "manga-style",
+        "mascot-puppet-horror",
+        "materials",
+        "minimalist-style",
+        "neon-retrofuturism",
+        "noir-style",
+        "painterly-style",
+        "physics-sim",
+        "pixel-art-style",
+        "procedural-modeling",
+        "prop-artist",
+        "psx-horror-style",
+        "qa-review",
+        "realistic-style",
+        "rendering",
+        "retopology",
+        "retro-16bit-style",
+        "retro-8bit-style",
+        "rigging",
+        "scene-assembly",
+        "sci-fi-punk-worlds",
+        "sculpting",
+        "set-dressing",
+        "stop-motion-craft-style",
+        "stylized-style",
+        "texture-workflow",
+        "unity-export",
+        "unreal-export",
+        "uv-workflow",
+        "vector-style",
+        "vegetation-artist",
+        "vehicle-artist",
+        "vfx-fx",
+        "visual-console-eras",
+        "voxel-style"
+      ]
+    },
+    {
+      "id": "dev",
+      "title": "💻 写代码 / 审方案 / 交接",
+      "coreIds": [
+        "ask-matt",
+        "code-review",
+        "handoff"
+      ],
+      "memberIds": [
+        "ask-matt",
+        "code-review",
+        "handoff",
+        "agent-cast",
+        "chief-of-staff",
+        "claude-handoff",
+        "codebase-design",
+        "darwin-skill",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "git-guardrails-claude-code",
+        "github",
+        "grill-me",
+        "grill-with-docs",
+        "grilling",
+        "implement",
+        "implement-spec",
+        "improve-codebase-architecture",
+        "loop-me",
+        "migrate-to-shoehorn",
+        "neat-freak",
+        "perfect-docs",
+        "pr",
+        "prototype",
+        "requirement-brief-builder",
+        "research",
+        "retro",
+        "scaffold-exercises",
+        "setup-matt-pocock-skills",
+        "setup-pre-commit",
+        "setup-ts-deep-modules",
+        "software-factory",
+        "tdd",
+        "teach",
+        "to-questionnaire",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "wayfinder",
+        "wizard",
+        "writing-for-agents"
+      ]
+    },
+    {
+      "id": "reverse",
+      "title": "🔍 反推参考图与视频",
+      "coreIds": [
+        "rea-video",
+        "image-prompt-reverse",
+        "prompt-reverse-engineer"
+      ],
+      "memberIds": [
+        "rea-video",
+        "image-prompt-reverse",
+        "prompt-reverse-engineer",
+        "film-breakdown-distiller",
+        "image-replication-json",
+        "reference-lut-generator",
+        "style-replicator"
+      ]
+    },
+    {
+      "id": "work",
+      "title": "📝 写作 / 知识 / 办公工具",
+      "coreIds": [
+        "obsidian",
+        "pdf",
+        "khazix-writer"
+      ],
+      "memberIds": [
+        "obsidian",
+        "pdf",
+        "khazix-writer",
+        "aesthetic-style-intelligence",
+        "agent-cast",
+        "agent-emotion-system",
+        "agent-optimization-suite",
+        "agent-self-maintenance",
+        "aihot",
+        "anti-distill",
+        "asset-manager",
+        "baidu-drive",
+        "bounded-explore-select",
+        "browser-cdp",
+        "capsule-engine",
+        "chief-of-staff",
+        "cinema-language-atlas",
+        "cinematic-music-sound-design",
+        "claude-handoff",
+        "concise-user-facing-output",
+        "constraint-input-router",
+        "creative-anchor-director",
+        "creative-casebook",
+        "creative-production-ledger",
+        "creative-research-first",
+        "entrocamp-behaviors",
+        "evidence-driven-self-iteration",
+        "find-skills",
+        "github-ai-trends",
+        "github-trending-cn",
+        "global-skill-evolution",
+        "gpt-image",
+        "guided-skill-publisher",
+        "hackernews-frontpage",
+        "handoff",
+        "higgsfield-prompt-engine",
+        "hot-memory-system",
+        "hv-analysis",
+        "industry-briefing",
+        "invariant-exploration-director",
+        "jiangxi-meishu-canmou",
+        "leader",
+        "local-asset-workbench",
+        "longform-skill-distiller",
+        "loop-me",
+        "mcporter",
+        "neat-freak",
+        "obsidian-rest-api",
+        "perfect-docs",
+        "playwright",
+        "pre-publish-security",
+        "prompt-contamination-guard",
+        "prompt-library",
+        "qq-email",
+        "reference-hunting-board",
+        "requirement-brief-builder",
+        "research",
+        "rpg-workflow-dashboard",
+        "score-and-mix-picture",
+        "screenwriting-story-craft",
+        "security-baseline",
+        "self-reflection",
+        "semantic-recall",
+        "short-drama-scriptwriting",
+        "sophia-mode",
+        "source-evidence-auditor",
+        "storage-analyzer",
+        "suno-music-prompts",
+        "task-layer-executor",
+        "teach",
+        "tencent-meeting-skill",
+        "think-one-step-further",
+        "to-questionnaire",
+        "to-spec",
+        "toonflow",
+        "track-cross-platform-hotspots",
+        "vfx-effect-construction-engine",
+        "viral-screenwriter",
+        "visual-reference-vocabulary",
+        "wait-what",
+        "web-access",
+        "windows-safe-cleanup",
+        "workrally",
+        "writing-beats",
+        "writing-for-agents",
+        "writing-fragments",
+        "writing-shape",
+        "zxw-film-sop",
+        "影视知识库"
+      ]
+    }
+  ]
+}

@@ -325,8 +325,13 @@ class SkillStore:
                 present = {row[2] for row in inventory}
                 inventory.extend(row for row in previous if row[2] in retained_ids and row[2] not in present)
                 inventory.sort()
-            if previous != inventory:
-                self._commit(known_baseline=inventory, intake_pending=next_inventory(previous, self.intake_pending, inventory))
+            pending = next_inventory(previous, self.intake_pending, inventory)
+            # An external editor may index a skill after this instance queued it.
+            # Movement and renaming are separate review reasons.
+            pending = {key: reason for key, reason in pending.items()
+                       if reason != "新增" or key not in snapshot.indexed_entries}
+            if previous != inventory or pending != self.intake_pending:
+                self._commit(known_baseline=inventory, intake_pending=pending)
 
     def finish_intake(self, ids):
         with self._lock:

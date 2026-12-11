@@ -135,7 +135,7 @@ class IntakeTests(TemporaryWorkspaceTests):
     def test_baseline_436_initial_zero_and_exactly_three_pending(self):
         for i in range(436):
             self.write_skill(f"skill-{i:03}")
-        upstream = {f"skill-{i:03}": {"title": f"已翻译技能{i}"} for i in range(209)}
+        upstream = {f"skill-{i:03}": card(f"已翻译技能{i}") for i in range(209)}
         write_json(self.selector / "skill-localizations.json", upstream)
         snapshot = self.scan()
         self.assertTrue(snapshot.complete)
@@ -161,6 +161,18 @@ class IntakeTests(TemporaryWorkspaceTests):
         self.store.finish_intake({"new-0"})
         self.scan()
         self.assertNotIn("new-0", self.store.intake_pending)
+
+    def test_only_complete_chinese_index_clears_new_entries(self):
+        self.write_skill("existing")
+        self.scan()
+        for skill_id in ("ready", "title-only", "english-terms"):
+            self.write_skill(skill_id)
+        write_json(self.selector / "skill-localizations.json", {"title-only": {"title": "有标题"}})
+        write_json(self.overlay_path, {"ready": card(), "english-terms": {**card(), "keywords": [
+            "image", "photo", "colours", "exposure", "film", "tone", "contrast", "shadows"]}})
+        snapshot = self.scan()
+        self.assertEqual(snapshot.localized_ids, {"ready"})
+        self.assertEqual(self.store.intake_pending, {"title-only": "新增", "english-terms": "新增"})
 
     def test_rename_and_move_follow_physical_inventory(self):
         self.write_skill("previous")

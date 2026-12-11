@@ -12,7 +12,8 @@ from time import perf_counter
 
 from core.originals import YOUMIND_SKILL_ID, YouMindCacheSource, discover_youmind, youmind_cache_status
 from core.intake import LocalizationOverlay
-from core.matching import prepare_search
+from core.taxonomy import TaxonomyOverlay
+from core.matching import prepare_search, words
 from core.settings import decode_json
 from core.skill_logic import CATEGORY_LABELS, assign_skill_families, classify, localize_skill, reference_list
 
@@ -21,6 +22,7 @@ DEFAULT_SKILL_ROOTS = ("~/.dsh/skills", "~/.agents/skills", "~/.codex/skills")
 _SKIP_DIRS = {".system", ".git", "node_modules", "__pycache__", ".venv"}
 _FIELD = re.compile(r"^([a-zA-Z][\w-]*):[ \t]*(.*)$")
 _BLOCK_STYLES = {"|", ">", "|-", ">-"}
+_HAN = re.compile(r"[\u3400-\u9fff]")
 _PACKS = {
     "image-prompt-reverse": ("图片反推与增强", "从参考图还原画面并探索增强方向"),
     "prompt-reverse-engineer": ("多模态提示词逆向", "将图片、文案、视频或剧本拆解为提示词"),
@@ -37,6 +39,8 @@ class CatalogSnapshot:
     youmind_status: dict | None = None
     inventory: tuple = ()
     localized_ids: frozenset = frozenset()
+    taxonomy: dict | None = None
+    indexed_entries: frozenset = frozenset()
 
     @property
     def complete(self):
@@ -70,7 +74,7 @@ def _first_paragraph(lines: list[str]) -> str:
     return " ".join(paragraph)[:200]
 
 
-def _parse_skill_md(md_path: Path) -> dict:
+def _parse_skill_md(md_path: Path, *, fallback_when=True) -> dict:
     with md_path.open("rb") as stream:
         lines = stream.read(16 * 1024).decode("utf-8-sig", errors="replace").splitlines()
     frontmatter = {}
@@ -116,7 +120,7 @@ def _parse_skill_md(md_path: Path) -> dict:
     return {
         "name": (frontmatter.get("name") or "").strip() or md_path.parent.name,
         "description": description,
-        "whenToUse": frontmatter.get("when_to_use") or frontmatter.get("whenToUse") or description,
+        "whenToUse": frontmatter.get("when_to_use") or frontmatter.get("whenToUse") or (description if fallback_when else ""),
         "userInvocable": frontmatter.get("user-invocable", frontmatter.get("userInvocable", "")).lower() != "false",
         "modelInvocable": frontmatter.get("disable-model-invocation", "").lower() != "true",
         **{key: frontmatter[key] for key in ("aliases", "keywords") if key in frontmatter},
@@ -124,10 +128,11 @@ def _parse_skill_md(md_path: Path) -> dict:
 
 
 def _live_record(md_path: Path, root: Path) -> dict:
-    metadata = _parse_skill_md(md_path)
+    metadata = _parse_skill_md(md_path, fallback_when=False)
     name = metadata["name"]
     return {
         **metadata, "id": name, "title": name, "path": str(md_path.resolve()),
+        "declaredWhen": metadata["whenToUse"], "whenToUse": metadata["whenToUse"] or metadata["description"],
         "source_root": str(root), "available": True,
     }
 
@@ -226,6 +231,7 @@ class SkillCatalog:
         self.youmind_roots = tuple(config.get("youmind_cache_roots", ()))
         self._youmind_profile = youmind_profile
         self.overlay = LocalizationOverlay(overlay_path) if overlay_path is not None else None
+        self.taxonomy = TaxonomyOverlay(Path(overlay_path).with_name("custom_taxonomy.json")) if self.overlay else None
 
     def load(self, store, *, cancelled=None) -> CatalogSnapshot | None:
         started = perf_counter()
@@ -250,6 +256,16 @@ class SkillCatalog:
         overrides, overlay_warning = self.overlay.load() if self.overlay else ({}, "")
         if overlay_warning:
             warnings.append(overlay_warning)
+        taxonomy, warning = self.taxonomy.load() if self.taxonomy else ({}, "")
+        if warning:
+            warnings.append(warning)
+        official = {family["id"]: family for family in families}
+        groups = []
+        for family in taxonomy.get("families", ()):
+            original = official.pop(family["id"], {})
+            groups.append({**original, **family, "rootIds": original.get("rootIds", []),
+                           "relation": original.get("relation", "category"), "shared": True})
+        families = [*groups, *official.values()]
         source = discover_youmind(self.selector_repo, self.youmind_roots, profile=self._youmind_profile)
         if source:
             youmind = source.entry_path
@@ -278,7 +294,8 @@ class SkillCatalog:
                 "modelInvocable": active.get("modelInvocable", False),
             }
             if active:
-                merged_card.update(description=active["description"], whenToUse=active["whenToUse"])
+                merged_card.update(description=active["description"], whenToUse=active["whenToUse"],
+                                   declaredWhen=card.get("whenToUse") or active["declaredWhen"])
         for skill_id, skill in live.items():
             if skill_id not in merged:
                 merged[skill_id] = {
@@ -309,15 +326,26 @@ class SkillCatalog:
                 warnings.append(f"忽略字段类型错误的本地化技能 {skill['id']}")
                 localized = None
             if skill["id"] in overrides:
-                localized = {**(localized if isinstance(localized, dict) else {}), **overrides[skill["id"]]}
+                upstream = localized if isinstance(localized, dict) else {}
+                custom = overrides[skill["id"]]
+                localized = {**upstream, **custom, "keywords": list(dict.fromkeys((
+                    *words(upstream.get("keywords")), *words(custom.get("keywords")))))}
             if isinstance(localized, dict):
-                localized_ids.add(skill["id"])
                 skill = localize_skill(skill, {skill["id"]: localized})
+                declared_when = localized.get("whenToUse") or skill.get("declaredWhen") or ""
+                if (all(_HAN.search(text) for text in (skill["title"], skill["description"], declared_when))
+                        and len({token.casefold() for token in words(localized.get("keywords")) if _HAN.search(token)}) >= 6):
+                    localized_ids.add(skill["id"])
             skill["title"] = skill.get("title") or skill["id"]
             skill["reference_files"] = reference_list(skill.get("path"))
+            tag = taxonomy.get("skills", {}).get(skill["id"])
+            if tag:
+                origin = taxonomy["origins"][tag["origin"]]
+                skill.update(originId=tag["origin"], originLabel=origin["label"], sourceDetail=tag["source"],
+                             subtopic=tag.get("subtopic", ""), variant=tag.get("variant", ""))
             skill["_search"] = prepare_search(skill, CATEGORY_LABELS)
             skills.append(apply_skill_state(skill, store))
         stats.update(total=len(skills), available=sum(skill["available"] for skill in skills),
                      localizations=len(localizations), load_ms=round((perf_counter() - started) * 1000))
         return CatalogSnapshot(skills, families, warnings, stats, source, youmind_cache_status(source),
-                               inventory, frozenset(localized_ids))
+                               inventory, frozenset(localized_ids), taxonomy, frozenset(localized_ids & overrides.keys()))

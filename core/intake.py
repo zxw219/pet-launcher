@@ -45,7 +45,7 @@ def _text(value, limit):
     return value.strip()
 
 
-def validate_entries(entries, allowed_ids=None):
+def validate_entries(entries, allowed_ids=None, *, minimum=8):
     if not isinstance(entries, dict):
         raise ValueError("entries 必须为按技能 ID 索引的对象")
     cleaned = {}
@@ -61,16 +61,16 @@ def validate_entries(entries, allowed_ids=None):
             if any(c in card["title"] for c in "\r\n\t"):
                 raise ValueError("标题必须为单行")
             tokens = entry["keywords"]
-            if not isinstance(tokens, list) or not 8 <= len(tokens) <= 24:
-                raise ValueError("keywords 必须是包含 8–12 个不同词的数组")
+            if not isinstance(tokens, list) or not minimum <= len(tokens) <= 24:
+                raise ValueError(f"keywords 必须是包含 {minimum}–12 个不同词的数组")
             unique = {}
             for token in tokens:
                 token = _text(token, 32)
                 if any(c in token for c in "\r\n\t"):
                     raise ValueError("关键词必须为单行")
                 unique.setdefault(normalized(token), token)
-            if not 8 <= len(unique) <= 12:
-                raise ValueError("keywords 去重后必须有 8–12 个词")
+            if not minimum <= len(unique) <= 12:
+                raise ValueError(f"keywords 去重后必须有 {minimum}–12 个词")
             card["keywords"] = list(unique.values())
             if "category" in entry:
                 category = entry["category"]
@@ -123,6 +123,10 @@ def next_inventory(previous, pending, inventory):
 
 
 class LocalizationOverlay:
+    @staticmethod
+    def _validate(entries):
+        return validate_entries(entries, minimum=6)
+
     def __init__(self, path):
         self.path = Path(path)
         self.backup = self.path.with_name(self.path.stem + ".last-good.json")
@@ -130,13 +134,13 @@ class LocalizationOverlay:
         self._valid = None
         self._backed_up = None
 
-    @staticmethod
-    def _read(path):
+    @classmethod
+    def _read(cls, path):
         with path.open("rb") as stream:
             raw = stream.read(_MAX_OVERLAY + 1)
         if len(raw) > _MAX_OVERLAY:
             raise ValueError("覆盖文件超过 8 MiB")
-        return validate_entries(_decode(raw.decode("utf-8-sig")))
+        return cls._validate(_decode(raw.decode("utf-8-sig")))
 
     def _remember(self, entries):
         self._valid = entries
@@ -166,7 +170,7 @@ class LocalizationOverlay:
                         self._valid = self._read(self.backup)
                     except (OSError, ValueError, RuntimeError):
                         self._valid = {}
-                return self._valid, f"custom_localizations.json 无效，保留上次有效覆盖：{exc}"
+                return self._valid, f"{self.path.name} 无效，保留上次有效覆盖：{exc}"
             return entries, self._remember(entries)
 
     def merge(self, entries, *, expected, overwrite=False):
