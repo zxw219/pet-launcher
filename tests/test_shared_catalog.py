@@ -82,10 +82,16 @@ class InstalledCatalogueTests(unittest.TestCase):
         cls.snap = cls.window._snapshot
         ids = {row[2] for row in cls.snap.inventory}
         cls.rows = {s["id"]: s for s in cls.snap.skills if s["id"] in ids}
+        cls.physical = {p.resolve() for root in conf["skill_roots"] for p in Path(root).glob("*/SKILL.md")}
+        cls.reference = json.loads((data / "custom_taxonomy.json").read_bytes())["skills"]
 
     def test_real_localized_inventory_and_family_semantics(self):
         self.assertEqual(self.snap.warnings, [])
-        self.assertEqual(len(self.rows), 484)
+        # The shared catalogue retains cards for skills removed on this computer.
+        self.assertEqual(len(self.reference), 484)
+        self.assertEqual(len(self.rows), len(self.physical))
+        self.assertEqual({Path(row["path"]).resolve() for row in self.rows.values()}, self.physical)
+        self.assertLessEqual(self.rows.keys(), self.reference.keys())
         for key, row in self.rows.items():
             with self.subTest(skill=key):
                 for field in ("title", "description", "whenToUse"):
@@ -140,12 +146,18 @@ class InstalledCatalogueTests(unittest.TestCase):
 
     def test_25_natural_language_queries(self):
         self.assertEqual(len(TASKS), 25)
-        misses = {}
+        misses, unavailable = {}, 0
         for task, expected in TASKS:
-            self.assertTrue(expected & self.rows.keys(), expected)
             top = [s["id"] for s in recommend_skills(self.snap.skills, task)]
             self.assertLessEqual(len(top), 6)
+            if not expected.intersection(self.rows):
+                self.assertTrue(expected.intersection(self.reference))
+                self.assertFalse(expected.intersection(top), "Removed skill was recommended")
+                unavailable += 1
+                continue
             if not expected.intersection(top):
                 misses[task] = top
-        print(f"[选技能] 25 个自然语言任务 Top 6 命中 {25-len(misses)}/25，未命中 {json.dumps(misses, ensure_ascii=False)}", flush=True)
+        active = len(TASKS) - unavailable
+        self.assertGreater(active, 0)
+        print(f"[选技能] 已安装任务 Top 6 命中 {active-len(misses)}/{active}，另有 {unavailable} 项核验未安装技能不会被推荐", flush=True)
         self.assertLessEqual(len(misses), 2, misses)

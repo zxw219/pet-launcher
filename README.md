@@ -33,7 +33,7 @@ wscript.exe .\启动.vbs
 
 安装依赖后，也可以双击仓库根目录的 `启动.vbs`。
 
-蓝色文件夹会启动独立的技能中心。如果在另一台电脑恢复，请把 `config/agents.json` 中的 `skill_center.entry` 设为该机 `skill-center/launch_app.py` 的完整路径，然后重启桌宠。
+蓝色文件夹会启动独立的技能中心。默认读取当前用户桌面下的 `zwork/skill-center/launch_app.py`。自定义位置请在本机配置里调整 `skill_center.entry`，然后重启桌宠。
 
 ### Windows 托盘里找不到图标
 
@@ -61,7 +61,7 @@ WorkBuddy、ChatGPT（Codex）和反重力默认使用本机路径草稿。DSH �
 
 ## 配置
 
-全部在 `config/agents.json`：
+仓库里的 `config/agents.json` 是可迁移的模板。文件路径支持 `~`、`%LOCALAPPDATA%` 和 `%PROGRAMDATA%`。需要使用本机专属路径时，将模板复制为 `config/agents.local.json` 再编辑。后者优先加载，Git 会忽略它。
 
 ```json
 {
@@ -85,7 +85,7 @@ WorkBuddy、ChatGPT（Codex）和反重力默认使用本机路径草稿。DSH �
   "pet": { "size": 140, "edge_snap": true, "avatar": null },
   "ui": { "panel_hide_ms": 900, "search_hide_ms": 1200 },
   "skills": {
-    "selector_repo": "C:/Users/admin/Desktop/dsh-skill-selector",
+    "selector_repo": "~/Desktop/dsh-skill-selector",
     "skill_roots": ["~/.dsh/skills", "~/.agents/skills", "~/.codex/skills"],
     "default_draft_mode": "portable",
     "window_width": 980,
@@ -116,7 +116,7 @@ WorkBuddy、ChatGPT（Codex）和反重力默认使用本机路径草稿。DSH �
 
 ## 更换图标
 
-1. 打开 `config/agents.json`，在 `icons` 数组里按 `id` 找到要换图的智能体。
+1. 打开当前生效的配置文件，在 `icons` 数组里按 `id` 找到要换图的智能体。
 2. 如果要覆盖已有图片，先把原文件复制到 `assets/_backup_YYYYMMDD/`。日期用当天的八位数字。
 3. 准备 **256 × 256 或 512 × 512 的透明 PNG**。主体保持原比例并居中，四周留约 6% 透明边距。面板按 32 × 32 显示，保存前缩小预览一次，检查头像和标志是否清楚。如果素材是低清截图，先预览去除背景、按钮和白边后的效果，再覆盖原文件。
 4. 把新图放进 `assets/`，将对应智能体的 `avatar` 写成 `"assets/doubao.png"` 这类相对于仓库根目录的路径。也可以填写绝对路径。直接覆盖同名 PNG 时，原配置可以继续使用。若要用程序自带图标，把 `kind` 为 `exe` 的智能体的 `avatar` 设为 `null`，启动器会从 `target` 指向的程序提取 256 像素图标并缓存到 `assets/cache/`。

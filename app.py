@@ -83,7 +83,8 @@ def set_autostart(enabled):
 
 
 def load_config():
-    return load_checked(CONFIG_PATH, parse_config, default_config())
+    local = CONFIG_PATH.with_name("agents.local.json")
+    return load_checked(local if local.is_file() else CONFIG_PATH, parse_config, default_config())
 
 
 def build_target(icon):

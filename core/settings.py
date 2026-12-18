@@ -130,6 +130,11 @@ def default_config():
                        "skill_roots": [str(home / "Desktop/my-skills")]}}
 
 
+def _resolve_path(value):
+    """Resolve local placeholders only for filesystem fields."""
+    return Path(os.path.expandvars(os.path.expanduser(value))).as_posix()
+
+
 def parse_config(text):
     config = require_object(decode_json(text), "agents.json")
     icons = config.get("icons", [])
@@ -145,6 +150,8 @@ def parse_config(text):
         ids.add(icon["id"])
         if icon.get("kind", "exe") not in ("exe", "lnk", "uwp", "url"):
             raise ValueError("智能体 kind 无效")
+        if icon.get("kind", "exe") in ("exe", "lnk"):
+            icon["target"] = _resolve_path(icon["target"])
         if not isinstance(icon.get("prompt", ""), str):
             raise ValueError("智能体 prompt 必须是文本")
         if icon.get("avatar") is not None and not _string(icon["avatar"]):
@@ -183,6 +190,14 @@ def parse_config(text):
         _integer(skills.get(key, fallback), f"skills.{key}", 1, 32767)
     if skills.get("default_draft_mode", "portable") not in ("portable", "dsh_slash"):
         raise ValueError("skills.default_draft_mode 无效")
+    center = config.get("skill_center")
+    if isinstance(center, dict) and _string(center.get("entry")):
+        center["entry"] = _resolve_path(center["entry"])
+    if "selector_repo" in skills:
+        skills["selector_repo"] = _resolve_path(skills["selector_repo"])
+    for key in ("skill_roots", "youmind_cache_roots"):
+        if key in skills:
+            skills[key] = [_resolve_path(v) for v in skills[key]]
     return config
 
 

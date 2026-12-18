@@ -5,7 +5,7 @@
       "name": "WorkBuddy",
       "aliases": ["wb", "work buddy"],
       "kind": "lnk",
-      "target": "C:/ProgramData/Microsoft/Windows/Start Menu/Programs/WorkBuddy.lnk",
+      "target": "%PROGRAMDATA%/Microsoft/Windows/Start Menu/Programs/WorkBuddy.lnk",
       "prompt": "",
       "avatar": "assets/workbuddy.png",
       "pet_animation": "assets/desktop-pets/01-WorkBuddy-CN.webp",
@@ -16,7 +16,7 @@
       "name": "DSH",
       "aliases": ["deepseek harness", "deepseek"],
       "kind": "exe",
-      "target": "C:/Users/admin/AppData/Local/Programs/DeepSeek Harness/DeepSeek Harness.exe",
+      "target": "%LOCALAPPDATA%/Programs/DeepSeek Harness/DeepSeek Harness.exe",
       "prompt": "",
       "avatar": "assets/dsh.png",
       "pet_animation": "assets/desktop-pets/05-DeepSeek-Harness.webp",
@@ -38,7 +38,7 @@
       "name": "反重力",
       "aliases": ["fzl", "agy", "antigravity"],
       "kind": "exe",
-      "target": "C:/Users/admin/AppData/Local/Programs/antigravity/Antigravity.exe",
+      "target": "%LOCALAPPDATA%/Programs/antigravity/Antigravity.exe",
       "prompt": "",
       "avatar": "assets/antigravity.png",
       "pet_animation": "assets/desktop-pets/07-Antigravity.webp",
@@ -64,12 +64,12 @@
   },
   "skill_center": {
     "name": "技能管理中心（浏览器独立窗）",
-    "entry": "C:/Users/admin/Desktop/zwork/skill-center/launch_app.py"
+    "entry": "~/Desktop/zwork/skill-center/launch_app.py"
   },
   "skills": {
-    "selector_repo": "C:/Users/admin/Desktop/dsh-skill-selector",
+    "selector_repo": "~/Desktop/dsh-skill-selector",
     "skill_roots": [
-      "C:/Users/admin/Desktop/my-skills"
+      "~/Desktop/my-skills"
     ],
     "default_draft_mode": "portable",
     "window_width": 980,

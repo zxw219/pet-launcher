@@ -10,3 +10,5 @@ _*.png
 run.log
 *.bak
 .venv/
+/config/agents.local.json
+/config/agents*.json.corrupt.*
