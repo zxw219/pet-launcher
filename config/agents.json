@@ -67,7 +67,6 @@
     "entry": "~/Desktop/zwork/skill-center/launch_app.py"
   },
   "skills": {
-    "selector_repo": "~/Desktop/dsh-skill-selector",
     "skill_roots": [
       "~/Desktop/my-skills"
     ],

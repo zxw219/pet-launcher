@@ -25,8 +25,6 @@ from ui.skill_window import SkillWindow
 
 from test_skill_workbench import ROOT, skill, temporary_workspace, wait_for, write_file
 
-_DSH = Path.home() / ".dsh/profiles/desktop/node_modules/dsh-skill-selector-default-manual"
-
 # Relevance labels are specific skill IDs chosen for the requested deliverable.
 TASKS = (
     ("把原创剧本拆成漫画脚本、分格和对白", {"剧本转漫画"}),
@@ -61,19 +59,31 @@ def live_config():
 class RecommendationTests(unittest.TestCase):
     def test_fixed_relevance_set_on_real_catalogue(self):
         config = live_config()["skills"]
-        if not Path(config["selector_repo"]).is_dir() or not all(Path(path).is_dir() for path in config["skill_roots"]):
-            self.skipTest("本机技能库或外部 DSH 资产不可用")
+        if not all(Path(path).is_dir() for path in config["skill_roots"]):
+            self.skipTest("本机技能库不可用")
         snapshot = SkillCatalog(config).load(CatalogState({}, {}))
         self.assertEqual(len(TASKS), 20)
+        available = {row["id"] for row in snapshot.skills if row["available"]}
         missed = []
+        absent = 0
         for task, related in TASKS:
             result = [row["id"] for row in recommend_skills(snapshot.skills, task)]
             self.assertLessEqual(len(result), 6)
+            if not available.intersection(related):
+                absent += 1
+                self.assertFalse(related.intersection(result))
+                continue
             if not (related & set(result)):
                 missed.append((task, result))
-        print(f"\n[M2] Top 6 {20 - len(missed)}/20; {snapshot.stats['total']} catalogue rows; misses={missed}", flush=True)
+        total = len(TASKS) - absent
+        self.assertGreater(total, 0)
+        print(f"\n[M2] Top 6 {total - len(missed)}/{total}; unavailable {absent}; misses={missed}", flush=True)
         self.assertLessEqual(len(missed), 2, missed)
-        self.assertEqual(recommend_skills(snapshot.skills, "Obsidian-REST-API")[0]["id"], "obsidian-rest-api")
+        matches = [row["id"] for row in recommend_skills(snapshot.skills, "Obsidian-REST-API")]
+        if "obsidian-rest-api" in available:
+            self.assertEqual(matches[0], "obsidian-rest-api")
+        else:
+            self.assertNotIn("obsidian-rest-api", matches)
         for unrelated in ("帮我办理木星的雇主担保签证", "Find a recipe for sourdough bread"):
             self.assertEqual(recommend_skills(snapshot.skills, unrelated), [])
 
@@ -107,10 +117,10 @@ class TemporaryWorkspaceTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         self.selector, self.library = self.root / "selector", self.root / "my-skills"
-        self.config = {"selector_repo": str(self.selector), "skill_roots": [str(self.library)]}
+        self.config = {"skill_roots": [str(self.library)]}
         self.overlay_path = self.root / "data/custom_localizations.json"
         self.config["youmind_cache_roots"] = []
-        self.catalog = SkillCatalog(self.config, youmind_profile=self.root / "no-profile", overlay_path=self.overlay_path)
+        self.catalog = SkillCatalog(self.config, resources=self.selector, overlay_path=self.overlay_path)
         self.store = SkillStore(self.root / "data/skill_state.json")
         write_file(self.selector / "curated-skills.json", "[]")
 
@@ -266,12 +276,7 @@ class IntakeTests(TemporaryWorkspaceTests):
 
 
 class ExchangeTests(TemporaryWorkspaceTests):
-    def test_local_v1_migration_and_actual_dsh_zod_v1_exchange(self):
-        node = shutil.which("node")
-        if not node or not (_DSH / "index.js").is_file():
-            self.skipTest("需要本机 Node 和 DSH 0.9.0 安装契约")
-        version = json.loads((_DSH / "package.json").read_text(encoding="utf-8"))["version"]
-        self.assertEqual(version, "0.9.0")
+    def test_local_v1_migration_and_dsh_v1_exchange(self):
         legacy = {"id": "old", "skillId": "alpha", "time": "2026-12-01T09:00:00Z", "kind": "single",
                   "prompt": "原稿\n保留字节", "otherLocal": False}
         write_json(self.store.path, {"schemaVersion": 1, "trials": [legacy], "reviews": [{"id": "r1", "skillId": "alpha",
@@ -300,27 +305,33 @@ class ExchangeTests(TemporaryWorkspaceTests):
         self.assertEqual(payload["reviews"]["r1"]["note"], "")
         self.assertNotIn(orphan_review["id"], payload["reviews"])
         self.assertEqual(payload["reviews"][review["id"]]["rating"], 3)
-        verify = r"""
-const fs = require('node:fs');
-const vm = require('node:vm');
-const { createRequire } = require('node:module');
-const script = process.argv[1];
-const source = fs.readFileSync(script, 'utf8');
-const { z } = createRequire(script)('zod');
-const declarations = source.match(/^const (?:choice|trial|review)Schema\s*=.*$/gm);
-if (declarations.length !== 3) throw Error('Expected all three live DSH schemas');
-const schemas = vm.runInNewContext(declarations.join('\n') + '\n({choices:choiceSchema,trials:trialSchema,reviews:reviewSchema})', {z});
-const data = JSON.parse(fs.readFileSync(0, 'utf8'));
-for (const [table, schema] of Object.entries(schemas)) {
-    for (const record of Object.values(data[table])) {
-        const parsed = schema.strict().parse(record);
-        require('node:assert/strict').deepEqual(parsed, record);
-    }
-}
-"""
-        check = subprocess.run([node, "-e", verify, str(_DSH / "index.js")], input=exported, capture_output=True,
-                               encoding="utf-8", timeout=10, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0)
-        self.assertEqual(check.returncode, 0, check.stderr)
+        # Validate the exchange format without loading code from an installed plugin.
+        for row in payload["choices"].values():
+            self.assertEqual(set(row), {"status", "favorite", "updatedAt"})
+            self.assertIn(row["status"], {"testing", "keep", "watch", "retired"})
+            self.assertIsInstance(row["favorite"], bool)
+            self.assertIsInstance(row["updatedAt"], str)
+        for row in payload["trials"].values():
+            fields = {"id", "skillId", "skillTitle", "brief", "model", "prompt", "time", "sessionId"}
+            self.assertTrue(all(isinstance(row[k], str) for k in fields))
+            if "kind" in row:
+                self.assertEqual(row["kind"], "combination")
+                self.assertIsInstance(row["primaryId"], str)
+                fields.update(("kind", "primaryId", "members"))
+                self.assertTrue(row["members"])
+                for member in row["members"]:
+                    self.assertEqual(set(member), {"skillId", "title", "role", "isPrimary"})
+                    self.assertIsInstance(member["isPrimary"], bool)
+                    self.assertTrue(all(isinstance(member[k], str) for k in ("skillId", "title", "role")))
+            self.assertEqual(set(row), fields)
+        for row in payload["reviews"].values():
+            fields = {"id", "skillId", "note", "time"}
+            if "trialId" in row:
+                fields.add("trialId")
+            self.assertTrue(all(isinstance(row[k], str) for k in fields))
+            self.assertEqual(set(row), fields | {"rating"})
+            self.assertIs(type(row["rating"]), int)
+            self.assertIn(row["rating"], range(1, 6))
         another = SkillStore(self.root / "imported.json")
         another.import_dsh_json(exported)
         self.assertEqual(len(another.trials), 2)

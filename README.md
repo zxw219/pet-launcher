@@ -55,9 +55,9 @@ wscript.exe .\启动.vbs
 
 WorkBuddy、ChatGPT（Codex）和反重力默认使用本机路径草稿。DSH 默认在草稿开头逐行写入 `/技能ID`，资源包和仅路径技能会附入口文件和手动模式提示。可在「草稿格式」手动切换。
 
-目录由 DSH 选择器的 JSON、资源包以及配置的本机技能目录提供。状态、收藏、最近 500 条试用及评价保存到 `data/skill_state.json`。「导入/导出 JSON」使用 DSH 的按 ID 索引格式，也支持导入数组格式，按更新时间合并选择，按记录 ID 去重。
+目录读取本机技能库和桌宠内置的[共享资料](resources/skills/README.md)。技能中心也读取这份资料以及桌宠的两份自定义中文和分类数据。选择技能不需要安装 DSH 或额外的选择器插件。状态、收藏、最近 500 条试用及评价保存到 `data/skill_state.json`。「导入/导出 JSON」使用 DSH 的按 ID 索引格式，也支持导入数组格式，按更新时间合并选择，按记录 ID 去重。
 
-「原版提示词库」可在 Chrome 新窗口打开 Visual Cookbook 和 Prompt Fill。Chrome 缺失时会使用系统默认浏览器。YouMind 的检索使用已有本地分类缓存，最多返回 3 条有样图的原模板。缓存缺失时可先在 DSH 选择器中更新完整库。
+「原版提示词库」可在 Chrome 新窗口打开 Visual Cookbook 和 Prompt Fill。Chrome 缺失时会使用系统默认浏览器。YouMind 的检索使用已有本地分类缓存，最多返回 3 条有样图的原模板。缓存缺失时，在桌宠目录运行 `python scripts/update_youmind.py`，重新加载技能目录。缓存只保存在本机。
 
 ## 配置
 
@@ -85,8 +85,7 @@ WorkBuddy、ChatGPT（Codex）和反重力默认使用本机路径草稿。DSH �
   "pet": { "size": 140, "edge_snap": true, "avatar": null },
   "ui": { "panel_hide_ms": 900, "search_hide_ms": 1200 },
   "skills": {
-    "selector_repo": "~/Desktop/dsh-skill-selector",
-    "skill_roots": ["~/.dsh/skills", "~/.agents/skills", "~/.codex/skills"],
+    "skill_roots": ["~/Desktop/my-skills"],
     "default_draft_mode": "portable",
     "window_width": 980,
     "window_height": 720
@@ -107,7 +106,7 @@ WorkBuddy、ChatGPT（Codex）和反重力默认使用本机路径草稿。DSH �
 | `pet.animated` | 启动时是否试用动图，首版默认 `false`。托盘切换在本次运行内生效 |
 | `ui.panel_hide_ms` | 右键面板在鼠标移开后多久收起，默认 900 |
 | `ui.search_hide_ms` | 搜索框在鼠标移开后多久收起，默认 1200 |
-| `skills.selector_repo` | DSH 选择器资产目录，缺省 `~/Desktop/dsh-skill-selector`，只读访问 |
+| `skills.youmind_cache_roots` | 可选的 YouMind 本机缓存目录列表。优先使用有效缓存，缺省使用桌宠自带的资料目录 |
 | `skills.skill_roots` | 按顺序查找技能，同 ID 使用第一个已发现入口。支持 `~` 和环境变量，扫描摘要会列出缺失路径 |
 | `skills.default_draft_mode` | 草稿的默认格式，缺省 `portable` |
 | `skills.window_width` / `skills.window_height` | 工作台期望尺寸，默认 `980 × 720`，两边均限制在屏幕可用区域的 90% 内 |
@@ -148,7 +147,7 @@ core/launcher.py      唯一启动管线：找窗口 → 还原 → 前台 / 启
 core/search.py        索引（开始菜单 + App Paths）与模糊匹配
 core/icons.py         从 exe 提取 256px 图标，带缓存
 core/skill_logic.py   分类、家族、推荐、检索与草稿拼装
-core/skill_catalog.py DSH 资产与本机技能目录的只读快照
+core/skill_catalog.py 内置资料与本机技能目录的只读快照
 core/skill_store.py   技能选择、使用历史、评价与 JSON 互通
 core/skill_trash.py   回收站白名单、事务清单和中断核对
 core/trash_windows.py  Windows 实体句柄与同卷原子重命名
@@ -169,7 +168,7 @@ ui/skill_window.py    技能选择器工作台
 
 ## 验证
 
-在仓库根目录运行以下命令。单元测试会读取配置默认位置的 DSH 源资产，并用 Qt offscreen 平台验证桌宠、面板、工作台和投递流程。
+在仓库根目录运行以下命令。单元测试会读取项目内置的技能资料，并用 Qt offscreen 平台验证桌宠、面板、工作台和投递流程。
 
 ```powershell
 .\.venv\Scripts\python.exe -m compileall -q app.py core ui tests

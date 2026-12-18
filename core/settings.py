@@ -11,6 +11,9 @@ from pathlib import Path
 from uuid import uuid4
 
 
+SKILL_RESOURCES = Path(__file__).resolve().parents[1] / "resources" / "skills"
+
+
 def _object_pairs(pairs):
     result = {}
     for key, value in pairs:
@@ -30,7 +33,7 @@ def decode_json(text):
 
 def protected_roots():
     home = Path.home()
-    return tuple(home / name for name in ("Desktop/dsh-skill-selector", "Desktop/my-skills", ".dsh"))
+    return SKILL_RESOURCES, home / "Desktop/my-skills", home / ".dsh"
 
 
 def checked_destination(path, extra_roots=()):
@@ -126,8 +129,7 @@ def _strings(value):
 def default_config():
     home = Path.home()
     return {"icons": [], "pet": {}, "panel": {}, "ui": {},
-            "skills": {"selector_repo": str(home / "Desktop/dsh-skill-selector"),
-                       "skill_roots": [str(home / "Desktop/my-skills")]}}
+            "skills": {"skill_roots": [str(home / "Desktop/my-skills")]}}
 
 
 def _resolve_path(value):
@@ -181,8 +183,8 @@ def parse_config(text):
     for key, fallback in (("panel_hide_ms", 900), ("search_hide_ms", 1200)):
         _integer(ui.get(key, fallback), f"ui.{key}", 0, 60000)
     skills = require_object(config.get("skills", {}), "skills")
-    if "selector_repo" in skills and not _string(skills["selector_repo"]):
-        raise ValueError("skills.selector_repo 必须是路径")
+    # Old local profiles may point at a removed external plugin checkout.
+    skills.pop("selector_repo", None)
     for key in ("skill_roots", "youmind_cache_roots"):
         if key in skills and not _strings(skills[key]):
             raise ValueError(f"skills.{key} 必须是路径数组")
@@ -193,8 +195,6 @@ def parse_config(text):
     center = config.get("skill_center")
     if isinstance(center, dict) and _string(center.get("entry")):
         center["entry"] = _resolve_path(center["entry"])
-    if "selector_repo" in skills:
-        skills["selector_repo"] = _resolve_path(skills["selector_repo"])
     for key in ("skill_roots", "youmind_cache_roots"):
         if key in skills:
             skills[key] = [_resolve_path(v) for v in skills[key]]

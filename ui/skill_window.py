@@ -2015,7 +2015,7 @@ class SkillWindow(QWidget):
             return
         try:
             root = Path(__file__).resolve().parents[1]
-            readonly = (root / "config", root / "data", self._store.path, self._catalog.selector_repo,
+            readonly = (root / "config", root / "data", self._store.path, self._catalog.resources,
                         *self._catalog.skill_roots, *self._catalog.youmind_roots)
             path = checked_destination(filename, readonly)
             raw = self._store.export_backup(workbench=self._workbench_record()) if backup else self._store.export_json()

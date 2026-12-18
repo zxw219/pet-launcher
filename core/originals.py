@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from time import monotonic
 
-from core.settings import decode_json
+from core.settings import SKILL_RESOURCES, decode_json
 
 YOUMIND_SKILL_ID = "ai-image-prompts-skill"
 YOUMIND_SKILL_PATH = (
@@ -36,7 +36,6 @@ ORIGINALS = (
 YOUMIND_ATTRIBUTION = "提示词由 YouMind.com 通过公开社区搜集 ❤️"
 _MISSING_CACHE = "本地尚未拉取完整库，找不到可安全读取的入口、清单或分类文件。"
 _CATEGORY_FILE = re.compile(r"[a-z0-9-]+\.json")
-_DSH_PACKAGE = "dsh-skill-selector-default-manual"
 
 
 @dataclass(frozen=True)
@@ -72,12 +71,9 @@ def _source(root, label):
     return YouMindCacheSource(entry, manifest, categories, label)
 
 
-def discover_youmind(selector_repo, configured=(), *, profile=None):
-    if profile is None:
-        profile = Path.home() / ".dsh" / "profiles" / "desktop"
+def discover_youmind(resources=SKILL_RESOURCES, configured=()):
     candidates = [(path, "配置目录") for path in configured]
-    candidates.extend(((profile / "node_modules" / _DSH_PACKAGE, "DSH 桌面安装缓存"),
-                       (selector_repo, "DSH 选择器开发库")))
+    candidates.append((resources, "桌宠内置资料"))
     first_entry = None
     for root, label in candidates:
         try:

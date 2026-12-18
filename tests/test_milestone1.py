@@ -544,15 +544,13 @@ class CacheMilestoneTests(QtTests):
 
     def test_cache_precedence_same_entry_and_isolated_query(self):
         base = self.workspace()
-        installed = base / "profile/node_modules/dsh-skill-selector-default-manual"
         explicit = base / "explicit"
-        development = base / "development"
-        installed_entry, _, _ = self.fixture(installed)
-        write_file(development / YOUMIND_SKILL_PATH, "Original without manifest")
-        self.assertEqual(discover_youmind(development, profile=base / "profile").entry_path, installed_entry)
+        resources = base / "resources"
+        bundled, _, _ = self.fixture(resources)
+        self.assertEqual(discover_youmind(resources, [explicit]).entry_path, bundled)
         explicit_entry, manifest, category = self.fixture(explicit)
-        config = {"selector_repo": str(development), "skill_roots": [], "youmind_cache_roots": [str(explicit)]}
-        catalog = SkillCatalog(config, youmind_profile=base / "profile")
+        config = {"skill_roots": [], "youmind_cache_roots": [str(explicit)]}
+        catalog = SkillCatalog(config, resources=resources)
         store = SkillStore(base / "state.json")
         snapshot = catalog.load(store)
         source = snapshot.youmind_source
@@ -571,7 +569,7 @@ class CacheMilestoneTests(QtTests):
         self.assertEqual(search_youmind_local(source, "portrait")["items"], [])
 
     def test_installed_cache_search_keeps_gui_heartbeat(self):
-        source = discover_youmind(Path.home() / "Desktop/dsh-skill-selector")
+        source = discover_youmind()
         if not youmind_cache_status(source)["available"]:
             self.skipTest("A real local YouMind cache is required for this performance gate")
         runner = LatestJob("test YouMind heartbeat")
@@ -611,8 +609,8 @@ class CacheMilestoneTests(QtTests):
             checked_destination(alias / "export.json", (protected,))
         skill_root = base / "skills"
         write_file(skill_root / "fixture/SKILL.md", "Fixture")
-        config = {"selector_repo": str(protected), "skill_roots": [str(skill_root)]}
-        catalog = SkillCatalog(config, youmind_profile=base / "profile")
+        config = {"skill_roots": [str(skill_root)]}
+        catalog = SkillCatalog(config, resources=protected)
         icon = {"id": "chatgpt", "name": "ChatGPT"}
         window = self.keep_window(SkillWindow([icon], catalog, SkillStore(base / "state.json"), config))
         self.addCleanup(window.stop_background)
@@ -640,8 +638,8 @@ class CacheMilestoneTests(QtTests):
         panel = self.keep_window(Panel([]))
         search = self.keep_window(SearchWindow([]))
         windows = WindowCoordinator(pet, panel, search)
-        config = {"selector_repo": str(base / "selector"), "skill_roots": []}
-        catalog = SkillCatalog(config, youmind_profile=base / "profile")
+        config = {"skill_roots": []}
+        catalog = SkillCatalog(config, resources=base / "selector")
         window = self.keep_window(SkillWindow([], catalog, SkillStore(base / "state.json"), config,
                                               coordinator=windows))
         windows.workbench = window

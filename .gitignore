@@ -12,3 +12,5 @@ run.log
 .venv/
 /config/agents.local.json
 /config/agents*.json.corrupt.*
+/resources/skills/full/youmind/*/references/
+/resources/skills/full/youmind/*/.refresh-*/

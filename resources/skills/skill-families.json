@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "families": [
+    {
+      "id": "film-knowledge",
+      "relation": "toolbox",
+      "title": {
+        "zh": "影视知识库",
+        "en": "Film Knowledge Base"
+      },
+      "description": {
+        "zh": "摄影布光、镜头设计、大师镜头 I/II/III、导演叙事、声音设计、调色、场景转场、故事结构，共 98 个专题。从总入口按问题定位板块，再加载具体专题技能。",
+        "en": "Cinematography, shot design, master shots I-III, directing, sound design, color grading, scene transitions and story structure; 98 topic skills behind one entry."
+      },
+      "rootIds": [
+        "film-knowledge"
+      ],
+      "memberIds": [
+        "camera-lens-anchoring",
+        "cinematography-180-degree-rule",
+        "cinematography-back-lighting",
+        "cinematography-hard-soft-light",
+        "cinematography-light-direction-mood",
+        "cinematography-master-scene",
+        "cinematography-three-point-lighting",
+        "cinematography-zone-system",
+        "color-grading-color-temperature",
+        "color-grading-contrast-before-color",
+        "color-grading-contrast-saturation",
+        "color-grading-filter-nonlinear",
+        "color-grading-log-workflow",
+        "color-grading-look-development",
+        "color-grading-memory-colors",
+        "color-grading-overexposure-recovery",
+        "color-grading-primary-workflow",
+        "color-grading-shot-matching",
+        "color-grading-skin-tone-vectorscope",
+        "dialogue-barrier-narrative",
+        "dialogue-busy-hands-no-eye-contact",
+        "dialogue-camera-follow-identity",
+        "dialogue-camera-height-stance",
+        "dialogue-closeup-timing",
+        "dialogue-deep-staging",
+        "dialogue-delayed-reveal",
+        "dialogue-distance-collapse-arc",
+        "dialogue-focal-character-temperament",
+        "dialogue-focal-progression",
+        "dialogue-gaze-mapping",
+        "dialogue-position-swap",
+        "dialogue-task-overload",
+        "dialogue-telephoto-claustrophobia",
+        "directing-activity-vs-action",
+        "directing-ambiguity-diagnosis",
+        "directing-coincidence-trouble",
+        "directing-contrast-emphasis",
+        "directing-credible-impossible",
+        "directing-dramatic-irony",
+        "directing-end-before-begin",
+        "directing-idea-generation",
+        "directing-invisible-witness",
+        "directing-odets-rewrite",
+        "directing-protagonist-endangered",
+        "directing-reaction-over-action",
+        "directing-scene-necessity",
+        "directing-story-framework",
+        "directing-tension-formula",
+        "msv3-body-performance",
+        "msv3-lens-emotion-mapping",
+        "msv3-power-distance",
+        "msv3-speed-conveyance",
+        "msv3-symbolic-staging",
+        "msv3-unexpected-reveal",
+        "scene-transition-binary-opposition",
+        "scene-transition-caboose-diagnosis",
+        "scene-transition-four-function-diagnosis",
+        "scene-transition-low-point-no-plot",
+        "scene-transition-loyalty-transfer",
+        "scene-transition-music-quadrant",
+        "scene-transition-seamless-pause",
+        "scene-transition-synch-node",
+        "scene-transition-weather-contrast",
+        "shot-camera-choreography",
+        "shot-design-angle-context",
+        "shot-design-axis-of-action",
+        "shot-design-continuity-composition",
+        "shot-design-dialogue-staging",
+        "shot-design-dramatic-range",
+        "shot-design-pov-spectrum",
+        "shot-design-sightline-cut",
+        "shot-design-storyboard-rapid",
+        "shot-distract-and-scare",
+        "shot-dual-camera-tension",
+        "shot-equal-length-rhythm",
+        "shot-still-vs-motion-decision",
+        "shot-telephoto-compression",
+        "sound-design-auditory-hierarchy",
+        "sound-design-consistency",
+        "sound-design-contrast-drama",
+        "sound-design-diegetic-taxonomy",
+        "sound-design-energy-model",
+        "sound-design-entrainment",
+        "sound-design-expectation",
+        "sound-design-less-is-more",
+        "sound-design-listening-modes",
+        "sound-design-music-story-parallel",
+        "sound-design-size-control",
+        "sound-design-sonata-drama",
+        "sound-design-sync-illusion"
+      ],
+      "evidence": [
+        {
+          "skillId": "film-knowledge",
+          "path": "film-knowledge/SKILL.md",
+          "note": "总入口路由表，逐板块列出全部 98 个专题技能"
+        },
+        {
+          "skillId": "cinematography-three-point-lighting",
+          "path": "cinematography-three-point-lighting/SKILL.md",
+          "note": "source_book: 《电影摄影：理论与实践》Blain Brown"
+        },
+        {
+          "skillId": "shot-design-dialogue-staging",
+          "path": "shot-design-dialogue-staging/SKILL.md",
+          "note": "source_book: 《电影镜头设计》Steven D. Katz"
+        },
+        {
+          "skillId": "shot-camera-choreography",
+          "path": "shot-camera-choreography/SKILL.md",
+          "note": "source_book: 《大师镜头》第1卷 Christopher Kenworthy"
+        },
+        {
+          "skillId": "directing-tension-formula",
+          "path": "directing-tension-formula/SKILL.md",
+          "note": "source_book: 《电影导演大师课》Alexander Mackendrick"
+        },
+        {
+          "skillId": "sound-design-auditory-hierarchy",
+          "path": "sound-design-auditory-hierarchy/SKILL.md",
+          "note": "source_book: 《声音设计》David Sonnenschein"
+        },
+        {
+          "skillId": "color-grading-primary-workflow",
+          "path": "color-grading-primary-workflow/SKILL.md",
+          "note": "source_book: 《调色师手册》Alexis Van Hurkman"
+        },
+        {
+          "skillId": "scene-transition-synch-node",
+          "path": "scene-transition-synch-node/SKILL.md",
+          "note": "source_book: 《大师场景》Jeffrey Michael Bays"
+        }
+      ]
+    }
+  ]
+}

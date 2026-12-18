@@ -25,7 +25,7 @@ class PortableSettingsTests(unittest.TestCase):
         self.assertEqual(cfg["icons"][0]["target"], (home / "tool.exe").as_posix())
         self.assertEqual(cfg["icons"][1]["target"], (home / "common/tool.lnk").as_posix())
         self.assertEqual(cfg["icons"][2:], data["icons"][2:])
-        self.assertEqual(cfg["skills"]["selector_repo"], (home / "selector").as_posix())
+        self.assertNotIn("selector_repo", cfg["skills"])
         self.assertEqual(cfg["skills"]["skill_roots"], [(home / "skills").as_posix()])
         self.assertEqual(cfg["skills"]["youmind_cache_roots"], [(home / "cache").as_posix()])
         self.assertEqual(cfg["skill_center"]["entry"], (home / "app.py").as_posix())

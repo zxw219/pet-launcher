@@ -10,7 +10,8 @@ from core import launcher
 from core.originals import (
     ORIGINALS, YOUMIND_SKILL_PATH, original_web_url, search_youmind_local, youmind_cache_status,
 )
-from core.skill_catalog import DEFAULT_SELECTOR_REPO, SkillCatalog, _parse_skill_md, _scan_skill_roots
+from core.settings import SKILL_RESOURCES
+from core.skill_catalog import SkillCatalog, _parse_skill_md, _scan_skill_roots
 from core.skill_logic import (
     assign_skill_families, build_dispatch_prompt, build_dsh_prompt, build_portable_prompt,
     classify, filter_and_score_skills, localize_skill, recommend_skills, reference_list,
@@ -18,7 +19,7 @@ from core.skill_logic import (
 from core.skill_store import SkillStore
 
 ROOT = Path(__file__).resolve().parents[1]
-SELECTOR = Path(DEFAULT_SELECTOR_REPO).expanduser()
+SELECTOR = SKILL_RESOURCES
 
 
 def temporary_workspace():
@@ -123,7 +124,8 @@ class CatalogTests(unittest.TestCase):
     def test_real_selector_assets_are_read_in_place(self):
         with temporary_workspace() as folder:
             state_path = Path(folder) / "state.json"
-            catalog = SkillCatalog({"selector_repo": str(SELECTOR)})
+            catalog = SkillCatalog({"selector_repo": "ignored-legacy-path"})
+            self.assertEqual(catalog.resources, SKILL_RESOURCES)
             snapshot = catalog.load(SkillStore(state_path))
             self.assertFalse(state_path.exists())
         self.assertGreater(snapshot.stats["localizations"], 100)
@@ -149,8 +151,7 @@ class CatalogTests(unittest.TestCase):
             root = Path(folder)
             store = SkillStore(root / "state.json")
             with patch.dict(os.environ, {"PET_SELECTOR_TEST_ROOT": str(root / "selector")}):
-                catalog = SkillCatalog({"selector_repo": "%PET_SELECTOR_TEST_ROOT%", "skill_roots": []},
-                                       youmind_profile=root / "unused-profile")
+                catalog = SkillCatalog({"skill_roots": []}, resources="%PET_SELECTOR_TEST_ROOT%")
                 missing = catalog.load(store)
             self.assertEqual(missing.stats["available"], 0)
             self.assertTrue(missing.warnings)
@@ -461,8 +462,8 @@ class WorkbenchOffscreenTests(unittest.TestCase):
         ]
         for icon, avatar in zip(self.icons, ("chatgpt.png", "dsh.png")):
             icon.update(avatar=str(ROOT / "assets" / avatar), _avatar=str(ROOT / "assets" / avatar))
-        self.config = {"selector_repo": str(self.selector), "skill_roots": [str(self.skill_root)]}
-        self.catalog = SkillCatalog(self.config, youmind_profile=self.root / "unused-profile")
+        self.config = {"skill_roots": [str(self.skill_root)]}
+        self.catalog = SkillCatalog(self.config, resources=self.selector)
         for skill_id, description in (
             ("film-root", "image prompt camera"), ("film-child", "image storyboard camera"),
             ("lighting", "light camera"),

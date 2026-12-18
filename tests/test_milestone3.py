@@ -434,8 +434,8 @@ class TrashWorkbenchTests(unittest.TestCase):
             folder = library / skill
             folder.mkdir(parents=True)
             (folder / "SKILL.md").write_text(f"---\nname: {skill}\ndescription: test\n---\n", encoding="utf-8")
-        config = {"selector_repo": str(selector), "skill_roots": [str(library)]}
-        catalog = SkillCatalog(config, youmind_profile=root / "unused")
+        config = {"skill_roots": [str(library)]}
+        catalog = SkillCatalog(config, resources=selector)
         store = SkillStore(data / "state.json")
         trash = SkillTrash(library, data)
         trash.recover()

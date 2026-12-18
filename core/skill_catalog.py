@@ -14,11 +14,10 @@ from core.originals import YOUMIND_SKILL_ID, YouMindCacheSource, discover_youmin
 from core.intake import LocalizationOverlay
 from core.taxonomy import TaxonomyOverlay
 from core.matching import prepare_search, words
-from core.settings import decode_json
+from core.settings import SKILL_RESOURCES, decode_json
 from core.skill_logic import CATEGORY_LABELS, assign_skill_families, classify, localize_skill, reference_list
 
-DEFAULT_SELECTOR_REPO = "~/Desktop/dsh-skill-selector"
-DEFAULT_SKILL_ROOTS = ("~/.dsh/skills", "~/.agents/skills", "~/.codex/skills")
+DEFAULT_SKILL_ROOTS = ("~/Desktop/my-skills", "~/.agents/skills", "~/.codex/skills")
 _SKIP_DIRS = {".system", ".git", "node_modules", "__pycache__", ".venv"}
 _FIELD = re.compile(r"^([a-zA-Z][\w-]*):[ \t]*(.*)$")
 _BLOCK_STYLES = {"|", ">", "|-", ">-"}
@@ -225,20 +224,19 @@ def apply_skill_state(skill: dict, store) -> dict:
 
 
 class SkillCatalog:
-    def __init__(self, config: dict, *, youmind_profile=None, overlay_path=None):
-        self.selector_repo = _expand_path(config.get("selector_repo") or DEFAULT_SELECTOR_REPO)
+    def __init__(self, config: dict, *, resources=SKILL_RESOURCES, overlay_path=None):
+        self.resources = _expand_path(resources)
         self.skill_roots = [_expand_path(root) for root in config.get("skill_roots", DEFAULT_SKILL_ROOTS)]
         self.youmind_roots = tuple(config.get("youmind_cache_roots", ()))
-        self._youmind_profile = youmind_profile
         self.overlay = LocalizationOverlay(overlay_path) if overlay_path is not None else None
         self.taxonomy = TaxonomyOverlay(Path(overlay_path).with_name("custom_taxonomy.json")) if self.overlay else None
 
     def load(self, store, *, cancelled=None) -> CatalogSnapshot | None:
         started = perf_counter()
         warnings, stats = [], {}
-        curated = _read_asset(self.selector_repo / "curated-skills.json", [], warnings, warn_if_missing=True)
-        localizations = _read_asset(self.selector_repo / "skill-localizations.json", {}, warnings)
-        family_asset = _read_asset(self.selector_repo / "skill-families.json", {}, warnings)
+        curated = _read_asset(self.resources / "curated-skills.json", [], warnings, warn_if_missing=True)
+        localizations = _read_asset(self.resources / "skill-localizations.json", {}, warnings)
+        family_asset = _read_asset(self.resources / "skill-families.json", {}, warnings)
         family_rows = family_asset.get("families", [])
         if not isinstance(family_rows, list):
             warnings.append("skill-families.json 中的 families 必须是数组。")
@@ -266,7 +264,7 @@ class SkillCatalog:
             groups.append({**original, **family, "rootIds": original.get("rootIds", []),
                            "relation": original.get("relation", "category"), "shared": True})
         families = [*groups, *official.values()]
-        source = discover_youmind(self.selector_repo, self.youmind_roots, profile=self._youmind_profile)
+        source = discover_youmind(self.resources, self.youmind_roots)
         if source:
             youmind = source.entry_path
             try:
@@ -303,14 +301,14 @@ class SkillCatalog:
                     "platforms": [], "sideEffects": "请在试用前查看技能说明。",
                 }
         for folder, (title, when) in _PACKS.items():
-            entry = self.selector_repo / "packs" / folder / "SKILL.md"
+            entry = self.resources / "packs" / folder / "SKILL.md"
             skill_id = "pack:" + folder
             merged[skill_id] = {
                 "id": skill_id, "title": title, "name": folder,
                 "description": "新增资源包：独立试用原项目的方法，保留来源与参考文档。",
                 "whenToUse": when, "category": "reverse", "platforms": ["Midjourney", "通用模型"],
                 "sideEffects": "工作台试用仅输出提示词。视频依赖与抽帧尚未自动执行。",
-                "origin": "new", "path": str(entry), "source_root": str(self.selector_repo / "packs"),
+                "origin": "new", "path": str(entry), "source_root": str(self.resources / "packs"),
                 "available": entry.is_file(), "userInvocable": False, "modelInvocable": False,
             }
 
